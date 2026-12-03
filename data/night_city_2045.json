@@ -78,7 +78,8 @@
   {
     "code": "LE13",
     "tags": [
-      "religion.church"
+      "religion.church",
+      "gang.sixth-street"
     ]
   },
   {
@@ -148,7 +149,6 @@
     "tags": [
       "entertainment.bar",
       "edgerunner.hangout",
-      "edgerunner.jobs",
       "entertainment.club.nightclub"
     ]
   },
@@ -300,7 +300,8 @@
   {
     "code": "UM26",
     "tags": [
-      "industry.construction"
+      "industry.construction",
+      "housing.megabuilding"
     ]
   },
   {
@@ -944,7 +945,8 @@
     "code": "GL8",
     "tags": [
       "entertainment.club.nightclub",
-      "edgerunner.fixer"
+      "edgerunner.fixer",
+      "edgerunner.hangout"
     ]
   },
   {
@@ -2329,7 +2331,8 @@
   {
     "code": "NW13",
     "tags": [
-      "industry.construction"
+      "industry.construction",
+      "housing.megabuilding"
     ]
   },
   {

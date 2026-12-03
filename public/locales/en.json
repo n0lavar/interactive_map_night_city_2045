@@ -292,9 +292,6 @@
     "edgerunner.hangout": {
       "label": "Edgerunner hangouts"
     },
-    "edgerunner.jobs": {
-      "label": "Edgerunner jobs"
-    },
     "edgerunner.tech": {
       "label": "Edgerunner tech"
     },
@@ -885,7 +882,8 @@
       },
       "E3": {
         "name": "Forlorn Hope",
-        "description": "The home of The Forlorn Hope, a venerable edgerunner bar and Night City institution (before the events of Tales of the RED: Hope Reborn)."
+        "description": "The home of The Forlorn Hope, a venerable edgerunner bar and Night City institution (before the events of Tales of the RED: Hope Reborn).",
+        "notes": "The original Little China bar burned down, and its owners reopened in North Heywood. If you’re running Tales of the RED: Hope Reborn, the bar is still open at this Little China address and the North Heywood building is vacant (Night City 2045, pp. 98 and 249)."
       },
       "E4": {
         "name": "Guăngbō Tower",
@@ -1241,7 +1239,8 @@
       },
       "T6": {
         "name": "Forlorn Hope",
-        "description": "The home of The Forlorn Hope, a venerable edgerunner bar and Night City institution (after the events of Tales of the RED: Hope Reborn)."
+        "description": "The home of The Forlorn Hope, a venerable edgerunner bar and Night City institution (after the events of Tales of the RED: Hope Reborn).",
+        "notes": "John “The Professor” Freeman and Marianne reopened the bar here after the original in Little China burned down. If you’re running Tales of the RED: Hope Reborn, the bar is still open in Little China and this building is vacant (Night City 2045, pp. 98 and 249)."
       },
       "T7": {
         "name": "Nana Meow’s Nursery",
@@ -1759,7 +1758,8 @@
       },
       "LC3": {
         "name": "The Forlorn Hope Wreckage",
-        "description": "The Forlorn Hope, a venerable edgerunning bar, used to be here. Now it’s just a pile of rubble, and the bar’s owners moved out and reopened in North Heywood."
+        "description": "The Forlorn Hope, a venerable edgerunning bar, used to be here. Now it’s just a pile of rubble, and the bar’s owners moved out and reopened in North Heywood.",
+        "notes": "If you’re running Tales of the RED: Hope Reborn, the bar is still open here. Use the bar description on p. 249 of Night City 2045 and omit the final paragraph, as directed on p. 98."
       },
       "LC4": {
         "name": "Guăngbō Tower",
@@ -3135,7 +3135,8 @@
       },
       "NH8": {
         "name": "The Forlorn Hope",
-        "description": "The Forlorn Hope began life as a bar catering to veterans of the Central American conflicts. Over time, it evolved into an edgerunner hangout bar."
+        "description": "The Forlorn Hope began life as a bar catering to veterans of the Central American conflicts. Over time, it evolved into an edgerunner hangout bar.",
+        "notes": "John “The Professor” Freeman and Marianne reopened the bar here after the original in Little China burned down. If you’re running Tales of the RED: Hope Reborn, the bar is still open at site #3 in Little China and this building is vacant (Night City 2045, pp. 98 and 249)."
       },
       "NH9": {
         "name": "Haven Spa & Recovery",

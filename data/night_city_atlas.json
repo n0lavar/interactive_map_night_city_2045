@@ -53,7 +53,8 @@
   {
     "code": "A9",
     "tags": [
-      "religion.church"
+      "religion.church",
+      "gang.sixth-street"
     ]
   },
   {
@@ -346,7 +347,8 @@
     "code": "G6",
     "tags": [
       "entertainment.club.nightclub",
-      "edgerunner.fixer"
+      "edgerunner.fixer",
+      "edgerunner.hangout"
     ]
   },
   {
