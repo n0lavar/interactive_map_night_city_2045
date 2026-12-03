@@ -6,7 +6,7 @@ const readJson = async (path) => JSON.parse(await readFile(path, 'utf8'));
 const { width, height, tileBaseUrl } = await readJson('data/map.json');
 const { schemaVersion, sources, points } = await readJson('data/locations.json');
 const sourceIdPattern = /^[a-z][a-z0-9_-]*$/;
-const codePattern = /^[A-Z]+\d+$/;
+const codePattern = /^[A-Z]+\d+[a-z]?$/;
 
 if (schemaVersion !== 5) {
   throw new Error(`Unsupported point catalog version: ${schemaVersion}`);

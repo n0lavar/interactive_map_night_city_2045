@@ -3,1137 +3,1302 @@
   "sources": [
     "night_city_atlas",
     "cargo_containers_and_cube_hotels",
-    "conapts_and_apartments"
+    "conapts_and_apartments",
+    "night_city_2045"
   ],
   "points": [
     {
-      "x": 2374,
-      "y": 4063,
+      "x": 2364.9,
+      "y": 4080.8,
       "locations": [
-        "night_city_atlas:A1"
+        "night_city_atlas:A1",
+        "night_city_2045:LE4"
       ]
     },
     {
-      "x": 2509,
-      "y": 4518,
+      "x": 2500.7,
+      "y": 4522.1,
       "locations": [
-        "night_city_atlas:A2"
+        "night_city_atlas:A2",
+        "night_city_2045:LE5"
       ]
     },
     {
-      "x": 2306,
-      "y": 4421,
+      "x": 2295.8,
+      "y": 4412.9,
       "locations": [
         "night_city_atlas:A3",
-        "conapts_and_apartments:CO2"
+        "conapts_and_apartments:CO2",
+        "night_city_2045:LE6"
       ]
     },
     {
-      "x": 2584,
-      "y": 4343,
+      "x": 2567.8,
+      "y": 4337.9,
       "locations": [
         "night_city_atlas:A4",
-        "cargo_containers_and_cube_hotels:CH4"
+        "cargo_containers_and_cube_hotels:CH4",
+        "night_city_2045:LE7"
       ]
     },
     {
-      "x": 1967,
-      "y": 4205,
+      "x": 1960.1,
+      "y": 4220.4,
       "locations": [
         "night_city_atlas:A5",
-        "conapts_and_apartments:CO3"
+        "conapts_and_apartments:CO3",
+        "night_city_2045:LE8"
       ]
     },
     {
-      "x": 2017,
-      "y": 4247,
+      "x": 2009.5,
+      "y": 4250.2,
       "locations": [
-        "night_city_atlas:A6"
+        "night_city_atlas:A6",
+        "night_city_2045:LE9"
       ]
     },
     {
-      "x": 2341,
-      "y": 4186,
+      "x": 2334.6,
+      "y": 4193.0,
       "locations": [
-        "night_city_atlas:A7"
+        "night_city_atlas:A7",
+        "night_city_2045:LE11"
       ]
     },
     {
-      "x": 2809,
-      "y": 4210,
+      "x": 2789.4,
+      "y": 4150.0,
       "locations": [
-        "night_city_atlas:A8"
+        "night_city_atlas:A8",
+        "night_city_2045:LE12"
       ]
     },
     {
-      "x": 2192,
-      "y": 4205,
+      "x": 2173.8,
+      "y": 4204.0,
       "locations": [
-        "night_city_atlas:A9"
+        "night_city_atlas:A9",
+        "night_city_2045:LE13"
       ]
     },
     {
-      "x": 2356,
-      "y": 4487,
+      "x": 2345.8,
+      "y": 4493.8,
       "locations": [
-        "night_city_atlas:A10"
+        "night_city_atlas:A10",
+        "night_city_2045:LE17"
       ]
     },
     {
-      "x": 2667,
-      "y": 4518,
+      "x": 2642.2,
+      "y": 4527.4,
       "locations": [
-        "night_city_atlas:A11"
+        "night_city_atlas:A11",
+        "night_city_2045:LE21"
       ]
     },
     {
-      "x": 2313,
-      "y": 4678,
+      "x": 2291.0,
+      "y": 4667.4,
       "locations": [
-        "night_city_atlas:A12"
+        "night_city_atlas:A12",
+        "night_city_2045:LE22"
       ]
     },
     {
-      "x": 2403,
-      "y": 4748,
+      "x": 2401.0,
+      "y": 4759.5,
       "locations": [
-        "night_city_atlas:A13"
+        "night_city_atlas:A13",
+        "night_city_2045:LE23"
       ]
     },
     {
-      "x": 3409,
-      "y": 4323,
+      "x": 3409.5,
+      "y": 4328.4,
       "locations": [
-        "night_city_atlas:B1"
+        "night_city_atlas:B1",
+        "night_city_2045:UM1"
       ]
     },
     {
-      "x": 2942,
-      "y": 4151,
+      "x": 2949.3,
+      "y": 4154.8,
       "locations": [
-        "night_city_atlas:B2"
+        "night_city_atlas:B2",
+        "night_city_2045:UM6"
       ]
     },
     {
-      "x": 3759,
-      "y": 4534,
+      "x": 3775.4,
+      "y": 4546.4,
       "locations": [
-        "night_city_atlas:B3"
+        "night_city_atlas:B3",
+        "night_city_2045:UM7"
       ]
     },
     {
-      "x": 3601,
-      "y": 3393,
+      "x": 3587.3,
+      "y": 3399.5,
       "locations": [
-        "night_city_atlas:B4"
+        "night_city_atlas:B4",
+        "night_city_2045:UM14"
       ]
     },
     {
-      "x": 3809,
-      "y": 4376,
+      "x": 3791.8,
+      "y": 4381.5,
       "locations": [
-        "night_city_atlas:B5"
+        "night_city_atlas:B5",
+        "night_city_2045:UM15"
       ]
     },
     {
-      "x": 3890,
-      "y": 4358,
+      "x": 3869.0,
+      "y": 4360.8,
       "locations": [
-        "night_city_atlas:B6"
+        "night_city_atlas:B6",
+        "night_city_2045:UM21"
       ]
     },
     {
-      "x": 3023,
-      "y": 3983,
+      "x": 3014.9,
+      "y": 4000.5,
       "locations": [
         "night_city_atlas:B7",
-        "conapts_and_apartments:SO5"
+        "conapts_and_apartments:SO5",
+        "night_city_2045:UM23"
       ]
     },
     {
-      "x": 3373,
-      "y": 4091,
+      "x": 3350.3,
+      "y": 4096.0,
       "locations": [
         "night_city_atlas:B8",
-        "cargo_containers_and_cube_hotels:CH9"
+        "cargo_containers_and_cube_hotels:CH9",
+        "night_city_2045:UM24"
       ]
     },
     {
-      "x": 3215,
-      "y": 4141,
+      "x": 3193.3,
+      "y": 4133.7,
       "locations": [
-        "night_city_atlas:B9"
+        "night_city_atlas:B9",
+        "night_city_2045:UM25"
       ]
     },
     {
-      "x": 3759,
-      "y": 4426,
+      "x": 3747.3,
+      "y": 4425.9,
       "locations": [
-        "night_city_atlas:B10"
+        "night_city_atlas:B10",
+        "night_city_2045:UM31"
       ]
     },
     {
-      "x": 4065,
-      "y": 4424,
+      "x": 4044.6,
+      "y": 4432.8,
       "locations": [
-        "night_city_atlas:B11"
+        "night_city_atlas:B11",
+        "night_city_2045:UM36"
       ]
     },
     {
-      "x": 2881,
-      "y": 4199,
+      "x": 2855.7,
+      "y": 4200.7,
       "locations": [
-        "night_city_atlas:B12"
+        "night_city_atlas:B12",
+        "night_city_2045:UM37"
       ]
     },
     {
-      "x": 3923,
-      "y": 4249,
+      "x": 3906.8,
+      "y": 4252.8,
       "locations": [
         "night_city_atlas:B13",
-        "conapts_and_apartments:CO9"
+        "conapts_and_apartments:CO9",
+        "night_city_2045:UM39"
       ]
     },
     {
-      "x": 2173,
-      "y": 4621,
+      "x": 2147.0,
+      "y": 4619.8,
       "locations": [
-        "night_city_atlas:C1"
+        "night_city_atlas:C1",
+        "night_city_2045:DT1"
       ]
     },
     {
-      "x": 2156,
-      "y": 4425,
+      "x": 2168.6,
+      "y": 4434.8,
       "locations": [
-        "night_city_atlas:C2"
+        "night_city_atlas:C2",
+        "night_city_2045:DT5",
+        "night_city_2045:MM57"
       ]
     },
     {
-      "x": 2040,
-      "y": 4625,
+      "x": 2029.8,
+      "y": 4614.7,
       "locations": [
-        "night_city_atlas:C3"
+        "night_city_atlas:C3",
+        "night_city_2045:DT7"
       ]
     },
     {
-      "x": 2081,
-      "y": 4792,
+      "x": 2066.4,
+      "y": 4793.8,
       "locations": [
-        "night_city_atlas:C4"
+        "night_city_atlas:C4",
+        "night_city_2045:DT8"
       ]
     },
     {
-      "x": 1981,
-      "y": 4625,
+      "x": 1970.0,
+      "y": 4614.7,
       "locations": [
-        "night_city_atlas:C5"
+        "night_city_atlas:C5",
+        "night_city_2045:DT19"
       ]
     },
     {
-      "x": 3434,
-      "y": 4693,
+      "x": 3408.0,
+      "y": 4678.7,
       "locations": [
-        "night_city_atlas:D1"
+        "night_city_atlas:D1",
+        "night_city_2045:HZ1"
       ]
     },
     {
-      "x": 3009,
-      "y": 4860,
+      "x": 2992.3,
+      "y": 4880.2,
       "locations": [
-        "night_city_atlas:D2"
+        "night_city_atlas:D2",
+        "night_city_2045:HZ8"
       ]
     },
     {
-      "x": 2753,
-      "y": 4461,
+      "x": 2739.2,
+      "y": 4462.6,
       "locations": [
-        "night_city_atlas:D3"
+        "night_city_atlas:D3",
+        "night_city_2045:HZ10"
       ]
     },
     {
-      "x": 3028,
-      "y": 4303,
+      "x": 3015.5,
+      "y": 4296.6,
       "locations": [
-        "night_city_atlas:D4"
+        "night_city_atlas:D4",
+        "night_city_2045:HZ11"
       ]
     },
     {
-      "x": 4259,
-      "y": 4759,
+      "x": 4240.5,
+      "y": 4746.2,
       "locations": [
         "night_city_atlas:E1",
-        "cargo_containers_and_cube_hotels:CC9"
+        "cargo_containers_and_cube_hotels:CC9",
+        "night_city_2045:LC1"
       ]
     },
     {
-      "x": 3812,
-      "y": 4968,
+      "x": 3798.0,
+      "y": 4968.7,
       "locations": [
-        "night_city_atlas:E2"
+        "night_city_atlas:E2",
+        "night_city_2045:LC2"
       ]
     },
     {
-      "x": 4004,
-      "y": 5051,
+      "x": 3906.2,
+      "y": 5125.6,
       "locations": [
-        "night_city_atlas:E3"
+        "night_city_atlas:E3",
+        "night_city_2045:LC3"
       ]
     },
     {
-      "x": 4021,
-      "y": 4701,
+      "x": 4008.2,
+      "y": 4704.0,
       "locations": [
-        "night_city_atlas:E4"
+        "night_city_atlas:E4",
+        "night_city_2045:LC4"
       ]
     },
     {
-      "x": 3962,
-      "y": 4784,
+      "x": 3761.7,
+      "y": 4789.3,
       "locations": [
-        "night_city_atlas:E5"
+        "night_city_atlas:E5",
+        "night_city_2045:LC13"
       ]
     },
     {
-      "x": 2640,
-      "y": 4954,
+      "x": 2622.5,
+      "y": 4951.3,
       "locations": [
-        "night_city_atlas:F1"
+        "night_city_atlas:F1",
+        "night_city_2045:UD3"
       ]
     },
     {
-      "x": 2567,
-      "y": 4879,
+      "x": 2552.5,
+      "y": 4886.7,
       "locations": [
         "night_city_atlas:F2",
-        "conapts_and_apartments:CO1"
+        "conapts_and_apartments:CO1",
+        "night_city_2045:UD4"
       ]
     },
     {
-      "x": 2217,
-      "y": 5038,
+      "x": 2163.8,
+      "y": 5038.3,
       "locations": [
-        "night_city_atlas:F3"
+        "night_city_atlas:F3",
+        "night_city_2045:UD10"
       ]
     },
     {
-      "x": 1992,
-      "y": 4996,
+      "x": 2006.7,
+      "y": 4989.2,
       "locations": [
-        "night_city_atlas:F4"
+        "night_city_atlas:F4",
+        "night_city_2045:UD11"
       ]
     },
     {
-      "x": 2784,
-      "y": 5029,
+      "x": 2706.4,
+      "y": 5015.8,
       "locations": [
         "night_city_atlas:F5",
-        "conapts_and_apartments:SO9"
+        "conapts_and_apartments:SO9",
+        "night_city_2045:UD12"
       ]
     },
     {
-      "x": 2334,
-      "y": 4979,
+      "x": 2323.2,
+      "y": 4973.7,
       "locations": [
-        "night_city_atlas:F6"
+        "night_city_atlas:F6",
+        "night_city_2045:UD13"
       ]
     },
     {
-      "x": 1808,
-      "y": 5057,
+      "x": 1800.2,
+      "y": 5060.8,
       "locations": [
-        "night_city_atlas:F7"
+        "night_city_atlas:F7",
+        "night_city_2045:UD15"
       ]
     },
     {
-      "x": 1808,
-      "y": 4923,
+      "x": 1803.0,
+      "y": 4926.0,
       "locations": [
         "night_city_atlas:F8",
-        "cargo_containers_and_cube_hotels:CH3"
+        "cargo_containers_and_cube_hotels:CH3",
+        "night_city_2045:UD18"
       ]
     },
     {
-      "x": 2300,
-      "y": 5073,
+      "x": 2306.4,
+      "y": 5069.2,
       "locations": [
-        "night_city_atlas:F9"
+        "night_city_atlas:F9",
+        "night_city_2045:UD19"
       ]
     },
     {
-      "x": 2753,
-      "y": 5570,
+      "x": 2740.7,
+      "y": 5574.5,
       "locations": [
-        "night_city_atlas:G1"
+        "night_city_atlas:G1",
+        "night_city_2045:GL1"
       ]
     },
     {
-      "x": 3047,
-      "y": 5223,
+      "x": 3027.4,
+      "y": 5231.7,
       "locations": [
-        "night_city_atlas:G2"
+        "night_city_atlas:G2",
+        "night_city_2045:GL3"
       ]
     },
     {
-      "x": 2663,
-      "y": 5159,
+      "x": 2648.0,
+      "y": 5160.9,
       "locations": [
-        "night_city_atlas:G3"
+        "night_city_atlas:G3",
+        "night_city_2045:GL5"
       ]
     },
     {
-      "x": 2842,
-      "y": 5693,
+      "x": 2830.3,
+      "y": 5707.0,
       "locations": [
-        "night_city_atlas:G4"
+        "night_city_atlas:G4",
+        "night_city_2045:GL7"
       ]
     },
     {
-      "x": 3207,
-      "y": 5293,
+      "x": 3191.8,
+      "y": 5437.5,
       "locations": [
-        "night_city_atlas:G5"
+        "night_city_atlas:G5",
+        "night_city_2045:GL21"
       ]
     },
     {
-      "x": 3150,
-      "y": 5194,
+      "x": 3130.7,
+      "y": 5169.6,
       "locations": [
-        "night_city_atlas:G6"
+        "night_city_atlas:G6",
+        "night_city_2045:GL8"
       ]
     },
     {
-      "x": 2566,
-      "y": 5478,
+      "x": 2557.8,
+      "y": 5474.8,
       "locations": [
         "night_city_atlas:G7",
-        "conapts_and_apartments:SO3"
+        "conapts_and_apartments:SO3",
+        "night_city_2045:GL14"
       ]
     },
     {
-      "x": 3000,
-      "y": 5678,
+      "x": 2992.4,
+      "y": 5678.0,
       "locations": [
-        "night_city_atlas:G8"
+        "night_city_atlas:G8",
+        "night_city_2045:GL15"
       ]
     },
     {
-      "x": 2700,
-      "y": 5480,
+      "x": 2685.2,
+      "y": 5470.3,
       "locations": [
-        "night_city_atlas:G9"
+        "night_city_atlas:G9",
+        "night_city_2045:GL16"
       ]
     },
     {
-      "x": 2946,
-      "y": 5556,
+      "x": 2925.3,
+      "y": 5545.7,
       "locations": [
-        "night_city_atlas:G10"
+        "night_city_atlas:G10",
+        "night_city_2045:GL19"
       ]
     },
     {
-      "x": 2662,
-      "y": 5306,
+      "x": 2648.0,
+      "y": 5303.9,
       "locations": [
-        "night_city_atlas:G11"
+        "night_city_atlas:G11",
+        "night_city_2045:GL23"
       ]
     },
     {
-      "x": 2803,
-      "y": 5185,
+      "x": 2773.4,
+      "y": 5174.4,
       "locations": [
-        "night_city_atlas:G12"
+        "night_city_atlas:G12",
+        "night_city_2045:GL24",
+        "night_city_2045:MM12"
       ]
     },
     {
-      "x": 3036,
-      "y": 5102,
+      "x": 3026.0,
+      "y": 5110.1,
       "locations": [
         "night_city_atlas:G13",
-        "cargo_containers_and_cube_hotels:CH8"
+        "cargo_containers_and_cube_hotels:CH8",
+        "night_city_2045:GL25"
       ]
     },
     {
-      "x": 3503,
-      "y": 5293,
+      "x": 3529.7,
+      "y": 5228.2,
       "locations": [
-        "night_city_atlas:H1"
+        "night_city_atlas:H1",
+        "night_city_2045:OJ3"
       ]
     },
     {
-      "x": 3545,
-      "y": 5010,
+      "x": 3504.1,
+      "y": 5005.7,
       "locations": [
-        "night_city_atlas:H2"
+        "night_city_atlas:H2",
+        "night_city_2045:OJ8"
       ]
     },
     {
-      "x": 3603,
-      "y": 5243,
+      "x": 3581.5,
+      "y": 5237.2,
       "locations": [
-        "night_city_atlas:H3"
+        "night_city_atlas:H3",
+        "night_city_2045:OJ9"
       ]
     },
     {
-      "x": 3603,
-      "y": 5143,
+      "x": 3591.2,
+      "y": 5138.8,
       "locations": [
-        "night_city_atlas:H4"
+        "night_city_atlas:H4",
+        "night_city_2045:OJ16"
       ]
     },
     {
-      "x": 3428,
-      "y": 4977,
+      "x": 3434.6,
+      "y": 4977.7,
       "locations": [
         "night_city_atlas:H5",
-        "cargo_containers_and_cube_hotels:CC5"
+        "cargo_containers_and_cube_hotels:CC5",
+        "night_city_2045:OJ19"
       ]
     },
     {
-      "x": 3678,
-      "y": 5252,
+      "x": 3640.8,
+      "y": 5274.3,
       "locations": [
         "night_city_atlas:H6",
-        "cargo_containers_and_cube_hotels:CH10"
+        "cargo_containers_and_cube_hotels:CH10",
+        "night_city_2045:OJ25"
       ]
     },
     {
-      "x": 2480,
-      "y": 5165,
+      "x": 2470.0,
+      "y": 5197.7,
       "locations": [
-        "night_city_atlas:I1"
+        "night_city_atlas:I1",
+        "night_city_2045:SN1",
+        "night_city_2045:BC47"
       ]
     },
     {
-      "x": 2376,
-      "y": 5140,
+      "x": 2368.7,
+      "y": 5133.8,
       "locations": [
-        "night_city_atlas:I2"
+        "night_city_atlas:I2",
+        "night_city_2045:SN10"
       ]
     },
     {
-      "x": 2452,
-      "y": 5328,
+      "x": 2435.9,
+      "y": 5336.7,
       "locations": [
-        "night_city_atlas:I3"
+        "night_city_atlas:I3",
+        "night_city_2045:SN11"
       ]
     },
     {
-      "x": 2601,
-      "y": 5998,
+      "x": 2582.8,
+      "y": 6008.5,
       "locations": [
         "night_city_atlas:I4",
-        "conapts_and_apartments:SO1"
+        "conapts_and_apartments:SO1",
+        "night_city_2045:SN12"
       ]
     },
     {
-      "x": 2369,
-      "y": 6124,
+      "x": 2374.8,
+      "y": 6114.8,
       "locations": [
-        "night_city_atlas:I5"
+        "night_city_atlas:I5",
+        "night_city_2045:SN13"
       ]
     },
     {
-      "x": 2901,
-      "y": 5891,
+      "x": 2891.5,
+      "y": 5897.5,
       "locations": [
         "night_city_atlas:I6",
-        "cargo_containers_and_cube_hotels:CC3"
+        "cargo_containers_and_cube_hotels:CC3",
+        "night_city_2045:SN14"
       ]
     },
     {
-      "x": 2284,
-      "y": 5223,
+      "x": 2282.9,
+      "y": 5219.6,
       "locations": [
-        "night_city_atlas:I7"
+        "night_city_atlas:I7",
+        "night_city_2045:SN16"
       ]
     },
     {
-      "x": 1984,
-      "y": 5207,
+      "x": 1976.4,
+      "y": 5199.1,
       "locations": [
         "night_city_atlas:I8",
-        "cargo_containers_and_cube_hotels:CC1"
+        "cargo_containers_and_cube_hotels:CC1",
+        "night_city_2045:SN17"
       ]
     },
     {
-      "x": 1976,
-      "y": 5857,
+      "x": 1973.4,
+      "y": 5848.7,
       "locations": [
-        "night_city_atlas:J1"
+        "night_city_atlas:J1",
+        "night_city_2045:PN2"
       ]
     },
     {
-      "x": 2009,
-      "y": 5915,
+      "x": 1995.9,
+      "y": 5907.9,
       "locations": [
         "night_city_atlas:J2",
-        "conapts_and_apartments:SO10"
+        "conapts_and_apartments:SO10",
+        "night_city_2045:PN3"
       ]
     },
     {
-      "x": 2009,
-      "y": 5973,
+      "x": 2004.2,
+      "y": 5945.1,
       "locations": [
         "night_city_atlas:J3",
-        "cargo_containers_and_cube_hotels:CC2"
+        "cargo_containers_and_cube_hotels:CC2",
+        "night_city_2045:PN4"
       ]
     },
     {
-      "x": 1701,
-      "y": 5432,
+      "x": 1538.2,
+      "y": 5741.7,
       "locations": [
-        "night_city_atlas:J4"
+        "night_city_atlas:J4",
+        "night_city_2045:PN5"
       ]
     },
     {
-      "x": 1951,
-      "y": 5490,
+      "x": 1943.0,
+      "y": 5491.7,
       "locations": [
-        "night_city_atlas:J5"
+        "night_city_atlas:J5",
+        "night_city_2045:PN9"
       ]
     },
     {
-      "x": 2026,
-      "y": 5648,
+      "x": 2005.9,
+      "y": 5644.8,
       "locations": [
-        "night_city_atlas:J6"
+        "night_city_atlas:J6",
+        "night_city_2045:PN14"
       ]
     },
     {
-      "x": 1917,
-      "y": 5548,
+      "x": 1919.2,
+      "y": 5539.5,
       "locations": [
         "night_city_atlas:J7",
-        "conapts_and_apartments:SO6"
+        "conapts_and_apartments:SO6",
+        "night_city_2045:PN12"
       ]
     },
     {
-      "x": 2467,
-      "y": 5840,
+      "x": 2442.0,
+      "y": 5826.8,
       "locations": [
-        "night_city_atlas:K1"
+        "night_city_atlas:K1",
+        "night_city_2045:RZ9"
       ]
     },
     {
-      "x": 3386,
-      "y": 5443,
+      "x": 3376.6,
+      "y": 5431.9,
       "locations": [
-        "night_city_atlas:L1"
+        "night_city_atlas:L1",
+        "night_city_2045:OC7"
       ]
     },
     {
-      "x": 3228,
-      "y": 5935,
+      "x": 3220.6,
+      "y": 5936.1,
       "locations": [
-        "night_city_atlas:L2"
+        "night_city_atlas:L2",
+        "night_city_2045:OC9"
       ]
     },
     {
-      "x": 3620,
-      "y": 5527,
+      "x": 3608.8,
+      "y": 5511.2,
       "locations": [
         "night_city_atlas:L3",
-        "cargo_containers_and_cube_hotels:CC7"
+        "cargo_containers_and_cube_hotels:CC7",
+        "night_city_2045:OC8"
       ]
     },
     {
-      "x": 3511,
-      "y": 5443,
+      "x": 3509.3,
+      "y": 5431.9,
       "locations": [
-        "night_city_atlas:L4"
+        "night_city_atlas:L4",
+        "night_city_2045:OC15"
       ]
     },
     {
-      "x": 2926,
-      "y": 2684,
+      "x": 2904.1,
+      "y": 2687.7,
       "locations": [
         "night_city_atlas:M1",
-        "conapts_and_apartments:CO4"
+        "conapts_and_apartments:CO4",
+        "night_city_2045:NM8"
       ]
     },
     {
-      "x": 2592,
-      "y": 2751,
+      "x": 2578.0,
+      "y": 2740.4,
       "locations": [
-        "night_city_atlas:M2"
+        "night_city_atlas:M2",
+        "night_city_2045:NM9"
       ]
     },
     {
-      "x": 2592,
-      "y": 3251,
+      "x": 2578.9,
+      "y": 3243.1,
       "locations": [
-        "night_city_atlas:N1"
+        "night_city_atlas:N1",
+        "night_city_2045:WD16"
       ]
     },
     {
-      "x": 3059,
-      "y": 1926,
+      "x": 3090.9,
+      "y": 1900.2,
       "locations": [
-        "night_city_atlas:N2"
+        "night_city_atlas:N2",
+        "night_city_2045:WD10"
       ]
     },
     {
-      "x": 3272,
-      "y": 2734,
+      "x": 3281.4,
+      "y": 2710.2,
       "locations": [
         "night_city_atlas:N3",
-        "conapts_and_apartments:CO6"
+        "conapts_and_apartments:CO6",
+        "night_city_2045:WD12"
       ]
     },
     {
-      "x": 3331,
-      "y": 2834,
+      "x": 3327.7,
+      "y": 2831.9,
       "locations": [
-        "night_city_atlas:N4"
+        "night_city_atlas:N4",
+        "night_city_2045:WD21"
       ]
     },
     {
-      "x": 2922,
-      "y": 3584,
+      "x": 2892.5,
+      "y": 3637.3,
       "locations": [
-        "night_city_atlas:N5"
+        "night_city_atlas:N5",
+        "night_city_2045:WD24"
       ]
     },
     {
-      "x": 3079,
-      "y": 3729,
+      "x": 3059.5,
+      "y": 3716.3,
       "locations": [
-        "night_city_atlas:N6"
+        "night_city_atlas:N6",
+        "night_city_2045:WD25"
       ]
     },
     {
-      "x": 3162,
-      "y": 3304,
+      "x": 3136.5,
+      "y": 3296.0,
       "locations": [
-        "night_city_atlas:N7"
+        "night_city_atlas:N7",
+        "night_city_2045:WD26"
       ]
     },
     {
-      "x": 3271,
-      "y": 2571,
+      "x": 3235.1,
+      "y": 2574.4,
       "locations": [
-        "night_city_atlas:N8"
+        "night_city_atlas:N8",
+        "night_city_2045:WD28"
       ]
     },
     {
-      "x": 3246,
-      "y": 2846,
+      "x": 3241.0,
+      "y": 2865.4,
       "locations": [
-        "night_city_atlas:N9"
+        "night_city_atlas:N9",
+        "night_city_2045:WD30"
       ]
     },
     {
-      "x": 3028,
-      "y": 3058,
+      "x": 3003.6,
+      "y": 3061.3,
       "locations": [
         "night_city_atlas:N10",
-        "conapts_and_apartments:CO8"
+        "conapts_and_apartments:CO8",
+        "night_city_2045:WD33"
       ]
     },
     {
-      "x": 3111,
-      "y": 2924,
+      "x": 3103.5,
+      "y": 2929.3,
       "locations": [
-        "night_city_atlas:N11"
+        "night_city_atlas:N11",
+        "night_city_2045:WD32"
       ]
     },
     {
-      "x": 2411,
-      "y": 2908,
+      "x": 2424.1,
+      "y": 2894.7,
       "locations": [
-        "night_city_atlas:N12"
+        "night_city_atlas:N12",
+        "night_city_2045:WD36"
       ]
     },
     {
-      "x": 2994,
-      "y": 2988,
+      "x": 3003.6,
+      "y": 2980.4,
       "locations": [
         "night_city_atlas:N13",
-        "cargo_containers_and_cube_hotels:CH7"
+        "cargo_containers_and_cube_hotels:CH7",
+        "night_city_2045:WD37"
       ]
     },
     {
-      "x": 3262,
-      "y": 3538,
+      "x": 3254.8,
+      "y": 3537.2,
       "locations": [
-        "night_city_atlas:O1"
+        "night_city_atlas:O1",
+        "night_city_2045:KB14"
       ]
     },
     {
-      "x": 3271,
-      "y": 3188,
+      "x": 3271.8,
+      "y": 3192.9,
       "locations": [
-        "night_city_atlas:O2"
+        "night_city_atlas:O2",
+        "night_city_2045:KB24"
       ]
     },
     {
-      "x": 4717,
-      "y": 4851,
+      "x": 4709.5,
+      "y": 4857.8,
       "locations": [
-        "night_city_atlas:P1"
+        "night_city_atlas:P1",
+        "night_city_2045:NW3",
+        "night_city_2045:MM41"
       ]
     },
     {
-      "x": 4265,
-      "y": 3559,
+      "x": 4246.4,
+      "y": 3584.0,
       "locations": [
-        "night_city_atlas:P2"
+        "night_city_atlas:P2",
+        "night_city_2045:NW4"
       ]
     },
     {
-      "x": 4106,
-      "y": 3226,
+      "x": 4089.0,
+      "y": 3233.3,
       "locations": [
-        "night_city_atlas:P3"
+        "night_city_atlas:P3",
+        "night_city_2045:NW7"
       ]
     },
     {
-      "x": 3940,
-      "y": 3409,
+      "x": 3933.8,
+      "y": 3409.0,
       "locations": [
-        "night_city_atlas:P4"
+        "night_city_atlas:P4",
+        "night_city_2045:NW8"
       ]
     },
     {
-      "x": 4279,
-      "y": 3359,
+      "x": 4276.4,
+      "y": 3358.3,
       "locations": [
-        "night_city_atlas:P5"
+        "night_city_atlas:P5",
+        "night_city_2045:NW15"
       ]
     },
     {
-      "x": 4419,
-      "y": 3484,
+      "x": 4391.4,
+      "y": 3486.3,
       "locations": [
         "night_city_atlas:P6",
-        "conapts_and_apartments:CO5"
+        "conapts_and_apartments:CO5",
+        "night_city_2045:NW16"
       ]
     },
     {
-      "x": 4702,
-      "y": 4701,
+      "x": 4712.9,
+      "y": 4709.4,
       "locations": [
-        "night_city_atlas:P7"
+        "night_city_atlas:P7",
+        "night_city_2045:NW17"
       ]
     },
     {
-      "x": 3702,
-      "y": 3276,
+      "x": 3695.8,
+      "y": 3277.0,
       "locations": [
         "night_city_atlas:P8",
-        "cargo_containers_and_cube_hotels:CC6"
+        "cargo_containers_and_cube_hotels:CC6",
+        "night_city_2045:NW18"
       ]
     },
     {
-      "x": 4511,
-      "y": 4684,
+      "x": 4510.2,
+      "y": 4694.2,
       "locations": [
-        "night_city_atlas:P9"
+        "night_city_atlas:P9",
+        "night_city_2045:NW19"
       ]
     },
     {
-      "x": 4627,
-      "y": 4768,
+      "x": 4593.0,
+      "y": 4760.1,
       "locations": [
         "night_city_atlas:P10",
-        "conapts_and_apartments:CO7"
+        "conapts_and_apartments:CO7",
+        "night_city_2045:NW20"
       ]
     },
     {
-      "x": 4286,
-      "y": 2801,
+      "x": 4267.6,
+      "y": 2794.4,
       "locations": [
-        "night_city_atlas:P11"
+        "night_city_atlas:P11",
+        "night_city_2045:NW25"
       ]
     },
     {
-      "x": 4535,
-      "y": 4001,
+      "x": 4492.7,
+      "y": 4025.7,
       "locations": [
-        "night_city_atlas:Q1"
+        "night_city_atlas:Q1",
+        "night_city_2045:CH2"
       ]
     },
     {
-      "x": 4560,
-      "y": 3901,
+      "x": 4531.5,
+      "y": 3883.0,
       "locations": [
-        "night_city_atlas:Q2"
+        "night_city_atlas:Q2",
+        "night_city_2045:CH3"
       ]
     },
     {
-      "x": 4585,
-      "y": 4209,
+      "x": 4573.1,
+      "y": 4219.0,
       "locations": [
-        "night_city_atlas:Q3"
+        "night_city_atlas:Q3",
+        "night_city_2045:CH13"
       ]
     },
     {
-      "x": 4860,
-      "y": 3476,
+      "x": 4855.5,
+      "y": 3474.9,
       "locations": [
-        "night_city_atlas:Q4"
+        "night_city_atlas:Q4",
+        "night_city_2045:CH15"
       ]
     },
     {
-      "x": 4326,
-      "y": 5568,
+      "x": 4292.4,
+      "y": 5551.9,
       "locations": [
-        "night_city_atlas:S1"
+        "night_city_atlas:S1",
+        "night_city_2045:HD4"
       ]
     },
     {
-      "x": 5030,
-      "y": 5109,
+      "x": 5010.7,
+      "y": 5100.8,
       "locations": [
-        "night_city_atlas:T1"
+        "night_city_atlas:T1",
+        "night_city_2045:NH1"
       ]
     },
     {
-      "x": 4563,
-      "y": 5634,
+      "x": 4543.4,
+      "y": 5652.9,
       "locations": [
-        "night_city_atlas:T2"
+        "night_city_atlas:T2",
+        "night_city_2045:NH3"
       ]
     },
     {
-      "x": 4966,
-      "y": 5018,
+      "x": 4947.8,
+      "y": 5025.2,
       "locations": [
-        "night_city_atlas:T3"
+        "night_city_atlas:T3",
+        "night_city_2045:NH18a"
       ]
     },
     {
-      "x": 5557,
-      "y": 5452,
+      "x": 5537.2,
+      "y": 5446.0,
       "locations": [
         "night_city_atlas:T4",
-        "conapts_and_apartments:SO7"
+        "conapts_and_apartments:SO7",
+        "night_city_2045:NH4"
       ]
     },
     {
-      "x": 4841,
-      "y": 5068,
+      "x": 4821.0,
+      "y": 5061.4,
       "locations": [
-        "night_city_atlas:T5"
+        "night_city_atlas:T5",
+        "night_city_2045:NH6"
       ]
     },
     {
-      "x": 4841,
-      "y": 4977,
+      "x": 4870.1,
+      "y": 4976.0,
       "locations": [
-        "night_city_atlas:T6"
+        "night_city_atlas:T6",
+        "night_city_2045:NH8"
       ]
     },
     {
-      "x": 4707,
-      "y": 5418,
+      "x": 4686.9,
+      "y": 5425.8,
       "locations": [
-        "night_city_atlas:T7"
+        "night_city_atlas:T7",
+        "night_city_2045:NH11"
       ]
     },
     {
-      "x": 5057,
-      "y": 5352,
+      "x": 5040.1,
+      "y": 5360.1,
       "locations": [
-        "night_city_atlas:T8"
+        "night_city_atlas:T8",
+        "night_city_2045:NH13"
       ]
     },
     {
-      "x": 4891,
-      "y": 5002,
+      "x": 4890.7,
+      "y": 5021.4,
       "locations": [
-        "night_city_atlas:T9"
+        "night_city_atlas:T9",
+        "night_city_2045:NH18"
       ]
     },
     {
-      "x": 4954,
-      "y": 5103,
+      "x": 4932.2,
+      "y": 5097.5,
       "locations": [
-        "night_city_atlas:T10"
+        "night_city_atlas:T10",
+        "night_city_2045:NH18e"
       ]
     },
     {
-      "x": 3951,
-      "y": 6234,
+      "x": 3945.4,
+      "y": 6241.5,
       "locations": [
-        "night_city_atlas:U1"
+        "night_city_atlas:U1",
+        "night_city_2045:HI5"
       ]
     },
     {
-      "x": 4042,
-      "y": 6268,
+      "x": 4017.2,
+      "y": 6268.9,
       "locations": [
         "night_city_atlas:U2",
-        "cargo_containers_and_cube_hotels:CC8"
+        "cargo_containers_and_cube_hotels:CC8",
+        "night_city_2045:HI9",
+        "night_city_2045:BC21"
       ]
     },
     {
-      "x": 4234,
-      "y": 5884,
+      "x": 4212.0,
+      "y": 5869.2,
       "locations": [
-        "night_city_atlas:U3"
+        "night_city_atlas:U3",
+        "night_city_2045:HI16"
       ]
     },
     {
-      "x": 4117,
-      "y": 5734,
+      "x": 4110.6,
+      "y": 5747.0,
       "locations": [
-        "night_city_atlas:U4"
+        "night_city_atlas:U4",
+        "night_city_2045:HI17"
       ]
     },
     {
-      "x": 4309,
-      "y": 5834,
+      "x": 4294.0,
+      "y": 5829.2,
       "locations": [
         "night_city_atlas:U5",
-        "conapts_and_apartments:CO10"
+        "conapts_and_apartments:CO10",
+        "night_city_2045:HI18",
+        "night_city_2045:BC51"
       ]
     },
     {
-      "x": 5076,
-      "y": 6793,
+      "x": 5042.1,
+      "y": 6800.5,
       "locations": [
-        "night_city_atlas:V1"
+        "night_city_atlas:V1",
+        "night_city_2045:SD2"
       ]
     },
     {
-      "x": 3759,
-      "y": 6693,
+      "x": 3746.3,
+      "y": 6684.7,
       "locations": [
-        "night_city_atlas:V2"
+        "night_city_atlas:V2",
+        "night_city_2045:SD15"
       ]
     },
     {
-      "x": 4659,
-      "y": 6734,
+      "x": 4653.3,
+      "y": 6717.4,
       "locations": [
         "night_city_atlas:V3",
-        "cargo_containers_and_cube_hotels:CC10"
+        "cargo_containers_and_cube_hotels:CC10",
+        "night_city_2045:SD8"
       ]
     },
     {
-      "x": 4376,
-      "y": 6434,
+      "x": 4350.4,
+      "y": 6436.9,
       "locations": [
         "night_city_atlas:V4",
-        "conapts_and_apartments:SO4"
+        "conapts_and_apartments:SO4",
+        "night_city_2045:SD9"
       ]
     },
     {
-      "x": 4426,
-      "y": 7143,
+      "x": 4408.8,
+      "y": 7132.8,
       "locations": [
-        "night_city_atlas:V5"
+        "night_city_atlas:V5",
+        "night_city_2045:SD12"
       ]
     },
     {
-      "x": 2928,
-      "y": 6485,
+      "x": 2963.4,
+      "y": 6511.6,
       "locations": [
-        "night_city_atlas:V6"
+        "night_city_atlas:V6",
+        "night_city_2045:SD14"
       ]
     },
     {
-      "x": 4601,
-      "y": 6168,
+      "x": 4585.9,
+      "y": 6167.8,
       "locations": [
-        "night_city_atlas:V7"
+        "night_city_atlas:V7",
+        "night_city_2045:SD19"
       ]
     },
     {
-      "x": 2711,
-      "y": 6633,
+      "x": 2699.0,
+      "y": 6634.5,
       "locations": [
-        "night_city_atlas:W1"
+        "night_city_atlas:W1",
+        "night_city_2045:PP2"
       ]
     },
     {
-      "x": 2327,
-      "y": 6541,
+      "x": 2325.5,
+      "y": 6531.9,
       "locations": [
         "night_city_atlas:W2",
-        "cargo_containers_and_cube_hotels:CH5"
+        "cargo_containers_and_cube_hotels:CH5",
+        "night_city_2045:PP3"
       ]
     },
     {
-      "x": 2044,
-      "y": 7158,
+      "x": 2032.6,
+      "y": 7158.5,
       "locations": [
-        "night_city_atlas:W3"
+        "night_city_atlas:W3",
+        "night_city_2045:PP7"
       ]
     },
     {
-      "x": 2452,
-      "y": 6758,
+      "x": 2430.0,
+      "y": 6754.1,
       "locations": [
         "night_city_atlas:W4",
-        "conapts_and_apartments:SO8"
+        "conapts_and_apartments:SO8",
+        "night_city_2045:PP10"
       ]
     },
     {
       "x": 1619,
       "y": 6866,
       "locations": [
-        "night_city_atlas:W5"
+        "night_city_atlas:W5",
+        "night_city_2045:PL1"
       ]
     },
     {
-      "x": 2119,
-      "y": 7133,
+      "x": 2093.7,
+      "y": 7132.7,
       "locations": [
-        "night_city_atlas:W6"
+        "night_city_atlas:W6",
+        "night_city_2045:PP11"
       ]
     },
     {
-      "x": 1877,
-      "y": 6766,
+      "x": 1891.8,
+      "y": 6753.6,
       "locations": [
         "night_city_atlas:W7",
-        "cargo_containers_and_cube_hotels:CH2"
+        "cargo_containers_and_cube_hotels:CH2",
+        "night_city_2045:PP15"
       ]
     },
     {
-      "x": 2752,
-      "y": 6716,
+      "x": 2739.7,
+      "y": 6711.9,
       "locations": [
-        "night_city_atlas:W8"
+        "night_city_atlas:W8",
+        "night_city_2045:PP22"
       ]
     },
     {
-      "x": 2644,
-      "y": 7466,
+      "x": 2620.4,
+      "y": 7467.0,
       "locations": [
-        "night_city_atlas:X1"
+        "night_city_atlas:X1",
+        "night_city_2045:RC2"
       ]
     },
     {
-      "x": 2636,
-      "y": 7049,
+      "x": 2632.0,
+      "y": 7048.0,
       "locations": [
         "night_city_atlas:X2",
-        "conapts_and_apartments:SO2"
+        "conapts_and_apartments:SO2",
+        "night_city_2045:RC4"
       ]
     },
     {
-      "x": 3286,
-      "y": 6691,
+      "x": 3254.2,
+      "y": 6687.1,
       "locations": [
         "night_city_atlas:X3",
-        "cargo_containers_and_cube_hotels:CC4"
+        "cargo_containers_and_cube_hotels:CC4",
+        "night_city_2045:RC7"
       ]
     },
     {
-      "x": 3677,
-      "y": 6874,
+      "x": 3660.0,
+      "y": 6869.5,
       "locations": [
-        "night_city_atlas:X4"
+        "night_city_atlas:X4",
+        "night_city_2045:RC10"
       ]
     },
     {
-      "x": 2877,
-      "y": 6833,
+      "x": 2882.0,
+      "y": 6838.3,
       "locations": [
-        "night_city_atlas:X5"
+        "night_city_atlas:X5",
+        "night_city_2045:RC11",
+        "night_city_2045:MM34",
+        "night_city_2045:MM34a"
       ]
     },
     {
@@ -1148,6 +1313,3169 @@
       "y": 4215,
       "locations": [
         "cargo_containers_and_cube_hotels:CH6"
+      ]
+    },
+    {
+      "x": 2232.5,
+      "y": 4302.5,
+      "locations": [
+        "night_city_2045:LE1"
+      ]
+    },
+    {
+      "x": 2115.6,
+      "y": 4155.7,
+      "locations": [
+        "night_city_2045:LE2"
+      ]
+    },
+    {
+      "x": 2073.0,
+      "y": 4233.2,
+      "locations": [
+        "night_city_2045:LE3",
+        "night_city_2045:MM15"
+      ]
+    },
+    {
+      "x": 2400.4,
+      "y": 4121.4,
+      "locations": [
+        "night_city_2045:LE10"
+      ]
+    },
+    {
+      "x": 2714.3,
+      "y": 4053.0,
+      "locations": [
+        "night_city_2045:LE14"
+      ]
+    },
+    {
+      "x": 2669.8,
+      "y": 4272.8,
+      "locations": [
+        "night_city_2045:LE15"
+      ]
+    },
+    {
+      "x": 1957.5,
+      "y": 4343.2,
+      "locations": [
+        "night_city_2045:LE16"
+      ]
+    },
+    {
+      "x": 2623.2,
+      "y": 4751.5,
+      "locations": [
+        "night_city_2045:LE18"
+      ]
+    },
+    {
+      "x": 2464.4,
+      "y": 4667.4,
+      "locations": [
+        "night_city_2045:LE19"
+      ]
+    },
+    {
+      "x": 2496.6,
+      "y": 4272.8,
+      "locations": [
+        "night_city_2045:LE20"
+      ]
+    },
+    {
+      "x": 2892.3,
+      "y": 3997.8,
+      "locations": [
+        "night_city_2045:UM2",
+        "night_city_2045:BC36",
+        "night_city_2045:MM45"
+      ]
+    },
+    {
+      "x": 3462.3,
+      "y": 4096.0,
+      "locations": [
+        "night_city_2045:UM3"
+      ]
+    },
+    {
+      "x": 3540.4,
+      "y": 4036.4,
+      "locations": [
+        "night_city_2045:UM4"
+      ]
+    },
+    {
+      "x": 3749.0,
+      "y": 3919.8,
+      "locations": [
+        "night_city_2045:UM5",
+        "night_city_2045:MM5",
+        "night_city_2045:MM5a"
+      ]
+    },
+    {
+      "x": 3651.9,
+      "y": 4200.7,
+      "locations": [
+        "night_city_2045:UM8"
+      ]
+    },
+    {
+      "x": 3051.5,
+      "y": 4138.3,
+      "locations": [
+        "night_city_2045:UM9"
+      ]
+    },
+    {
+      "x": 3788.4,
+      "y": 3766.5,
+      "locations": [
+        "night_city_2045:UM10",
+        "night_city_2045:MM37"
+      ]
+    },
+    {
+      "x": 3788.4,
+      "y": 3679.8,
+      "locations": [
+        "night_city_2045:UM11"
+      ]
+    },
+    {
+      "x": 3571.2,
+      "y": 4443.5,
+      "locations": [
+        "night_city_2045:UM12"
+      ]
+    },
+    {
+      "x": 2977.7,
+      "y": 4047.2,
+      "locations": [
+        "night_city_2045:UM13"
+      ]
+    },
+    {
+      "x": 3476.0,
+      "y": 4395.7,
+      "locations": [
+        "night_city_2045:UM16"
+      ]
+    },
+    {
+      "x": 3937.1,
+      "y": 4036.6,
+      "locations": [
+        "night_city_2045:UM17"
+      ]
+    },
+    {
+      "x": 3708.4,
+      "y": 4089.6,
+      "locations": [
+        "night_city_2045:UM18"
+      ]
+    },
+    {
+      "x": 4075.3,
+      "y": 4594.1,
+      "locations": [
+        "night_city_2045:UM19"
+      ]
+    },
+    {
+      "x": 3386.1,
+      "y": 4015.5,
+      "locations": [
+        "night_city_2045:UM20"
+      ]
+    },
+    {
+      "x": 3594.7,
+      "y": 3724.3,
+      "locations": [
+        "night_city_2045:UM22"
+      ]
+    },
+    {
+      "x": 3891.1,
+      "y": 3903.4,
+      "locations": [
+        "night_city_2045:UM26"
+      ]
+    },
+    {
+      "x": 3316.6,
+      "y": 4225.8,
+      "locations": [
+        "night_city_2045:UM27"
+      ]
+    },
+    {
+      "x": 3462.3,
+      "y": 4165.4,
+      "locations": [
+        "night_city_2045:UM28"
+      ]
+    },
+    {
+      "x": 3524.3,
+      "y": 3540.4,
+      "locations": [
+        "night_city_2045:UM29"
+      ]
+    },
+    {
+      "x": 3564.4,
+      "y": 4296.5,
+      "locations": [
+        "night_city_2045:UM30"
+      ]
+    },
+    {
+      "x": 4039.4,
+      "y": 4099.5,
+      "locations": [
+        "night_city_2045:UM32"
+      ]
+    },
+    {
+      "x": 3594.7,
+      "y": 3631.3,
+      "locations": [
+        "night_city_2045:UM33"
+      ]
+    },
+    {
+      "x": 3193.3,
+      "y": 4038.0,
+      "locations": [
+        "night_city_2045:UM34"
+      ]
+    },
+    {
+      "x": 3547.8,
+      "y": 4112.0,
+      "locations": [
+        "night_city_2045:UM35"
+      ]
+    },
+    {
+      "x": 3927.9,
+      "y": 4528.7,
+      "locations": [
+        "night_city_2045:UM38"
+      ]
+    },
+    {
+      "x": 3906.8,
+      "y": 4214.9,
+      "locations": [
+        "night_city_2045:UM40"
+      ]
+    },
+    {
+      "x": 1887.7,
+      "y": 4483.6,
+      "locations": [
+        "night_city_2045:DT2"
+      ]
+    },
+    {
+      "x": 2205.6,
+      "y": 4539.8,
+      "locations": [
+        "night_city_2045:DT3"
+      ]
+    },
+    {
+      "x": 2064.8,
+      "y": 4701.9,
+      "locations": [
+        "night_city_2045:DT4"
+      ]
+    },
+    {
+      "x": 2213.4,
+      "y": 4434.8,
+      "locations": [
+        "night_city_2045:DT6"
+      ]
+    },
+    {
+      "x": 1973.8,
+      "y": 4709.0,
+      "locations": [
+        "night_city_2045:DT9"
+      ]
+    },
+    {
+      "x": 1946.8,
+      "y": 4571.3,
+      "locations": [
+        "night_city_2045:DT10"
+      ]
+    },
+    {
+      "x": 1802.1,
+      "y": 4702.9,
+      "locations": [
+        "night_city_2045:DT11"
+      ]
+    },
+    {
+      "x": 2187.1,
+      "y": 4767.0,
+      "locations": [
+        "night_city_2045:DT12"
+      ]
+    },
+    {
+      "x": 1872.0,
+      "y": 4678.8,
+      "locations": [
+        "night_city_2045:DT13"
+      ]
+    },
+    {
+      "x": 2032.1,
+      "y": 4517.0,
+      "locations": [
+        "night_city_2045:DT14"
+      ]
+    },
+    {
+      "x": 1816.2,
+      "y": 4455.2,
+      "locations": [
+        "night_city_2045:DT15"
+      ]
+    },
+    {
+      "x": 1926.3,
+      "y": 4678.8,
+      "locations": [
+        "night_city_2045:DT16"
+      ]
+    },
+    {
+      "x": 2010.6,
+      "y": 4571.3,
+      "locations": [
+        "night_city_2045:DT17"
+      ]
+    },
+    {
+      "x": 2015.2,
+      "y": 4434.8,
+      "locations": [
+        "night_city_2045:DT18",
+        "night_city_2045:MM32"
+      ]
+    },
+    {
+      "x": 2114.7,
+      "y": 4495.5,
+      "locations": [
+        "night_city_2045:DT20"
+      ]
+    },
+    {
+      "x": 2187.1,
+      "y": 4814.2,
+      "locations": [
+        "night_city_2045:DT21"
+      ]
+    },
+    {
+      "x": 1887.7,
+      "y": 4569.0,
+      "locations": [
+        "night_city_2045:DT22"
+      ]
+    },
+    {
+      "x": 1887.7,
+      "y": 4523.9,
+      "locations": [
+        "night_city_2045:DT23"
+      ]
+    },
+    {
+      "x": 3027.7,
+      "y": 4759.3,
+      "locations": [
+        "night_city_2045:HZ2"
+      ]
+    },
+    {
+      "x": 3424.5,
+      "y": 4553.0,
+      "locations": [
+        "night_city_2045:HZ3"
+      ]
+    },
+    {
+      "x": 2930.9,
+      "y": 4690.5,
+      "locations": [
+        "night_city_2045:HZ4"
+      ]
+    },
+    {
+      "x": 3254.5,
+      "y": 4941.9,
+      "locations": [
+        "night_city_2045:HZ5"
+      ]
+    },
+    {
+      "x": 3294.6,
+      "y": 4453.4,
+      "locations": [
+        "night_city_2045:HZ6"
+      ]
+    },
+    {
+      "x": 3482.1,
+      "y": 4553.6,
+      "locations": [
+        "night_city_2045:HZ7"
+      ]
+    },
+    {
+      "x": 3478.8,
+      "y": 4745.1,
+      "locations": [
+        "night_city_2045:HZ9"
+      ]
+    },
+    {
+      "x": 4138.9,
+      "y": 4784.2,
+      "locations": [
+        "night_city_2045:LC5"
+      ]
+    },
+    {
+      "x": 3824.1,
+      "y": 4800.5,
+      "locations": [
+        "night_city_2045:LC6",
+        "night_city_2045:BC29",
+        "night_city_2045:MM2"
+      ]
+    },
+    {
+      "x": 4041.5,
+      "y": 4940.0,
+      "locations": [
+        "night_city_2045:LC7"
+      ]
+    },
+    {
+      "x": 3798.5,
+      "y": 4843.1,
+      "locations": [
+        "night_city_2045:LC8"
+      ]
+    },
+    {
+      "x": 3879.9,
+      "y": 4869.8,
+      "locations": [
+        "night_city_2045:LC9"
+      ]
+    },
+    {
+      "x": 3860.3,
+      "y": 4755.7,
+      "locations": [
+        "night_city_2045:LC10"
+      ]
+    },
+    {
+      "x": 3938.5,
+      "y": 4807.6,
+      "locations": [
+        "night_city_2045:LC11"
+      ]
+    },
+    {
+      "x": 3791.8,
+      "y": 5057.5,
+      "locations": [
+        "night_city_2045:LC12"
+      ]
+    },
+    {
+      "x": 4132.5,
+      "y": 4922.0,
+      "locations": [
+        "night_city_2045:LC14"
+      ]
+    },
+    {
+      "x": 3689.4,
+      "y": 4882.0,
+      "locations": [
+        "night_city_2045:LC15"
+      ]
+    },
+    {
+      "x": 2169.4,
+      "y": 4895.1,
+      "locations": [
+        "night_city_2045:UD1"
+      ]
+    },
+    {
+      "x": 1878.5,
+      "y": 5010.2,
+      "locations": [
+        "night_city_2045:UD2"
+      ]
+    },
+    {
+      "x": 1942.8,
+      "y": 5077.6,
+      "locations": [
+        "night_city_2045:UD5"
+      ]
+    },
+    {
+      "x": 1878.5,
+      "y": 5077.6,
+      "locations": [
+        "night_city_2045:UD6"
+      ]
+    },
+    {
+      "x": 1847.7,
+      "y": 4973.7,
+      "locations": [
+        "night_city_2045:UD7"
+      ]
+    },
+    {
+      "x": 1861.7,
+      "y": 5043.9,
+      "locations": [
+        "night_city_2045:UD8"
+      ]
+    },
+    {
+      "x": 1847.7,
+      "y": 4937.2,
+      "locations": [
+        "night_city_2045:UD9"
+      ]
+    },
+    {
+      "x": 2023.9,
+      "y": 5077.6,
+      "locations": [
+        "night_city_2045:UD11a"
+      ]
+    },
+    {
+      "x": 2007.2,
+      "y": 4959.7,
+      "locations": [
+        "night_city_2045:UD11b"
+      ]
+    },
+    {
+      "x": 2007.2,
+      "y": 5010.2,
+      "locations": [
+        "night_city_2045:UD11c"
+      ]
+    },
+    {
+      "x": 1945.6,
+      "y": 5009.3,
+      "locations": [
+        "night_city_2045:UD11d"
+      ]
+    },
+    {
+      "x": 2007.2,
+      "y": 4985.0,
+      "locations": [
+        "night_city_2045:UD11e"
+      ]
+    },
+    {
+      "x": 2007.2,
+      "y": 4934.4,
+      "locations": [
+        "night_city_2045:UD11f"
+      ]
+    },
+    {
+      "x": 2046.3,
+      "y": 5010.2,
+      "locations": [
+        "night_city_2045:UD11g"
+      ]
+    },
+    {
+      "x": 2046.3,
+      "y": 4973.7,
+      "locations": [
+        "night_city_2045:UD11h"
+      ]
+    },
+    {
+      "x": 1928.8,
+      "y": 4937.2,
+      "locations": [
+        "night_city_2045:UD11i"
+      ]
+    },
+    {
+      "x": 1968.0,
+      "y": 4937.2,
+      "locations": [
+        "night_city_2045:UD11j"
+      ]
+    },
+    {
+      "x": 2046.3,
+      "y": 4937.2,
+      "locations": [
+        "night_city_2045:UD11k"
+      ]
+    },
+    {
+      "x": 2007.2,
+      "y": 5043.9,
+      "locations": [
+        "night_city_2045:UD11l"
+      ]
+    },
+    {
+      "x": 2046.3,
+      "y": 5043.9,
+      "locations": [
+        "night_city_2045:UD11m"
+      ]
+    },
+    {
+      "x": 2395.9,
+      "y": 5066.4,
+      "locations": [
+        "night_city_2045:UD14"
+      ]
+    },
+    {
+      "x": 2102.2,
+      "y": 4945.6,
+      "locations": [
+        "night_city_2045:UD16"
+      ]
+    },
+    {
+      "x": 2102.2,
+      "y": 5072.0,
+      "locations": [
+        "night_city_2045:UD17"
+      ]
+    },
+    {
+      "x": 3191.8,
+      "y": 5283.9,
+      "locations": [
+        "night_city_2045:GL2"
+      ]
+    },
+    {
+      "x": 2773.4,
+      "y": 5107.3,
+      "locations": [
+        "night_city_2045:GL4"
+      ]
+    },
+    {
+      "x": 2858.0,
+      "y": 5283.9,
+      "locations": [
+        "night_city_2045:GL6"
+      ]
+    },
+    {
+      "x": 3002.8,
+      "y": 5329.6,
+      "locations": [
+        "night_city_2045:GL9"
+      ]
+    },
+    {
+      "x": 2973.4,
+      "y": 5382.5,
+      "locations": [
+        "night_city_2045:GL9a"
+      ]
+    },
+    {
+      "x": 3032.1,
+      "y": 5357.2,
+      "locations": [
+        "night_city_2045:GL9b"
+      ]
+    },
+    {
+      "x": 2973.4,
+      "y": 5343.2,
+      "locations": [
+        "night_city_2045:GL9c"
+      ]
+    },
+    {
+      "x": 3032.1,
+      "y": 5317.9,
+      "locations": [
+        "night_city_2045:GL9d"
+      ]
+    },
+    {
+      "x": 2973.4,
+      "y": 5289.8,
+      "locations": [
+        "night_city_2045:GL9e"
+      ]
+    },
+    {
+      "x": 3032.1,
+      "y": 5287.0,
+      "locations": [
+        "night_city_2045:GL9f"
+      ]
+    },
+    {
+      "x": 2916.9,
+      "y": 5388.1,
+      "locations": [
+        "night_city_2045:GL10"
+      ]
+    },
+    {
+      "x": 2735.1,
+      "y": 5687.4,
+      "locations": [
+        "night_city_2045:GL11"
+      ]
+    },
+    {
+      "x": 3027.4,
+      "y": 5485.3,
+      "locations": [
+        "night_city_2045:GL12"
+      ]
+    },
+    {
+      "x": 2570.4,
+      "y": 5200.4,
+      "locations": [
+        "night_city_2045:GL13"
+      ]
+    },
+    {
+      "x": 2596.0,
+      "y": 5391.3,
+      "locations": [
+        "night_city_2045:GL17"
+      ]
+    },
+    {
+      "x": 3031.6,
+      "y": 5388.1,
+      "locations": [
+        "night_city_2045:GL18"
+      ]
+    },
+    {
+      "x": 2539.8,
+      "y": 5321.4,
+      "locations": [
+        "night_city_2045:GL20"
+      ]
+    },
+    {
+      "x": 2582.2,
+      "y": 5069.0,
+      "locations": [
+        "night_city_2045:GL22"
+      ]
+    },
+    {
+      "x": 3156.3,
+      "y": 5231.7,
+      "locations": [
+        "night_city_2045:GL26"
+      ]
+    },
+    {
+      "x": 2852.5,
+      "y": 5438.7,
+      "locations": [
+        "night_city_2045:GL27"
+      ]
+    },
+    {
+      "x": 3028.8,
+      "y": 5438.6,
+      "locations": [
+        "night_city_2045:GL28"
+      ]
+    },
+    {
+      "x": 3355.3,
+      "y": 5110.7,
+      "locations": [
+        "night_city_2045:OJ1"
+      ]
+    },
+    {
+      "x": 3299.3,
+      "y": 5113.1,
+      "locations": [
+        "night_city_2045:OJ2"
+      ]
+    },
+    {
+      "x": 3408.6,
+      "y": 5154.4,
+      "locations": [
+        "night_city_2045:OJ4"
+      ]
+    },
+    {
+      "x": 3485.6,
+      "y": 5233.0,
+      "locations": [
+        "night_city_2045:OJ5"
+      ]
+    },
+    {
+      "x": 3343.9,
+      "y": 5024.1,
+      "locations": [
+        "night_city_2045:OJ6"
+      ]
+    },
+    {
+      "x": 3591.2,
+      "y": 4978.9,
+      "locations": [
+        "night_city_2045:OJ7"
+      ]
+    },
+    {
+      "x": 3459.4,
+      "y": 5178.8,
+      "locations": [
+        "night_city_2045:OJ10"
+      ]
+    },
+    {
+      "x": 3426.9,
+      "y": 5075.1,
+      "locations": [
+        "night_city_2045:OJ11"
+      ]
+    },
+    {
+      "x": 3591.2,
+      "y": 5075.1,
+      "locations": [
+        "night_city_2045:OJ12"
+      ]
+    },
+    {
+      "x": 3313.1,
+      "y": 5263.8,
+      "locations": [
+        "night_city_2045:OJ13"
+      ]
+    },
+    {
+      "x": 3763.9,
+      "y": 5217.0,
+      "locations": [
+        "night_city_2045:OJ14"
+      ]
+    },
+    {
+      "x": 3565.3,
+      "y": 5174.0,
+      "locations": [
+        "night_city_2045:OJ15"
+      ]
+    },
+    {
+      "x": 3241.6,
+      "y": 5281.2,
+      "locations": [
+        "night_city_2045:OJ17"
+      ]
+    },
+    {
+      "x": 3445.0,
+      "y": 5207.2,
+      "locations": [
+        "night_city_2045:OJ18"
+      ]
+    },
+    {
+      "x": 3801.7,
+      "y": 5259.7,
+      "locations": [
+        "night_city_2045:OJ20"
+      ]
+    },
+    {
+      "x": 3697.4,
+      "y": 5461.2,
+      "locations": [
+        "night_city_2045:OJ21"
+      ]
+    },
+    {
+      "x": 3700.1,
+      "y": 5181.5,
+      "locations": [
+        "night_city_2045:OJ22"
+      ]
+    },
+    {
+      "x": 3440.9,
+      "y": 5293.4,
+      "locations": [
+        "night_city_2045:OJ23"
+      ]
+    },
+    {
+      "x": 3595.9,
+      "y": 5363.2,
+      "locations": [
+        "night_city_2045:OJ24"
+      ]
+    },
+    {
+      "x": 3360.2,
+      "y": 4961.4,
+      "locations": [
+        "night_city_2045:OJ26"
+      ]
+    },
+    {
+      "x": 2371.8,
+      "y": 5388.6,
+      "locations": [
+        "night_city_2045:SN2"
+      ]
+    },
+    {
+      "x": 2003.2,
+      "y": 5445.2,
+      "locations": [
+        "night_city_2045:SN3",
+        "night_city_2045:MM4",
+        "night_city_2045:MM4a"
+      ]
+    },
+    {
+      "x": 2003.2,
+      "y": 5330.2,
+      "locations": [
+        "night_city_2045:SN4"
+      ]
+    },
+    {
+      "x": 2627.4,
+      "y": 5839.6,
+      "locations": [
+        "night_city_2045:SN5"
+      ]
+    },
+    {
+      "x": 1909.9,
+      "y": 5176.0,
+      "locations": [
+        "night_city_2045:SN6"
+      ]
+    },
+    {
+      "x": 2299.0,
+      "y": 5327.2,
+      "locations": [
+        "night_city_2045:SN7"
+      ]
+    },
+    {
+      "x": 2132.4,
+      "y": 5447.7,
+      "locations": [
+        "night_city_2045:SN8"
+      ]
+    },
+    {
+      "x": 2456.6,
+      "y": 5487.5,
+      "locations": [
+        "night_city_2045:SN9"
+      ]
+    },
+    {
+      "x": 2105.8,
+      "y": 5271.0,
+      "locations": [
+        "night_city_2045:SN15"
+      ]
+    },
+    {
+      "x": 2221.0,
+      "y": 5652.5,
+      "locations": [
+        "night_city_2045:PN1"
+      ]
+    },
+    {
+      "x": 1979.2,
+      "y": 5746.7,
+      "locations": [
+        "night_city_2045:PN6"
+      ]
+    },
+    {
+      "x": 1853.3,
+      "y": 5380.5,
+      "locations": [
+        "night_city_2045:PN7"
+      ]
+    },
+    {
+      "x": 2089.3,
+      "y": 5858.4,
+      "locations": [
+        "night_city_2045:PN8"
+      ]
+    },
+    {
+      "x": 2052.6,
+      "y": 5771.3,
+      "locations": [
+        "night_city_2045:PN10"
+      ]
+    },
+    {
+      "x": 2116.1,
+      "y": 5603.6,
+      "locations": [
+        "night_city_2045:PN11"
+      ]
+    },
+    {
+      "x": 2040.5,
+      "y": 5988.1,
+      "locations": [
+        "night_city_2045:PN13"
+      ]
+    },
+    {
+      "x": 2138.9,
+      "y": 5728.8,
+      "locations": [
+        "night_city_2045:PN15"
+      ]
+    },
+    {
+      "x": 2444.3,
+      "y": 5603.2,
+      "locations": [
+        "night_city_2045:RZ1"
+      ]
+    },
+    {
+      "x": 2315.5,
+      "y": 5661.8,
+      "locations": [
+        "night_city_2045:RZ2"
+      ]
+    },
+    {
+      "x": 2369.8,
+      "y": 5777.9,
+      "locations": [
+        "night_city_2045:RZ3"
+      ]
+    },
+    {
+      "x": 2368.9,
+      "y": 5610.6,
+      "locations": [
+        "night_city_2045:RZ4"
+      ]
+    },
+    {
+      "x": 2389.0,
+      "y": 5637.4,
+      "locations": [
+        "night_city_2045:RZ5"
+      ]
+    },
+    {
+      "x": 2477.2,
+      "y": 5891.8,
+      "locations": [
+        "night_city_2045:RZ6"
+      ]
+    },
+    {
+      "x": 2368.9,
+      "y": 5667.2,
+      "locations": [
+        "night_city_2045:RZ7"
+      ]
+    },
+    {
+      "x": 2393.7,
+      "y": 5926.9,
+      "locations": [
+        "night_city_2045:RZ8"
+      ]
+    },
+    {
+      "x": 2368.9,
+      "y": 5578.8,
+      "locations": [
+        "night_city_2045:RZ10"
+      ]
+    },
+    {
+      "x": 2276.9,
+      "y": 5792.5,
+      "locations": [
+        "night_city_2045:RZ11"
+      ]
+    },
+    {
+      "x": 2444.3,
+      "y": 5683.2,
+      "locations": [
+        "night_city_2045:RZ12"
+      ]
+    },
+    {
+      "x": 2205.6,
+      "y": 5927.5,
+      "locations": [
+        "night_city_2045:RZ13"
+      ]
+    },
+    {
+      "x": 2339.5,
+      "y": 5876.6,
+      "locations": [
+        "night_city_2045:RZ14"
+      ]
+    },
+    {
+      "x": 2368.9,
+      "y": 5698.7,
+      "locations": [
+        "night_city_2045:RZ15"
+      ]
+    },
+    {
+      "x": 3419.8,
+      "y": 5431.9,
+      "locations": [
+        "night_city_2045:OC1"
+      ]
+    },
+    {
+      "x": 3329.2,
+      "y": 5915.7,
+      "locations": [
+        "night_city_2045:OC2"
+      ]
+    },
+    {
+      "x": 3092.7,
+      "y": 5917.8,
+      "locations": [
+        "night_city_2045:OC3"
+      ]
+    },
+    {
+      "x": 3419.8,
+      "y": 5511.2,
+      "locations": [
+        "night_city_2045:OC4"
+      ]
+    },
+    {
+      "x": 3259.6,
+      "y": 5474.5,
+      "locations": [
+        "night_city_2045:OC5"
+      ]
+    },
+    {
+      "x": 3320.2,
+      "y": 5595.6,
+      "locations": [
+        "night_city_2045:OC6"
+      ]
+    },
+    {
+      "x": 3351.4,
+      "y": 5541.4,
+      "locations": [
+        "night_city_2045:OC10"
+      ]
+    },
+    {
+      "x": 3306.1,
+      "y": 5641.9,
+      "locations": [
+        "night_city_2045:OC11"
+      ]
+    },
+    {
+      "x": 3222.6,
+      "y": 5740.6,
+      "locations": [
+        "night_city_2045:OC12"
+      ]
+    },
+    {
+      "x": 3143.5,
+      "y": 6039.7,
+      "locations": [
+        "night_city_2045:OC13"
+      ]
+    },
+    {
+      "x": 3264.6,
+      "y": 5994.5,
+      "locations": [
+        "night_city_2045:OC14"
+      ]
+    },
+    {
+      "x": 3489.0,
+      "y": 5635.1,
+      "locations": [
+        "night_city_2045:OC16"
+      ]
+    },
+    {
+      "x": 3371.4,
+      "y": 5704.1,
+      "locations": [
+        "night_city_2045:OC16a"
+      ]
+    },
+    {
+      "x": 3492.5,
+      "y": 5565.5,
+      "locations": [
+        "night_city_2045:OC16b"
+      ]
+    },
+    {
+      "x": 3374.2,
+      "y": 5781.4,
+      "locations": [
+        "night_city_2045:OC16c"
+      ]
+    },
+    {
+      "x": 3519.0,
+      "y": 5546.1,
+      "locations": [
+        "night_city_2045:OC16d"
+      ]
+    },
+    {
+      "x": 3602.0,
+      "y": 5558.1,
+      "locations": [
+        "night_city_2045:OC16e"
+      ]
+    },
+    {
+      "x": 3566.0,
+      "y": 5545.9,
+      "locations": [
+        "night_city_2045:OC16f"
+      ]
+    },
+    {
+      "x": 2897.1,
+      "y": 2151.3,
+      "locations": [
+        "night_city_2045:NM1"
+      ]
+    },
+    {
+      "x": 2068.5,
+      "y": 2241.0,
+      "locations": [
+        "night_city_2045:NM2"
+      ]
+    },
+    {
+      "x": 2360.8,
+      "y": 2079.1,
+      "locations": [
+        "night_city_2045:NM3"
+      ]
+    },
+    {
+      "x": 2586.9,
+      "y": 2044.3,
+      "locations": [
+        "night_city_2045:NM4"
+      ]
+    },
+    {
+      "x": 2797.1,
+      "y": 2851.3,
+      "locations": [
+        "night_city_2045:NM5"
+      ]
+    },
+    {
+      "x": 2505.3,
+      "y": 2224.2,
+      "locations": [
+        "night_city_2045:NM6"
+      ]
+    },
+    {
+      "x": 2724.9,
+      "y": 2740.4,
+      "locations": [
+        "night_city_2045:NM7"
+      ]
+    },
+    {
+      "x": 3041.8,
+      "y": 2462.8,
+      "locations": [
+        "night_city_2045:NM10"
+      ]
+    },
+    {
+      "x": 2843.2,
+      "y": 2440.9,
+      "locations": [
+        "night_city_2045:NM11"
+      ]
+    },
+    {
+      "x": 2700.0,
+      "y": 2295.6,
+      "locations": [
+        "night_city_2045:NM12"
+      ]
+    },
+    {
+      "x": 2619.4,
+      "y": 2531.8,
+      "locations": [
+        "night_city_2045:NM13"
+      ]
+    },
+    {
+      "x": 2590.3,
+      "y": 2339.4,
+      "locations": [
+        "night_city_2045:NM14"
+      ]
+    },
+    {
+      "x": 2265.7,
+      "y": 2326.1,
+      "locations": [
+        "night_city_2045:NM15"
+      ]
+    },
+    {
+      "x": 1642.4,
+      "y": 2637.0,
+      "locations": [
+        "night_city_2045:NM16"
+      ]
+    },
+    {
+      "x": 2483.2,
+      "y": 2535.0,
+      "locations": [
+        "night_city_2045:NM17"
+      ]
+    },
+    {
+      "x": 3176.9,
+      "y": 3165.0,
+      "locations": [
+        "night_city_2045:WD1"
+      ]
+    },
+    {
+      "x": 3254.4,
+      "y": 2142.9,
+      "locations": [
+        "night_city_2045:WD2"
+      ]
+    },
+    {
+      "x": 3090.3,
+      "y": 2741.9,
+      "locations": [
+        "night_city_2045:WD3"
+      ]
+    },
+    {
+      "x": 2825.5,
+      "y": 1579.1,
+      "locations": [
+        "night_city_2045:WD4"
+      ]
+    },
+    {
+      "x": 2615.1,
+      "y": 3018.4,
+      "locations": [
+        "night_city_2045:WD5"
+      ]
+    },
+    {
+      "x": 2137.4,
+      "y": 2577.4,
+      "locations": [
+        "night_city_2045:WD6"
+      ]
+    },
+    {
+      "x": 2736.5,
+      "y": 3398.6,
+      "locations": [
+        "night_city_2045:WD7"
+      ]
+    },
+    {
+      "x": 2621.3,
+      "y": 2842.9,
+      "locations": [
+        "night_city_2045:WD8"
+      ]
+    },
+    {
+      "x": 2843.2,
+      "y": 3279.0,
+      "locations": [
+        "night_city_2045:WD9"
+      ]
+    },
+    {
+      "x": 2978.7,
+      "y": 3324.3,
+      "locations": [
+        "night_city_2045:WD11"
+      ]
+    },
+    {
+      "x": 3124.4,
+      "y": 3425.5,
+      "locations": [
+        "night_city_2045:WD13",
+        "night_city_2045:BC24",
+        "night_city_2045:BC24a"
+      ]
+    },
+    {
+      "x": 2973.2,
+      "y": 2879.7,
+      "locations": [
+        "night_city_2045:WD14",
+        "night_city_2045:BC15",
+        "night_city_2045:MM36"
+      ]
+    },
+    {
+      "x": 2510.8,
+      "y": 3088.3,
+      "locations": [
+        "night_city_2045:WD15"
+      ]
+    },
+    {
+      "x": 3176.9,
+      "y": 3070.2,
+      "locations": [
+        "night_city_2045:WD17"
+      ]
+    },
+    {
+      "x": 2299.5,
+      "y": 2826.0,
+      "locations": [
+        "night_city_2045:WD18"
+      ]
+    },
+    {
+      "x": 3019.5,
+      "y": 1672.2,
+      "locations": [
+        "night_city_2045:WD19"
+      ]
+    },
+    {
+      "x": 2712.7,
+      "y": 3104.2,
+      "locations": [
+        "night_city_2045:WD20"
+      ]
+    },
+    {
+      "x": 3419.5,
+      "y": 1888.3,
+      "locations": [
+        "night_city_2045:WD22"
+      ]
+    },
+    {
+      "x": 2637.8,
+      "y": 3429.6,
+      "locations": [
+        "night_city_2045:WD23"
+      ]
+    },
+    {
+      "x": 2536.4,
+      "y": 2886.1,
+      "locations": [
+        "night_city_2045:WD27"
+      ]
+    },
+    {
+      "x": 3069.4,
+      "y": 3576.4,
+      "locations": [
+        "night_city_2045:WD29"
+      ]
+    },
+    {
+      "x": 3326.9,
+      "y": 1817.7,
+      "locations": [
+        "night_city_2045:WD31"
+      ]
+    },
+    {
+      "x": 2817.6,
+      "y": 3472.5,
+      "locations": [
+        "night_city_2045:WD34"
+      ]
+    },
+    {
+      "x": 3109.4,
+      "y": 2833.1,
+      "locations": [
+        "night_city_2045:WD35"
+      ]
+    },
+    {
+      "x": 3299.3,
+      "y": 2459.2,
+      "locations": [
+        "night_city_2045:WD38"
+      ]
+    },
+    {
+      "x": 2165.6,
+      "y": 2771.1,
+      "locations": [
+        "night_city_2045:WD6a"
+      ]
+    },
+    {
+      "x": 2112.5,
+      "y": 2397.6,
+      "locations": [
+        "night_city_2045:WD6b"
+      ]
+    },
+    {
+      "x": 2035.7,
+      "y": 2533.9,
+      "locations": [
+        "night_city_2045:WD6c"
+      ]
+    },
+    {
+      "x": 2212.9,
+      "y": 2498.4,
+      "locations": [
+        "night_city_2045:WD6d"
+      ]
+    },
+    {
+      "x": 1970.8,
+      "y": 2456.9,
+      "locations": [
+        "night_city_2045:WD6e"
+      ]
+    },
+    {
+      "x": 2319.2,
+      "y": 2723.6,
+      "locations": [
+        "night_city_2045:WD6f"
+      ]
+    },
+    {
+      "x": 2130.2,
+      "y": 2528.0,
+      "locations": [
+        "night_city_2045:WD6g"
+      ]
+    },
+    {
+      "x": 2189.3,
+      "y": 2640.6,
+      "locations": [
+        "night_city_2045:WD6h"
+      ]
+    },
+    {
+      "x": 2100.7,
+      "y": 2646.6,
+      "locations": [
+        "night_city_2045:WD6i"
+      ]
+    },
+    {
+      "x": 3223.9,
+      "y": 3818.9,
+      "locations": [
+        "night_city_2045:KB1"
+      ]
+    },
+    {
+      "x": 3526.8,
+      "y": 2956.8,
+      "locations": [
+        "night_city_2045:KB2"
+      ]
+    },
+    {
+      "x": 3187.1,
+      "y": 3756.3,
+      "locations": [
+        "night_city_2045:KB3"
+      ]
+    },
+    {
+      "x": 3542.2,
+      "y": 3210.9,
+      "locations": [
+        "night_city_2045:KB4"
+      ]
+    },
+    {
+      "x": 3263.3,
+      "y": 3247.0,
+      "locations": [
+        "night_city_2045:KB5"
+      ]
+    },
+    {
+      "x": 3398.8,
+      "y": 3310.9,
+      "locations": [
+        "night_city_2045:KB6"
+      ]
+    },
+    {
+      "x": 3277.8,
+      "y": 3096.2,
+      "locations": [
+        "night_city_2045:KB7"
+      ]
+    },
+    {
+      "x": 3525.8,
+      "y": 3017.6,
+      "locations": [
+        "night_city_2045:KB8"
+      ]
+    },
+    {
+      "x": 3373.8,
+      "y": 2979.5,
+      "locations": [
+        "night_city_2045:KB9"
+      ]
+    },
+    {
+      "x": 3541.7,
+      "y": 3287.1,
+      "locations": [
+        "night_city_2045:KB10"
+      ]
+    },
+    {
+      "x": 3388.0,
+      "y": 3221.4,
+      "locations": [
+        "night_city_2045:KB11"
+      ]
+    },
+    {
+      "x": 3265.1,
+      "y": 3350.3,
+      "locations": [
+        "night_city_2045:KB12"
+      ]
+    },
+    {
+      "x": 3200.9,
+      "y": 3608.4,
+      "locations": [
+        "night_city_2045:KB13"
+      ]
+    },
+    {
+      "x": 3209.7,
+      "y": 3457.6,
+      "locations": [
+        "night_city_2045:KB15"
+      ]
+    },
+    {
+      "x": 3382.3,
+      "y": 3079.1,
+      "locations": [
+        "night_city_2045:KB16"
+      ]
+    },
+    {
+      "x": 3468.3,
+      "y": 3220.6,
+      "locations": [
+        "night_city_2045:KB17"
+      ]
+    },
+    {
+      "x": 3468.3,
+      "y": 3005.9,
+      "locations": [
+        "night_city_2045:KB18"
+      ]
+    },
+    {
+      "x": 3297.3,
+      "y": 2996.6,
+      "locations": [
+        "night_city_2045:KB19"
+      ]
+    },
+    {
+      "x": 3385.1,
+      "y": 3565.7,
+      "locations": [
+        "night_city_2045:KB20"
+      ]
+    },
+    {
+      "x": 3526.8,
+      "y": 3093.7,
+      "locations": [
+        "night_city_2045:KB21"
+      ]
+    },
+    {
+      "x": 3535.8,
+      "y": 3148.6,
+      "locations": [
+        "night_city_2045:KB22"
+      ]
+    },
+    {
+      "x": 3305.8,
+      "y": 3460.4,
+      "locations": [
+        "night_city_2045:KB23",
+        "night_city_2045:MM1"
+      ]
+    },
+    {
+      "x": 3976.3,
+      "y": 3689.5,
+      "locations": [
+        "night_city_2045:NW1"
+      ]
+    },
+    {
+      "x": 3640.2,
+      "y": 3083.7,
+      "locations": [
+        "night_city_2045:NW2"
+      ]
+    },
+    {
+      "x": 3880.2,
+      "y": 2603.3,
+      "locations": [
+        "night_city_2045:NW5"
+      ]
+    },
+    {
+      "x": 4502.5,
+      "y": 3065.6,
+      "locations": [
+        "night_city_2045:NW6"
+      ]
+    },
+    {
+      "x": 4022.5,
+      "y": 3870.8,
+      "locations": [
+        "night_city_2045:NW9"
+      ]
+    },
+    {
+      "x": 3802.3,
+      "y": 3545.1,
+      "locations": [
+        "night_city_2045:NW10"
+      ]
+    },
+    {
+      "x": 4134.2,
+      "y": 3926.9,
+      "locations": [
+        "night_city_2045:NW11"
+      ]
+    },
+    {
+      "x": 3752.3,
+      "y": 3203.9,
+      "locations": [
+        "night_city_2045:NW12"
+      ]
+    },
+    {
+      "x": 4038.6,
+      "y": 3049.5,
+      "locations": [
+        "night_city_2045:NW13"
+      ]
+    },
+    {
+      "x": 4061.3,
+      "y": 2375.7,
+      "locations": [
+        "night_city_2045:NW14"
+      ]
+    },
+    {
+      "x": 4276.4,
+      "y": 2545.4,
+      "locations": [
+        "night_city_2045:NW21"
+      ]
+    },
+    {
+      "x": 3464.7,
+      "y": 2568.6,
+      "locations": [
+        "night_city_2045:NW22"
+      ]
+    },
+    {
+      "x": 4510.2,
+      "y": 4566.1,
+      "locations": [
+        "night_city_2045:NW23"
+      ]
+    },
+    {
+      "x": 4377.3,
+      "y": 4248.2,
+      "locations": [
+        "night_city_2045:NW24"
+      ]
+    },
+    {
+      "x": 4618.5,
+      "y": 3425.3,
+      "locations": [
+        "night_city_2045:CH1"
+      ]
+    },
+    {
+      "x": 4612.9,
+      "y": 4360.9,
+      "locations": [
+        "night_city_2045:CH4"
+      ]
+    },
+    {
+      "x": 4492.9,
+      "y": 3985.3,
+      "locations": [
+        "night_city_2045:CH5"
+      ]
+    },
+    {
+      "x": 4794.3,
+      "y": 4423.5,
+      "locations": [
+        "night_city_2045:CH6"
+      ]
+    },
+    {
+      "x": 5025.3,
+      "y": 3823.3,
+      "locations": [
+        "night_city_2045:CH7"
+      ]
+    },
+    {
+      "x": 4545.6,
+      "y": 3552.9,
+      "locations": [
+        "night_city_2045:CH8"
+      ]
+    },
+    {
+      "x": 4432.3,
+      "y": 3831.8,
+      "locations": [
+        "night_city_2045:CH9"
+      ]
+    },
+    {
+      "x": 4446.0,
+      "y": 4160.5,
+      "locations": [
+        "night_city_2045:CH10"
+      ]
+    },
+    {
+      "x": 4980.6,
+      "y": 3585.0,
+      "locations": [
+        "night_city_2045:CH11"
+      ]
+    },
+    {
+      "x": 4519.7,
+      "y": 4257.3,
+      "locations": [
+        "night_city_2045:CH12"
+      ]
+    },
+    {
+      "x": 4459.8,
+      "y": 3905.6,
+      "locations": [
+        "night_city_2045:CH14"
+      ]
+    },
+    {
+      "x": 4740.4,
+      "y": 4449.1,
+      "locations": [
+        "night_city_2045:CH16"
+      ]
+    },
+    {
+      "x": 4868.7,
+      "y": 3661.1,
+      "locations": [
+        "night_city_2045:CH17"
+      ]
+    },
+    {
+      "x": 4542.8,
+      "y": 3681.0,
+      "locations": [
+        "night_city_2045:CH18"
+      ]
+    },
+    {
+      "x": 4887.3,
+      "y": 4094.2,
+      "locations": [
+        "night_city_2045:EZ1"
+      ]
+    },
+    {
+      "x": 5016.4,
+      "y": 3929.0,
+      "locations": [
+        "night_city_2045:EZ1a"
+      ]
+    },
+    {
+      "x": 4946.6,
+      "y": 4024.2,
+      "locations": [
+        "night_city_2045:EZ1b"
+      ]
+    },
+    {
+      "x": 4836.8,
+      "y": 4024.6,
+      "locations": [
+        "night_city_2045:EZ1c"
+      ]
+    },
+    {
+      "x": 4839.2,
+      "y": 3893.5,
+      "locations": [
+        "night_city_2045:EZ1d"
+      ]
+    },
+    {
+      "x": 4821.0,
+      "y": 4256.2,
+      "locations": [
+        "night_city_2045:EZ1e"
+      ]
+    },
+    {
+      "x": 4897.1,
+      "y": 3976.8,
+      "locations": [
+        "night_city_2045:EZ1f"
+      ]
+    },
+    {
+      "x": 4903.9,
+      "y": 4238.6,
+      "locations": [
+        "night_city_2045:EZ1g"
+      ]
+    },
+    {
+      "x": 4896.4,
+      "y": 4022.6,
+      "locations": [
+        "night_city_2045:EZ1h"
+      ]
+    },
+    {
+      "x": 4990.7,
+      "y": 4344.2,
+      "locations": [
+        "night_city_2045:EZ1i"
+      ]
+    },
+    {
+      "x": 4780.4,
+      "y": 3976.8,
+      "locations": [
+        "night_city_2045:EZ1j"
+      ]
+    },
+    {
+      "x": 4972.5,
+      "y": 4237.1,
+      "locations": [
+        "night_city_2045:EZ1k"
+      ]
+    },
+    {
+      "x": 4746.7,
+      "y": 4207.4,
+      "locations": [
+        "night_city_2045:EZ1l"
+      ]
+    },
+    {
+      "x": 4928.4,
+      "y": 4090.2,
+      "locations": [
+        "night_city_2045:EZ2",
+        "night_city_2045:BC43"
+      ]
+    },
+    {
+      "x": 4662.1,
+      "y": 3818.7,
+      "locations": [
+        "night_city_2045:EZ3"
+      ]
+    },
+    {
+      "x": 4609.0,
+      "y": 4136.9,
+      "locations": [
+        "night_city_2045:EZ4"
+      ]
+    },
+    {
+      "x": 4733.9,
+      "y": 3876.2,
+      "locations": [
+        "night_city_2045:EZ5"
+      ]
+    },
+    {
+      "x": 4693.2,
+      "y": 4102.9,
+      "locations": [
+        "night_city_2045:EZ6"
+      ]
+    },
+    {
+      "x": 4667.0,
+      "y": 3920.9,
+      "locations": [
+        "night_city_2045:EZ7"
+      ]
+    },
+    {
+      "x": 4645.8,
+      "y": 4015.4,
+      "locations": [
+        "night_city_2045:EZ8"
+      ]
+    },
+    {
+      "x": 4606.3,
+      "y": 3758.6,
+      "locations": [
+        "night_city_2045:EZ9"
+      ]
+    },
+    {
+      "x": 5048.9,
+      "y": 4176.7,
+      "locations": [
+        "night_city_2045:EZ10"
+      ]
+    },
+    {
+      "x": 4653.5,
+      "y": 4988.7,
+      "locations": [
+        "night_city_2045:HD1"
+      ]
+    },
+    {
+      "x": 4707.3,
+      "y": 5287.0,
+      "locations": [
+        "night_city_2045:HD2"
+      ]
+    },
+    {
+      "x": 4258.2,
+      "y": 5478.9,
+      "locations": [
+        "night_city_2045:HD3"
+      ]
+    },
+    {
+      "x": 4745.8,
+      "y": 5239.2,
+      "locations": [
+        "night_city_2045:HD5"
+      ]
+    },
+    {
+      "x": 4673.1,
+      "y": 5167.0,
+      "locations": [
+        "night_city_2045:HD6"
+      ]
+    },
+    {
+      "x": 4478.2,
+      "y": 5427.0,
+      "locations": [
+        "night_city_2045:HD7"
+      ]
+    },
+    {
+      "x": 4334.7,
+      "y": 5397.0,
+      "locations": [
+        "night_city_2045:HD8"
+      ]
+    },
+    {
+      "x": 4580.4,
+      "y": 5204.0,
+      "locations": [
+        "night_city_2045:HD9",
+        "night_city_2045:MM58"
+      ]
+    },
+    {
+      "x": 4690.2,
+      "y": 5063.5,
+      "locations": [
+        "night_city_2045:HD10"
+      ]
+    },
+    {
+      "x": 5072.8,
+      "y": 5987.0,
+      "locations": [
+        "night_city_2045:NH2"
+      ]
+    },
+    {
+      "x": 5391.6,
+      "y": 5500.4,
+      "locations": [
+        "night_city_2045:NH5"
+      ]
+    },
+    {
+      "x": 4866.8,
+      "y": 5662.2,
+      "locations": [
+        "night_city_2045:NH7"
+      ]
+    },
+    {
+      "x": 4670.6,
+      "y": 5688.4,
+      "locations": [
+        "night_city_2045:NH9"
+      ]
+    },
+    {
+      "x": 4841.1,
+      "y": 5346.6,
+      "locations": [
+        "night_city_2045:NH10"
+      ]
+    },
+    {
+      "x": 5177.4,
+      "y": 5747.4,
+      "locations": [
+        "night_city_2045:NH12"
+      ]
+    },
+    {
+      "x": 4788.3,
+      "y": 5576.8,
+      "locations": [
+        "night_city_2045:NH14"
+      ]
+    },
+    {
+      "x": 4804.6,
+      "y": 5809.9,
+      "locations": [
+        "night_city_2045:NH15"
+      ]
+    },
+    {
+      "x": 5030.3,
+      "y": 5488.2,
+      "locations": [
+        "night_city_2045:NH16",
+        "night_city_2045:MM40"
+      ]
+    },
+    {
+      "x": 5105.7,
+      "y": 5661.6,
+      "locations": [
+        "night_city_2045:NH17"
+      ]
+    },
+    {
+      "x": 4903.8,
+      "y": 5005.5,
+      "locations": [
+        "night_city_2045:NH18b"
+      ]
+    },
+    {
+      "x": 4824.3,
+      "y": 4956.3,
+      "locations": [
+        "night_city_2045:NH18c"
+      ]
+    },
+    {
+      "x": 4848.5,
+      "y": 5005.5,
+      "locations": [
+        "night_city_2045:NH18d"
+      ]
+    },
+    {
+      "x": 4887.8,
+      "y": 5038.4,
+      "locations": [
+        "night_city_2045:NH18f"
+      ]
+    },
+    {
+      "x": 4056.3,
+      "y": 6214.1,
+      "locations": [
+        "night_city_2045:HI1"
+      ]
+    },
+    {
+      "x": 3867.9,
+      "y": 5842.9,
+      "locations": [
+        "night_city_2045:HI2"
+      ]
+    },
+    {
+      "x": 4209.3,
+      "y": 5981.6,
+      "locations": [
+        "night_city_2045:HI3"
+      ]
+    },
+    {
+      "x": 4017.2,
+      "y": 6019.1,
+      "locations": [
+        "night_city_2045:HI4"
+      ]
+    },
+    {
+      "x": 3979.1,
+      "y": 5948.1,
+      "locations": [
+        "night_city_2045:HI6"
+      ]
+    },
+    {
+      "x": 4322.2,
+      "y": 5760.7,
+      "locations": [
+        "night_city_2045:HI7"
+      ]
+    },
+    {
+      "x": 4092.6,
+      "y": 5929.1,
+      "locations": [
+        "night_city_2045:HI8"
+      ]
+    },
+    {
+      "x": 3882.9,
+      "y": 5965.2,
+      "locations": [
+        "night_city_2045:HI10"
+      ]
+    },
+    {
+      "x": 3932.1,
+      "y": 5915.4,
+      "locations": [
+        "night_city_2045:HI11"
+      ]
+    },
+    {
+      "x": 4025.6,
+      "y": 5842.9,
+      "locations": [
+        "night_city_2045:HI12"
+      ]
+    },
+    {
+      "x": 3822.9,
+      "y": 5995.3,
+      "locations": [
+        "night_city_2045:HI13"
+      ]
+    },
+    {
+      "x": 3942.8,
+      "y": 6003.6,
+      "locations": [
+        "night_city_2045:HI14"
+      ]
+    },
+    {
+      "x": 4050.2,
+      "y": 6117.5,
+      "locations": [
+        "night_city_2045:HI15"
+      ]
+    },
+    {
+      "x": 3822.9,
+      "y": 6168.4,
+      "locations": [
+        "night_city_2045:HI19"
+      ]
+    },
+    {
+      "x": 5231.6,
+      "y": 6472.8,
+      "locations": [
+        "night_city_2045:SD1"
+      ]
+    },
+    {
+      "x": 4934.9,
+      "y": 6849.9,
+      "locations": [
+        "night_city_2045:SD2a"
+      ]
+    },
+    {
+      "x": 5042.1,
+      "y": 6647.2,
+      "locations": [
+        "night_city_2045:SD2b",
+        "night_city_2045:MM11"
+      ]
+    },
+    {
+      "x": 4924.3,
+      "y": 6688.4,
+      "locations": [
+        "night_city_2045:SD2c"
+      ]
+    },
+    {
+      "x": 4867.6,
+      "y": 6633.6,
+      "locations": [
+        "night_city_2045:SD2d"
+      ]
+    },
+    {
+      "x": 4810.8,
+      "y": 6800.5,
+      "locations": [
+        "night_city_2045:SD2e"
+      ]
+    },
+    {
+      "x": 4810.8,
+      "y": 6718.2,
+      "locations": [
+        "night_city_2045:SD2f"
+      ]
+    },
+    {
+      "x": 4969.4,
+      "y": 6734.2,
+      "locations": [
+        "night_city_2045:SD2g"
+      ]
+    },
+    {
+      "x": 5140.2,
+      "y": 6713.2,
+      "locations": [
+        "night_city_2045:SD2h"
+      ]
+    },
+    {
+      "x": 4705.6,
+      "y": 6349.4,
+      "locations": [
+        "night_city_2045:SD3"
+      ]
+    },
+    {
+      "x": 4481.5,
+      "y": 6690.8,
+      "locations": [
+        "night_city_2045:SD4"
+      ]
+    },
+    {
+      "x": 4443.8,
+      "y": 6827.9,
+      "locations": [
+        "night_city_2045:SD5"
+      ]
+    },
+    {
+      "x": 4787.6,
+      "y": 6088.2,
+      "locations": [
+        "night_city_2045:SD6"
+      ]
+    },
+    {
+      "x": 5162.2,
+      "y": 6841.7,
+      "locations": [
+        "night_city_2045:SD7"
+      ]
+    },
+    {
+      "x": 3900.4,
+      "y": 6310.6,
+      "locations": [
+        "night_city_2045:SD10"
+      ]
+    },
+    {
+      "x": 4820.5,
+      "y": 5989.8,
+      "locations": [
+        "night_city_2045:SD11"
+      ]
+    },
+    {
+      "x": 3827.7,
+      "y": 6414.8,
+      "locations": [
+        "night_city_2045:SD13",
+        "night_city_2045:BC6",
+        "night_city_2045:MM21"
+      ]
+    },
+    {
+      "x": 4183.1,
+      "y": 6212.0,
+      "locations": [
+        "night_city_2045:SD16"
+      ]
+    },
+    {
+      "x": 4428.4,
+      "y": 5997.9,
+      "locations": [
+        "night_city_2045:SD17"
+      ]
+    },
+    {
+      "x": 4011.3,
+      "y": 6489.1,
+      "locations": [
+        "night_city_2045:SD18"
+      ]
+    },
+    {
+      "x": 2307.8,
+      "y": 6424.2,
+      "locations": [
+        "night_city_2045:PP1",
+        "night_city_2045:BC18"
+      ]
+    },
+    {
+      "x": 2184.7,
+      "y": 7273.5,
+      "locations": [
+        "night_city_2045:PP4",
+        "night_city_2045:MM16",
+        "night_city_2045:MM16a",
+        "night_city_2045:MM16b"
+      ]
+    },
+    {
+      "x": 2447.1,
+      "y": 7026.1,
+      "locations": [
+        "night_city_2045:PP5"
+      ]
+    },
+    {
+      "x": 1792.6,
+      "y": 7340.1,
+      "locations": [
+        "night_city_2045:PP6",
+        "night_city_2045:MM10"
+      ]
+    },
+    {
+      "x": 2084.6,
+      "y": 6565.6,
+      "locations": [
+        "night_city_2045:PP8"
+      ]
+    },
+    {
+      "x": 1313.6,
+      "y": 7575.6,
+      "locations": [
+        "night_city_2045:PP9"
+      ]
+    },
+    {
+      "x": 2687.7,
+      "y": 6513.7,
+      "locations": [
+        "night_city_2045:PP12"
+      ]
+    },
+    {
+      "x": 2003.3,
+      "y": 6923.5,
+      "locations": [
+        "night_city_2045:PP13"
+      ]
+    },
+    {
+      "x": 1768.3,
+      "y": 7162.1,
+      "locations": [
+        "night_city_2045:PP14"
+      ]
+    },
+    {
+      "x": 2627.6,
+      "y": 6832.2,
+      "locations": [
+        "night_city_2045:PP16"
+      ]
+    },
+    {
+      "x": 2123.9,
+      "y": 6790.6,
+      "locations": [
+        "night_city_2045:PP17"
+      ]
+    },
+    {
+      "x": 2345.9,
+      "y": 7303.6,
+      "locations": [
+        "night_city_2045:PP18"
+      ]
+    },
+    {
+      "x": 2297.5,
+      "y": 6726.6,
+      "locations": [
+        "night_city_2045:PP19"
+      ]
+    },
+    {
+      "x": 2405.7,
+      "y": 6654.5,
+      "locations": [
+        "night_city_2045:PP20"
+      ]
+    },
+    {
+      "x": 2520.5,
+      "y": 6536.8,
+      "locations": [
+        "night_city_2045:PP21"
+      ]
+    },
+    {
+      "x": 3490.0,
+      "y": 7397.2,
+      "locations": [
+        "night_city_2045:RC1"
+      ]
+    },
+    {
+      "x": 3005.2,
+      "y": 7284.3,
+      "locations": [
+        "night_city_2045:RC3"
+      ]
+    },
+    {
+      "x": 3926.7,
+      "y": 7296.3,
+      "locations": [
+        "night_city_2045:RC5"
+      ]
+    },
+    {
+      "x": 2829.1,
+      "y": 7059.6,
+      "locations": [
+        "night_city_2045:RC6"
+      ]
+    },
+    {
+      "x": 2795.5,
+      "y": 7300.4,
+      "locations": [
+        "night_city_2045:RC8"
+      ]
+    },
+    {
+      "x": 3363.9,
+      "y": 7198.2,
+      "locations": [
+        "night_city_2045:RC9"
+      ]
+    },
+    {
+      "x": 1222.9,
+      "y": 3581.9,
+      "locations": [
+        "night_city_2045:OU1"
+      ]
+    },
+    {
+      "x": 6031.6,
+      "y": 5746.8,
+      "locations": [
+        "night_city_2045:OU2a"
+      ]
+    },
+    {
+      "x": 5470.5,
+      "y": 7714.3,
+      "locations": [
+        "night_city_2045:OU2c"
+      ]
+    },
+    {
+      "x": 3512.6,
+      "y": 9002.0,
+      "locations": [
+        "night_city_2045:OU3"
+      ]
+    },
+    {
+      "x": 6077.1,
+      "y": 7075.5,
+      "locations": [
+        "night_city_2045:OU4"
+      ]
+    },
+    {
+      "x": 5552.2,
+      "y": 5802.3,
+      "locations": [
+        "night_city_2045:OU5"
+      ]
+    },
+    {
+      "x": 1392.9,
+      "y": 3956.0,
+      "locations": [
+        "night_city_2045:OU6"
+      ]
+    },
+    {
+      "x": 4375.0,
+      "y": 1704.3,
+      "locations": [
+        "night_city_2045:OU8"
+      ]
+    },
+    {
+      "x": 4109.0,
+      "y": 8177.8,
+      "locations": [
+        "night_city_2045:OU9"
+      ]
+    },
+    {
+      "x": 2517.1,
+      "y": 1103.3,
+      "locations": [
+        "night_city_2045:OU10"
+      ]
+    },
+    {
+      "x": 5688.8,
+      "y": 5525.7,
+      "locations": [
+        "night_city_2045:OU11"
+      ]
+    },
+    {
+      "x": 6147.9,
+      "y": 4793.4,
+      "locations": [
+        "night_city_2045:OU13"
+      ]
+    },
+    {
+      "x": 5841.9,
+      "y": 4436.3,
+      "locations": [
+        "night_city_2045:OU14"
+      ]
+    },
+    {
+      "x": 5690.2,
+      "y": 8228.8,
+      "locations": [
+        "night_city_2045:OU15"
+      ]
+    },
+    {
+      "x": 3104.6,
+      "y": 8084.0,
+      "locations": [
+        "night_city_2045:OU16"
+      ]
+    },
+    {
+      "x": 5705.8,
+      "y": 5304.7,
+      "locations": [
+        "night_city_2045:OU18"
+      ]
+    },
+    {
+      "x": 2511.8,
+      "y": 2783.0,
+      "locations": [
+        "night_city_2045:TR1"
+      ]
+    },
+    {
+      "x": 2728.7,
+      "y": 2946.6,
+      "locations": [
+        "night_city_2045:TR2"
+      ]
+    },
+    {
+      "x": 2953.1,
+      "y": 2751.0,
+      "locations": [
+        "night_city_2045:TR3"
+      ]
+    },
+    {
+      "x": 3094.8,
+      "y": 3337.8,
+      "locations": [
+        "night_city_2045:TR4"
+      ]
+    },
+    {
+      "x": 2886.4,
+      "y": 3697.9,
+      "locations": [
+        "night_city_2045:TR5"
+      ]
+    },
+    {
+      "x": 2726.1,
+      "y": 4105.5,
+      "locations": [
+        "night_city_2045:TR6"
+      ]
+    },
+    {
+      "x": 3330.5,
+      "y": 4031.2,
+      "locations": [
+        "night_city_2045:TR7"
+      ]
+    },
+    {
+      "x": 3927.0,
+      "y": 4682.1,
+      "locations": [
+        "night_city_2045:TR8"
+      ]
+    },
+    {
+      "x": 3823.4,
+      "y": 4918.8,
+      "locations": [
+        "night_city_2045:TR9"
+      ]
+    },
+    {
+      "x": 4502.0,
+      "y": 5326.8,
+      "locations": [
+        "night_city_2045:TR10"
+      ]
+    },
+    {
+      "x": 4174.8,
+      "y": 6026.0,
+      "locations": [
+        "night_city_2045:TR11"
+      ]
+    },
+    {
+      "x": 3793.3,
+      "y": 3054.7,
+      "locations": [
+        "night_city_2045:TR12"
+      ]
+    },
+    {
+      "x": 4345.9,
+      "y": 3239.6,
+      "locations": [
+        "night_city_2045:TR13"
+      ]
+    },
+    {
+      "x": 4523.7,
+      "y": 4044.9,
+      "locations": [
+        "night_city_2045:TR14"
+      ]
+    },
+    {
+      "x": 4368.5,
+      "y": 4583.2,
+      "locations": [
+        "night_city_2045:TR15"
+      ]
+    },
+    {
+      "x": 4913.4,
+      "y": 5580.4,
+      "locations": [
+        "night_city_2045:TR16"
+      ]
+    },
+    {
+      "x": 3813.8,
+      "y": 6318.7,
+      "locations": [
+        "night_city_2045:TR17"
+      ]
+    },
+    {
+      "x": 2406.0,
+      "y": 4408.3,
+      "locations": [
+        "night_city_2045:TR18"
+      ]
+    },
+    {
+      "x": 2461.5,
+      "y": 4715.1,
+      "locations": [
+        "night_city_2045:TR19"
+      ]
+    },
+    {
+      "x": 2057.2,
+      "y": 4577.1,
+      "locations": [
+        "night_city_2045:TR20"
+      ]
+    },
+    {
+      "x": 2102.6,
+      "y": 4981.4,
+      "locations": [
+        "night_city_2045:TR21"
+      ]
+    },
+    {
+      "x": 2533.3,
+      "y": 4925.2,
+      "locations": [
+        "night_city_2045:TR22"
+      ]
+    },
+    {
+      "x": 2366.5,
+      "y": 5281.4,
+      "locations": [
+        "night_city_2045:TR23"
+      ]
+    },
+    {
+      "x": 2861.5,
+      "y": 5330.6,
+      "locations": [
+        "night_city_2045:TR24"
+      ]
+    },
+    {
+      "x": 2862.2,
+      "y": 5725.8,
+      "locations": [
+        "night_city_2045:TR25"
+      ]
+    },
+    {
+      "x": 2132.7,
+      "y": 5318.0,
+      "locations": [
+        "night_city_2045:TR26"
+      ]
+    },
+    {
+      "x": 2085.5,
+      "y": 5807.6,
+      "locations": [
+        "night_city_2045:TR27"
+      ]
+    },
+    {
+      "x": 2901.6,
+      "y": 5950.3,
+      "locations": [
+        "night_city_2045:TR29"
+      ]
+    },
+    {
+      "x": 2812.4,
+      "y": 6485.4,
+      "locations": [
+        "night_city_2045:TR30"
+      ]
+    },
+    {
+      "x": 1782.8,
+      "y": 7199.6,
+      "locations": [
+        "night_city_2045:TR31"
+      ]
+    },
+    {
+      "x": 2139.9,
+      "y": 5757.2,
+      "locations": [
+        "night_city_2045:TR32"
+      ]
+    },
+    {
+      "x": 4467.6,
+      "y": 5383.5,
+      "locations": [
+        "night_city_2045:TR33"
+      ]
+    },
+    {
+      "x": 3675.0,
+      "y": 1592.4,
+      "locations": [
+        "night_city_2045:TR37"
+      ]
+    },
+    {
+      "x": 4427.3,
+      "y": 4007.9,
+      "locations": [
+        "night_city_2045:TR39"
+      ]
+    },
+    {
+      "x": 3847.2,
+      "y": 4219.4,
+      "locations": [
+        "night_city_2045:TR40"
+      ]
+    },
+    {
+      "x": 4225.5,
+      "y": 3261.0,
+      "locations": [
+        "night_city_2045:TR41"
+      ]
+    },
+    {
+      "x": 3251.4,
+      "y": 2764.2,
+      "locations": [
+        "night_city_2045:TR42"
+      ]
+    },
+    {
+      "x": 3105.8,
+      "y": 2982.9,
+      "locations": [
+        "night_city_2045:TR43"
+      ]
+    },
+    {
+      "x": 1996.9,
+      "y": 4182.1,
+      "locations": [
+        "night_city_2045:TR44"
+      ]
+    },
+    {
+      "x": 2128.0,
+      "y": 4423.0,
+      "locations": [
+        "night_city_2045:TR45"
+      ]
+    },
+    {
+      "x": 2617.2,
+      "y": 4899.9,
+      "locations": [
+        "night_city_2045:TR46"
+      ]
+    },
+    {
+      "x": 2972.4,
+      "y": 5540.2,
+      "locations": [
+        "night_city_2045:TR47"
+      ]
+    },
+    {
+      "x": 3788.9,
+      "y": 5283.8,
+      "locations": [
+        "night_city_2045:TR48"
+      ]
+    },
+    {
+      "x": 4785.1,
+      "y": 5010.8,
+      "locations": [
+        "night_city_2045:TR49"
+      ]
+    },
+    {
+      "x": 4588.2,
+      "y": 4668.6,
+      "locations": [
+        "night_city_2045:TR50"
+      ]
+    },
+    {
+      "x": 1704.8,
+      "y": 5749.8,
+      "locations": [
+        "night_city_2045:BC38"
+      ]
+    },
+    {
+      "x": 3047.4,
+      "y": 5441.4,
+      "locations": [
+        "night_city_2045:MM14"
+      ]
+    },
+    {
+      "x": 1819.6,
+      "y": 7338.4,
+      "locations": [
+        "night_city_2045:MM10a"
       ]
     }
   ]
