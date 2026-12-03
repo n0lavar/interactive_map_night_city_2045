@@ -21,14 +21,14 @@ Use a single JSON object with the following fields. Render localized catalog tex
 | Field | Contract |
 | --- | --- |
 | `schemaVersion` | Integer. Start at `1` and bump for incompatible format changes. |
-| `map` | `id`, `width`, `height`, and `tileBaseUrl`. Dimensions are positive integers for the source image used to generate the tiles. Change `id` when replacing the artwork with a crop or a differently aligned image and migrate or recheck POI positions. |
+| `map` | `id`, `width`, `height`, and `tileBaseUrl`. Dimensions are positive integers for the source image used to generate the tiles. Change `id` and migrate or recheck POI positions when the source image is resized, cropped, or otherwise realigned. |
 | `defaultIconId` | ID of the fallback icon. |
 | `icons[]` | `id` and `src`, with `src` pointing to a local static asset such as `icons/clinic.svg` under `public/`. A POI-specific icon uses the same registry. |
 | `tags[]` | `id`, localized `label`, and optional `iconId`. |
-| `locations[]` | `id`, localized `name` and `description`, `x`, `y`, `tagIds`, and optional `primaryTagId` and `iconId`. `tagIds` may be empty. |
+| `locations[]` | `id`, localized `name` and `description`, source-image pixel coordinates `x` and `y`, `tagIds`, and optional `primaryTagId` and `iconId`. `tagIds` may be empty. |
 
 - Keep IDs stable and unique within each collection. Use lowercase kebab-case IDs. Validate references, reject repeated tags on a location, and require `primaryTagId`, if present, to appear in that location's `tagIds`. Reject out-of-bounds or non-finite coordinates and report the affected record or field.
-- Coordinates are normalized to the full artwork. The top-left corner is `(0, 0)` and the bottom-right corner is `(1, 1)`. The X axis grows rightward and the Y axis grows downward. With an explicit OpenLayers extent of `[0, 0, width, height]`, convert `(x, y)` to `[x * width, (1 - y) * height]`. Use the inverse when capturing a point from a map click. Use the same extent for the projection, tile source, and initial view fit.
+- Store `x` and `y` in pixels of the full-resolution source image. The top-left corner is `(0, 0)`. The X axis grows rightward and the Y axis grows downward. Allow fractional pixel positions within `0 <= x < width` and `0 <= y < height`. With an explicit OpenLayers extent of `[0, 0, width, height]`, convert `(x, y)` to `[x, height - y]`. Convert a map coordinate `[mapX, mapY]` back to `(mapX, height - mapY)` when capturing or dragging a point. Use the same extent for the projection, tile source, and initial view fit.
 - Resolve marker icons in this order. Use the location's `iconId` if set. Then use the `primaryTagId` tag's icon if available. Then use the first tag with an icon in `tagIds` order. Finally, use `defaultIconId`.
 
 ## Localization
