@@ -9,6 +9,7 @@ type Dictionary<Ui> = {
   ui: Ui;
   sources: Record<string, string>;
   locations: LocationDictionary;
+  tags: Record<string, { label: string }>;
 };
 
 async function loadDictionary<Ui>(locale: Locale): Promise<Dictionary<Ui>> {
@@ -40,6 +41,9 @@ export async function loadLocale(locale: Locale) {
   const words: PluralLabels = translation?.ui.locations ?? en.ui.locations;
   return {
     messages: { ...en.ui, ...translation?.ui },
+    tagLabel(id: string) {
+      return translation?.tags[id]?.label ?? en.tags[id]?.label ?? id;
+    },
     locationText(reference: string) {
       const [publicationId, code] = reference.split(':');
       const localized = translation?.locations[publicationId]?.[code];

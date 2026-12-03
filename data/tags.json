@@ -1,0 +1,509 @@
+[
+  {
+    "id": "transport"
+  },
+  {
+    "id": "transport.rail"
+  },
+  {
+    "id": "transport.rail.ncart"
+  },
+  {
+    "id": "transport.rail.ncart.station"
+  },
+  {
+    "id": "transport.rail.ncart.line"
+  },
+  {
+    "id": "transport.rail.ncart.line.red"
+  },
+  {
+    "id": "transport.rail.ncart.line.green"
+  },
+  {
+    "id": "transport.rail.ncart.line.blue"
+  },
+  {
+    "id": "transport.rail.ncart.line.orange"
+  },
+  {
+    "id": "transport.rail.monorail"
+  },
+  {
+    "id": "transport.rail.monorail.station"
+  },
+  {
+    "id": "transport.rail.freight"
+  },
+  {
+    "id": "transport.rail.freight.stop"
+  },
+  {
+    "id": "transport.rail.freight.yard"
+  },
+  {
+    "id": "transport.water"
+  },
+  {
+    "id": "transport.water.taxi"
+  },
+  {
+    "id": "transport.water.dock"
+  },
+  {
+    "id": "transport.water.cargo-port"
+  },
+  {
+    "id": "transport.road"
+  },
+  {
+    "id": "transport.road.taxi"
+  },
+  {
+    "id": "transport.air"
+  },
+  {
+    "id": "transport.air.airport"
+  },
+  {
+    "id": "transport.air.taxi"
+  },
+  {
+    "id": "transport.space"
+  },
+  {
+    "id": "transport.space.spaceport"
+  },
+  {
+    "id": "entertainment"
+  },
+  {
+    "id": "entertainment.bar"
+  },
+  {
+    "id": "entertainment.restaurant"
+  },
+  {
+    "id": "entertainment.restaurant.cafe"
+  },
+  {
+    "id": "entertainment.restaurant.street-food"
+  },
+  {
+    "id": "entertainment.restaurant.fine-dining"
+  },
+  {
+    "id": "entertainment.club"
+  },
+  {
+    "id": "entertainment.club.nightclub"
+  },
+  {
+    "id": "entertainment.club.country-club"
+  },
+  {
+    "id": "entertainment.games"
+  },
+  {
+    "id": "entertainment.games.arcade"
+  },
+  {
+    "id": "entertainment.games.laser-tag"
+  },
+  {
+    "id": "entertainment.games.casino"
+  },
+  {
+    "id": "entertainment.performance"
+  },
+  {
+    "id": "entertainment.attraction"
+  },
+  {
+    "id": "entertainment.sport"
+  },
+  {
+    "id": "corp"
+  },
+  {
+    "id": "corp.militech"
+  },
+  {
+    "id": "corp.biotechnica"
+  },
+  {
+    "id": "corp.danger-gal"
+  },
+  {
+    "id": "corp.night-corp"
+  },
+  {
+    "id": "corp.petrochem"
+  },
+  {
+    "id": "corp.sovoil"
+  },
+  {
+    "id": "corp.trauma-team"
+  },
+  {
+    "id": "corp.continental-brands"
+  },
+  {
+    "id": "corp.orbital-air"
+  },
+  {
+    "id": "corp.network-54"
+  },
+  {
+    "id": "corp.ziggurat"
+  },
+  {
+    "id": "corp.dynalar"
+  },
+  {
+    "id": "corp.rocklin-augmentics"
+  },
+  {
+    "id": "corp.segotari"
+  },
+  {
+    "id": "corp.zhirafa"
+  },
+  {
+    "id": "corp.lazarus"
+  },
+  {
+    "id": "corp.merrill-asukaga-and-finch"
+  },
+  {
+    "id": "corp.raven-microcybernetics"
+  },
+  {
+    "id": "corp.sanroo"
+  },
+  {
+    "id": "corp.worldsat"
+  },
+  {
+    "id": "corp.gunmart"
+  },
+  {
+    "id": "corp.yang-s-wheels"
+  },
+  {
+    "id": "gang"
+  },
+  {
+    "id": "gang.maelstrom"
+  },
+  {
+    "id": "gang.red-chrome-legion"
+  },
+  {
+    "id": "gang.g3"
+  },
+  {
+    "id": "gang.tyger-claws"
+  },
+  {
+    "id": "gang.princesses-of-justice"
+  },
+  {
+    "id": "gang.deadwoods"
+  },
+  {
+    "id": "gang.kimen-gumi"
+  },
+  {
+    "id": "gang.iron-sights"
+  },
+  {
+    "id": "gang.weng-fang-tong"
+  },
+  {
+    "id": "gang.dragula-racers"
+  },
+  {
+    "id": "gang.voodoo-boys"
+  },
+  {
+    "id": "gang.philharmonic-vampyres"
+  },
+  {
+    "id": "gang.sinful-adams"
+  },
+  {
+    "id": "gang.sixth-street"
+  },
+  {
+    "id": "gang.wild-things"
+  },
+  {
+    "id": "gang.albino-alligators"
+  },
+  {
+    "id": "gang.piranhas"
+  },
+  {
+    "id": "gang.muses"
+  },
+  {
+    "id": "edgerunner"
+  },
+  {
+    "id": "edgerunner.hangout"
+  },
+  {
+    "id": "edgerunner.jobs"
+  },
+  {
+    "id": "edgerunner.tech"
+  },
+  {
+    "id": "nomad"
+  },
+  {
+    "id": "nomad.aldecaldos"
+  },
+  {
+    "id": "nomad.jodes"
+  },
+  {
+    "id": "housing"
+  },
+  {
+    "id": "housing.conapt"
+  },
+  {
+    "id": "housing.apartments"
+  },
+  {
+    "id": "housing.studio"
+  },
+  {
+    "id": "housing.cube-hotel"
+  },
+  {
+    "id": "housing.cargo-community"
+  },
+  {
+    "id": "housing.megabuilding"
+  },
+  {
+    "id": "housing.private-residence"
+  },
+  {
+    "id": "lodging"
+  },
+  {
+    "id": "lodging.hotel"
+  },
+  {
+    "id": "lodging.motel"
+  },
+  {
+    "id": "medical"
+  },
+  {
+    "id": "medical.hospital"
+  },
+  {
+    "id": "medical.clinic"
+  },
+  {
+    "id": "medical.ripperdoc"
+  },
+  {
+    "id": "medical.pharmacy"
+  },
+  {
+    "id": "medical.emergency-response"
+  },
+  {
+    "id": "commerce"
+  },
+  {
+    "id": "commerce.market"
+  },
+  {
+    "id": "commerce.market.night"
+  },
+  {
+    "id": "commerce.grocery"
+  },
+  {
+    "id": "commerce.weapons"
+  },
+  {
+    "id": "commerce.cyberware"
+  },
+  {
+    "id": "commerce.books"
+  },
+  {
+    "id": "commerce.vehicles"
+  },
+  {
+    "id": "commerce.bank"
+  },
+  {
+    "id": "services"
+  },
+  {
+    "id": "services.fixer"
+  },
+  {
+    "id": "services.garage"
+  },
+  {
+    "id": "services.courier"
+  },
+  {
+    "id": "services.storage"
+  },
+  {
+    "id": "services.laundry"
+  },
+  {
+    "id": "services.salon"
+  },
+  {
+    "id": "services.crematorium"
+  },
+  {
+    "id": "industry"
+  },
+  {
+    "id": "industry.factory"
+  },
+  {
+    "id": "industry.refinery"
+  },
+  {
+    "id": "industry.warehouse"
+  },
+  {
+    "id": "industry.research"
+  },
+  {
+    "id": "industry.construction"
+  },
+  {
+    "id": "industry.mine"
+  },
+  {
+    "id": "infrastructure"
+  },
+  {
+    "id": "infrastructure.power"
+  },
+  {
+    "id": "infrastructure.water"
+  },
+  {
+    "id": "infrastructure.waste"
+  },
+  {
+    "id": "government"
+  },
+  {
+    "id": "government.city-hall"
+  },
+  {
+    "id": "government.court"
+  },
+  {
+    "id": "government.consulate"
+  },
+  {
+    "id": "government.public-office"
+  },
+  {
+    "id": "security"
+  },
+  {
+    "id": "security.police"
+  },
+  {
+    "id": "security.fire"
+  },
+  {
+    "id": "security.military"
+  },
+  {
+    "id": "security.private"
+  },
+  {
+    "id": "security.detention"
+  },
+  {
+    "id": "security.checkpoint"
+  },
+  {
+    "id": "education"
+  },
+  {
+    "id": "education.university"
+  },
+  {
+    "id": "education.school"
+  },
+  {
+    "id": "education.trade-school"
+  },
+  {
+    "id": "education.library"
+  },
+  {
+    "id": "education.daycare"
+  },
+  {
+    "id": "media"
+  },
+  {
+    "id": "media.radio"
+  },
+  {
+    "id": "media.newsroom"
+  },
+  {
+    "id": "media.studio"
+  },
+  {
+    "id": "religion"
+  },
+  {
+    "id": "religion.church"
+  },
+  {
+    "id": "religion.temple"
+  },
+  {
+    "id": "religion.shrine"
+  },
+  {
+    "id": "religion.mosque"
+  },
+  {
+    "id": "outdoors"
+  },
+  {
+    "id": "outdoors.park"
+  },
+  {
+    "id": "outdoors.forest"
+  },
+  {
+    "id": "outdoors.farm"
+  },
+  {
+    "id": "landmark"
+  },
+  {
+    "id": "landmark.memorial"
+  },
+  {
+    "id": "landmark.ruins"
+  }
+]

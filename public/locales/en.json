@@ -8,6 +8,7 @@
     "russian": "Русский",
     "controls": "Map controls",
     "locationDetails": "Locations at this marker",
+    "locationTags": "Tags",
     "closeDetails": "Close location details",
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
@@ -18,7 +19,515 @@
       "other": "locations"
     }
   },
-  "tags": {},
+  "tags": {
+    "transport": {
+      "label": "Transport"
+    },
+    "transport.rail": {
+      "label": "Rail"
+    },
+    "transport.rail.ncart": {
+      "label": "NCART"
+    },
+    "transport.rail.ncart.station": {
+      "label": "NCART stations"
+    },
+    "transport.rail.ncart.line": {
+      "label": "NCART lines"
+    },
+    "transport.rail.ncart.line.red": {
+      "label": "NCART Red Line"
+    },
+    "transport.rail.ncart.line.green": {
+      "label": "NCART Green Line"
+    },
+    "transport.rail.ncart.line.blue": {
+      "label": "NCART Blue Line"
+    },
+    "transport.rail.ncart.line.orange": {
+      "label": "NCART Orange Line"
+    },
+    "transport.rail.monorail": {
+      "label": "Monorail"
+    },
+    "transport.rail.monorail.station": {
+      "label": "Monorail stations"
+    },
+    "transport.rail.freight": {
+      "label": "Freight rail"
+    },
+    "transport.rail.freight.stop": {
+      "label": "Freight rail stops"
+    },
+    "transport.rail.freight.yard": {
+      "label": "Freight rail yards"
+    },
+    "transport.water": {
+      "label": "Water transport"
+    },
+    "transport.water.taxi": {
+      "label": "Water taxis"
+    },
+    "transport.water.dock": {
+      "label": "Docks"
+    },
+    "transport.water.cargo-port": {
+      "label": "Cargo ports"
+    },
+    "transport.road": {
+      "label": "Road transport"
+    },
+    "transport.road.taxi": {
+      "label": "Road taxis"
+    },
+    "transport.air": {
+      "label": "Air transport"
+    },
+    "transport.air.airport": {
+      "label": "Airports"
+    },
+    "transport.air.taxi": {
+      "label": "Air taxis"
+    },
+    "transport.space": {
+      "label": "Space transport"
+    },
+    "transport.space.spaceport": {
+      "label": "Spaceports"
+    },
+    "entertainment": {
+      "label": "Entertainment"
+    },
+    "entertainment.bar": {
+      "label": "Bars"
+    },
+    "entertainment.restaurant": {
+      "label": "Restaurants"
+    },
+    "entertainment.restaurant.cafe": {
+      "label": "Cafés"
+    },
+    "entertainment.restaurant.street-food": {
+      "label": "Street food"
+    },
+    "entertainment.restaurant.fine-dining": {
+      "label": "Fine dining"
+    },
+    "entertainment.club": {
+      "label": "Clubs"
+    },
+    "entertainment.club.nightclub": {
+      "label": "Nightclubs"
+    },
+    "entertainment.club.country-club": {
+      "label": "Country clubs"
+    },
+    "entertainment.games": {
+      "label": "Games"
+    },
+    "entertainment.games.arcade": {
+      "label": "Arcades"
+    },
+    "entertainment.games.laser-tag": {
+      "label": "Laser tag"
+    },
+    "entertainment.games.casino": {
+      "label": "Casinos"
+    },
+    "entertainment.performance": {
+      "label": "Performance venues"
+    },
+    "entertainment.attraction": {
+      "label": "Attractions"
+    },
+    "entertainment.sport": {
+      "label": "Sports venues"
+    },
+    "corp": {
+      "label": "Corporations"
+    },
+    "corp.militech": {
+      "label": "Militech"
+    },
+    "corp.biotechnica": {
+      "label": "Biotechnica"
+    },
+    "corp.danger-gal": {
+      "label": "Danger Gal"
+    },
+    "corp.night-corp": {
+      "label": "Night Corp"
+    },
+    "corp.petrochem": {
+      "label": "Petrochem"
+    },
+    "corp.sovoil": {
+      "label": "SovOil"
+    },
+    "corp.trauma-team": {
+      "label": "Trauma Team"
+    },
+    "corp.continental-brands": {
+      "label": "Continental Brands"
+    },
+    "corp.orbital-air": {
+      "label": "Orbital Air"
+    },
+    "corp.network-54": {
+      "label": "Network 54"
+    },
+    "corp.ziggurat": {
+      "label": "Ziggurat"
+    },
+    "corp.dynalar": {
+      "label": "Dynalar"
+    },
+    "corp.rocklin-augmentics": {
+      "label": "Rocklin Augmentics"
+    },
+    "corp.segotari": {
+      "label": "Segotari"
+    },
+    "corp.zhirafa": {
+      "label": "Zhirafa"
+    },
+    "corp.lazarus": {
+      "label": "Lazarus"
+    },
+    "corp.merrill-asukaga-and-finch": {
+      "label": "Merrill, Asukaga & Finch"
+    },
+    "corp.raven-microcybernetics": {
+      "label": "Raven Microcybernetics"
+    },
+    "corp.sanroo": {
+      "label": "Sanroo"
+    },
+    "corp.worldsat": {
+      "label": "WorldSat"
+    },
+    "corp.gunmart": {
+      "label": "GunMart"
+    },
+    "corp.yang-s-wheels": {
+      "label": "Yang’s Wheels"
+    },
+    "gang": {
+      "label": "Gangs"
+    },
+    "gang.maelstrom": {
+      "label": "Maelstrom"
+    },
+    "gang.red-chrome-legion": {
+      "label": "Red Chrome Legion"
+    },
+    "gang.g3": {
+      "label": "G3"
+    },
+    "gang.tyger-claws": {
+      "label": "Tyger Claws"
+    },
+    "gang.princesses-of-justice": {
+      "label": "Princesses of Justice"
+    },
+    "gang.deadwoods": {
+      "label": "DeadWoods"
+    },
+    "gang.kimen-gumi": {
+      "label": "Kimen-Gumi"
+    },
+    "gang.iron-sights": {
+      "label": "Iron Sights"
+    },
+    "gang.weng-fang-tong": {
+      "label": "Weng Fang Tong"
+    },
+    "gang.dragula-racers": {
+      "label": "Dragula Racers"
+    },
+    "gang.voodoo-boys": {
+      "label": "Voodoo Boys"
+    },
+    "gang.philharmonic-vampyres": {
+      "label": "Philharmonic Vampyres"
+    },
+    "gang.sinful-adams": {
+      "label": "Sinful Adams"
+    },
+    "gang.sixth-street": {
+      "label": "6th Street"
+    },
+    "gang.wild-things": {
+      "label": "Wild Things"
+    },
+    "gang.albino-alligators": {
+      "label": "Albino Alligators"
+    },
+    "gang.piranhas": {
+      "label": "Piranhas"
+    },
+    "gang.muses": {
+      "label": "Muses"
+    },
+    "edgerunner": {
+      "label": "Edgerunners"
+    },
+    "edgerunner.hangout": {
+      "label": "Edgerunner hangouts"
+    },
+    "edgerunner.jobs": {
+      "label": "Edgerunner jobs"
+    },
+    "edgerunner.tech": {
+      "label": "Edgerunner tech"
+    },
+    "nomad": {
+      "label": "Nomads"
+    },
+    "nomad.aldecaldos": {
+      "label": "Aldecaldos"
+    },
+    "nomad.jodes": {
+      "label": "Jodes"
+    },
+    "housing": {
+      "label": "Housing"
+    },
+    "housing.conapt": {
+      "label": "Corporate conapts"
+    },
+    "housing.apartments": {
+      "label": "Apartments"
+    },
+    "housing.studio": {
+      "label": "Studio apartments"
+    },
+    "housing.cube-hotel": {
+      "label": "Cube hotels"
+    },
+    "housing.cargo-community": {
+      "label": "Cargo container communities"
+    },
+    "housing.megabuilding": {
+      "label": "Megabuildings"
+    },
+    "housing.private-residence": {
+      "label": "Private residences"
+    },
+    "lodging": {
+      "label": "Lodging"
+    },
+    "lodging.hotel": {
+      "label": "Hotels"
+    },
+    "lodging.motel": {
+      "label": "Motels"
+    },
+    "medical": {
+      "label": "Medicine"
+    },
+    "medical.hospital": {
+      "label": "Hospitals"
+    },
+    "medical.clinic": {
+      "label": "Clinics"
+    },
+    "medical.ripperdoc": {
+      "label": "Ripperdocs"
+    },
+    "medical.pharmacy": {
+      "label": "Pharmacies"
+    },
+    "medical.emergency-response": {
+      "label": "Emergency medical services"
+    },
+    "commerce": {
+      "label": "Commerce"
+    },
+    "commerce.market": {
+      "label": "Markets"
+    },
+    "commerce.market.night": {
+      "label": "Night Markets"
+    },
+    "commerce.grocery": {
+      "label": "Groceries"
+    },
+    "commerce.weapons": {
+      "label": "Weapon shops"
+    },
+    "commerce.cyberware": {
+      "label": "Cyberware shops"
+    },
+    "commerce.books": {
+      "label": "Bookshops"
+    },
+    "commerce.vehicles": {
+      "label": "Vehicle sales"
+    },
+    "commerce.bank": {
+      "label": "Banks"
+    },
+    "services": {
+      "label": "Services"
+    },
+    "services.fixer": {
+      "label": "Fixer contacts"
+    },
+    "services.garage": {
+      "label": "Garages"
+    },
+    "services.courier": {
+      "label": "Courier services"
+    },
+    "services.storage": {
+      "label": "Storage"
+    },
+    "services.laundry": {
+      "label": "Laundries"
+    },
+    "services.salon": {
+      "label": "Salons"
+    },
+    "services.crematorium": {
+      "label": "Crematoriums"
+    },
+    "industry": {
+      "label": "Industry"
+    },
+    "industry.factory": {
+      "label": "Factories"
+    },
+    "industry.refinery": {
+      "label": "Refineries"
+    },
+    "industry.warehouse": {
+      "label": "Warehouses"
+    },
+    "industry.research": {
+      "label": "Research facilities"
+    },
+    "industry.construction": {
+      "label": "Construction sites"
+    },
+    "industry.mine": {
+      "label": "Mines"
+    },
+    "infrastructure": {
+      "label": "Infrastructure"
+    },
+    "infrastructure.power": {
+      "label": "Power infrastructure"
+    },
+    "infrastructure.water": {
+      "label": "Water infrastructure"
+    },
+    "infrastructure.waste": {
+      "label": "Waste facilities"
+    },
+    "government": {
+      "label": "Government"
+    },
+    "government.city-hall": {
+      "label": "City halls"
+    },
+    "government.court": {
+      "label": "Courts"
+    },
+    "government.consulate": {
+      "label": "Consulates"
+    },
+    "government.public-office": {
+      "label": "Public offices"
+    },
+    "security": {
+      "label": "Security and emergency services"
+    },
+    "security.police": {
+      "label": "Police"
+    },
+    "security.fire": {
+      "label": "Fire services"
+    },
+    "security.military": {
+      "label": "Military facilities"
+    },
+    "security.private": {
+      "label": "Private security"
+    },
+    "security.detention": {
+      "label": "Detention facilities"
+    },
+    "security.checkpoint": {
+      "label": "Checkpoints"
+    },
+    "education": {
+      "label": "Education"
+    },
+    "education.university": {
+      "label": "Universities"
+    },
+    "education.school": {
+      "label": "Schools"
+    },
+    "education.trade-school": {
+      "label": "Trade schools"
+    },
+    "education.library": {
+      "label": "Libraries"
+    },
+    "education.daycare": {
+      "label": "Childcare"
+    },
+    "media": {
+      "label": "Media"
+    },
+    "media.radio": {
+      "label": "Radio stations"
+    },
+    "media.newsroom": {
+      "label": "Newsrooms"
+    },
+    "media.studio": {
+      "label": "Studios"
+    },
+    "religion": {
+      "label": "Religion"
+    },
+    "religion.church": {
+      "label": "Churches"
+    },
+    "religion.temple": {
+      "label": "Temples"
+    },
+    "religion.shrine": {
+      "label": "Shrines"
+    },
+    "religion.mosque": {
+      "label": "Mosques"
+    },
+    "outdoors": {
+      "label": "Outdoors"
+    },
+    "outdoors.park": {
+      "label": "Parks"
+    },
+    "outdoors.forest": {
+      "label": "Forests"
+    },
+    "outdoors.farm": {
+      "label": "Farms"
+    },
+    "landmark": {
+      "label": "Landmarks"
+    },
+    "landmark.memorial": {
+      "label": "Memorials"
+    },
+    "landmark.ruins": {
+      "label": "Ruins"
+    }
+  },
   "sources": {
     "night_city_atlas": "Night City Atlas",
     "conapts_and_apartments": "Corporate Conapts & Studio Apartments",

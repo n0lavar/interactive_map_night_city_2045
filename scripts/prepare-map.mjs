@@ -7,6 +7,7 @@ const { width, height, tileBaseUrl } = await readJson('data/map.json');
 const { schemaVersion, sources, points } = await readJson('data/locations.json');
 const sourceIdPattern = /^[a-z][a-z0-9_-]*$/;
 const codePattern = /^[A-Z]+\d+[a-z]?$/;
+const tagPathPattern = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?:\.[a-z][a-z0-9]*(?:-[a-z0-9]+)*)*$/;
 
 if (schemaVersion !== 5) {
   throw new Error(`Unsupported point catalog version: ${schemaVersion}`);
@@ -14,18 +15,46 @@ if (schemaVersion !== 5) {
 if (new Set(sources).size !== sources.length || !sources.every((source) => sourceIdPattern.test(source))) {
   throw new Error('Publication source IDs must be valid and unique.');
 }
-const { sources: sourceTitles, locations: english } = await readJson('public/locales/en.json');
+const { sources: sourceTitles, locations: english, tags: englishTags } = await readJson('public/locales/en.json');
 const russian = (await readJson('public/locales/ru.json')).locations;
+const tagDefinitions = await readJson('data/tags.json');
+const registeredTags = new Set();
+for (const { id } of tagDefinitions) {
+  if (typeof id !== 'string' || !tagPathPattern.test(id) || registeredTags.has(id)) {
+    throw new Error(`Invalid or duplicate tag path: ${id}`);
+  }
+  const label = englishTags[id]?.label;
+  if (typeof label !== 'string' || !label.trim()) {
+    throw new Error(`Missing English label for tag: ${id}`);
+  }
+  registeredTags.add(id);
+}
+for (const id of registeredTags) {
+  const separator = id.lastIndexOf('.');
+  if (separator >= 0 && !registeredTags.has(id.slice(0, separator))) {
+    throw new Error(`Missing parent for tag: ${id}`);
+  }
+}
 const publications = await Promise.all(sources.map(async (source) => [source, await readJson(`data/${source}.json`)]));
 const publishedKeys = new Set();
 for (const [source, entries] of publications) {
   if (!sourceTitles[source]?.trim() || !Array.isArray(entries) || entries.length === 0) {
     throw new Error(`Missing publication title or records: ${source}`);
   }
-  for (const { code } of entries) {
+  for (const { code, tags = [] } of entries) {
     const key = `${source}:${code}`;
     if (!codePattern.test(code) || publishedKeys.has(key)) {
       throw new Error(`Invalid or duplicate publication record: ${key}`);
+    }
+    if (!Array.isArray(tags)) {
+      throw new Error(`Tags must be an array: ${key}`);
+    }
+    const locationTags = new Set();
+    for (const tag of tags) {
+      if (!registeredTags.has(tag) || locationTags.has(tag)) {
+        throw new Error(`Unknown or duplicate tag ${tag} on ${key}`);
+      }
+      locationTags.add(tag);
     }
     publishedKeys.add(key);
   }

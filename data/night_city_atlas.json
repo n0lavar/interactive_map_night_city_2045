@@ -1,470 +1,999 @@
 [
   {
-    "code": "A1"
+    "code": "A1",
+    "tags": [
+      "housing.apartments"
+    ]
   },
   {
-    "code": "A2"
+    "code": "A2",
+    "tags": [
+      "entertainment.bar"
+    ]
   },
   {
-    "code": "A3"
+    "code": "A3",
+    "tags": [
+      "corp.continental-brands",
+      "housing.conapt"
+    ]
   },
   {
-    "code": "A4"
+    "code": "A4",
+    "tags": [
+      "housing.cube-hotel"
+    ]
   },
   {
-    "code": "A5"
+    "code": "A5",
+    "tags": [
+      "corp.danger-gal",
+      "housing.conapt"
+    ]
   },
   {
-    "code": "A6"
+    "code": "A6",
+    "tags": [
+      "corp.danger-gal"
+    ]
   },
   {
-    "code": "A7"
+    "code": "A7",
+    "tags": [
+      "entertainment.bar"
+    ]
   },
   {
-    "code": "A8"
+    "code": "A8",
+    "tags": [
+      "entertainment.bar",
+      "entertainment.games"
+    ]
   },
   {
-    "code": "A9"
+    "code": "A9",
+    "tags": [
+      "religion.church"
+    ]
   },
   {
-    "code": "A10"
+    "code": "A10",
+    "tags": [
+      "entertainment.restaurant.fine-dining"
+    ]
   },
   {
-    "code": "A11"
+    "code": "A11",
+    "tags": [
+      "entertainment.bar",
+      "edgerunner.tech"
+    ]
   },
   {
-    "code": "A12"
+    "code": "A12",
+    "tags": [
+      "entertainment.restaurant"
+    ]
   },
   {
-    "code": "A13"
+    "code": "A13",
+    "tags": [
+      "services"
+    ]
   },
   {
-    "code": "B1"
+    "code": "B1",
+    "tags": [
+      "entertainment.bar",
+      "edgerunner.hangout"
+    ]
   },
   {
-    "code": "B2"
+    "code": "B2",
+    "tags": [
+      "entertainment.restaurant"
+    ]
   },
   {
-    "code": "B3"
+    "code": "B3",
+    "tags": [
+      "medical.hospital"
+    ]
   },
   {
-    "code": "B4"
+    "code": "B4",
+    "tags": [
+      "entertainment"
+    ]
   },
   {
-    "code": "B5"
+    "code": "B5",
+    "tags": [
+      "entertainment.attraction"
+    ]
   },
   {
-    "code": "B6"
+    "code": "B6",
+    "tags": [
+      "entertainment.restaurant.fine-dining"
+    ]
   },
   {
-    "code": "B7"
+    "code": "B7",
+    "tags": [
+      "housing.apartments"
+    ]
   },
   {
-    "code": "B8"
+    "code": "B8",
+    "tags": [
+      "housing.cube-hotel"
+    ]
   },
   {
-    "code": "B9"
+    "code": "B9",
+    "tags": [
+      "entertainment.sport",
+      "entertainment.performance"
+    ]
   },
   {
-    "code": "B10"
+    "code": "B10",
+    "tags": [
+      "services"
+    ]
   },
   {
-    "code": "B11"
+    "code": "B11",
+    "tags": [
+      "medical.emergency-response"
+    ]
   },
   {
-    "code": "B12"
+    "code": "B12",
+    "tags": [
+      "housing.cube-hotel"
+    ]
   },
   {
-    "code": "B13"
+    "code": "B13",
+    "tags": [
+      "corp.ziggurat",
+      "housing.conapt"
+    ]
   },
   {
-    "code": "C1"
+    "code": "C1",
+    "tags": [
+      "housing.apartments"
+    ]
   },
   {
-    "code": "C2"
+    "code": "C2",
+    "tags": [
+      "corp.continental-brands",
+      "commerce.grocery"
+    ]
   },
   {
-    "code": "C3"
+    "code": "C3",
+    "tags": [
+      "corp"
+    ]
   },
   {
-    "code": "C4"
+    "code": "C4",
+    "tags": [
+      "entertainment.club.nightclub"
+    ]
   },
   {
-    "code": "C5"
+    "code": "C5",
+    "tags": [
+      "security.fire"
+    ]
   },
   {
-    "code": "D1"
+    "code": "D1",
+    "tags": [
+      "landmark.ruins",
+      "gang.maelstrom"
+    ]
   },
   {
-    "code": "D2"
+    "code": "D2",
+    "tags": [
+      "landmark.ruins",
+      "corp.network-54"
+    ]
   },
   {
-    "code": "D3"
+    "code": "D3",
+    "tags": [
+      "commerce.weapons",
+      "entertainment.sport"
+    ]
   },
   {
-    "code": "D4"
+    "code": "D4",
+    "tags": [
+      "entertainment.club.nightclub",
+      "gang.maelstrom"
+    ]
   },
   {
-    "code": "E1"
+    "code": "E1",
+    "tags": [
+      "housing.cargo-community"
+    ]
   },
   {
-    "code": "E2"
+    "code": "E2",
+    "tags": [
+      "entertainment.bar",
+      "gang.red-chrome-legion"
+    ]
   },
   {
-    "code": "E3"
+    "code": "E3",
+    "tags": [
+      "entertainment.bar",
+      "edgerunner.hangout"
+    ]
   },
   {
-    "code": "E4"
+    "code": "E4",
+    "tags": [
+      "corp"
+    ]
   },
   {
-    "code": "E5"
+    "code": "E5",
+    "tags": [
+      "housing.apartments"
+    ]
   },
   {
-    "code": "F1"
+    "code": "F1",
+    "tags": [
+      "corp.biotechnica",
+      "industry.research"
+    ]
   },
   {
-    "code": "F2"
+    "code": "F2",
+    "tags": [
+      "corp.biotechnica",
+      "housing.conapt"
+    ]
   },
   {
-    "code": "F3"
+    "code": "F3",
+    "tags": [
+      "entertainment.performance",
+      "gang.philharmonic-vampyres"
+    ]
   },
   {
-    "code": "F4"
+    "code": "F4",
+    "tags": [
+      "education.university"
+    ]
   },
   {
-    "code": "F5"
+    "code": "F5",
+    "tags": [
+      "housing.apartments"
+    ]
   },
   {
-    "code": "F6"
+    "code": "F6",
+    "tags": [
+      "housing",
+      "gang.princesses-of-justice"
+    ]
   },
   {
-    "code": "F7"
+    "code": "F7",
+    "tags": [
+      "outdoors.farm",
+      "commerce.market"
+    ]
   },
   {
-    "code": "F8"
+    "code": "F8",
+    "tags": [
+      "housing.cube-hotel"
+    ]
   },
   {
-    "code": "F9"
+    "code": "F9",
+    "tags": [
+      "entertainment.bar"
+    ]
   },
   {
-    "code": "G1"
+    "code": "G1",
+    "tags": [
+      "commerce.bank"
+    ]
   },
   {
-    "code": "G2"
+    "code": "G2",
+    "tags": [
+      "entertainment.bar"
+    ]
   },
   {
-    "code": "G3"
+    "code": "G3",
+    "tags": [
+      "entertainment.bar"
+    ]
   },
   {
-    "code": "G4"
+    "code": "G4",
+    "tags": [
+      "government.city-hall"
+    ]
   },
   {
-    "code": "G5"
+    "code": "G5",
+    "tags": [
+      "security.police"
+    ]
   },
   {
-    "code": "G6"
+    "code": "G6",
+    "tags": [
+      "entertainment.club.nightclub",
+      "services.fixer"
+    ]
   },
   {
-    "code": "G7"
+    "code": "G7",
+    "tags": [
+      "housing.apartments"
+    ]
   },
   {
-    "code": "G8"
+    "code": "G8",
+    "tags": [
+      "government.court",
+      "security.detention"
+    ]
   },
   {
-    "code": "G9"
+    "code": "G9",
+    "tags": [
+      "entertainment.restaurant.cafe"
+    ]
   },
   {
-    "code": "G10"
+    "code": "G10",
+    "tags": [
+      "corp.merrill-asukaga-and-finch",
+      "commerce.bank"
+    ]
   },
   {
-    "code": "G11"
+    "code": "G11",
+    "tags": [
+      "outdoors.park"
+    ]
   },
   {
-    "code": "G12"
+    "code": "G12",
+    "tags": [
+      "corp.raven-microcybernetics"
+    ]
   },
   {
-    "code": "G13"
+    "code": "G13",
+    "tags": [
+      "housing.cube-hotel"
+    ]
   },
   {
-    "code": "H1"
+    "code": "H1",
+    "tags": [
+      "medical.hospital"
+    ]
   },
   {
-    "code": "H2"
+    "code": "H2",
+    "tags": [
+      "lodging.hotel"
+    ]
   },
   {
-    "code": "H3"
+    "code": "H3",
+    "tags": [
+      "commerce.vehicles"
+    ]
   },
   {
-    "code": "H4"
+    "code": "H4",
+    "tags": [
+      "commerce.grocery"
+    ]
   },
   {
-    "code": "H5"
+    "code": "H5",
+    "tags": [
+      "housing.cargo-community"
+    ]
   },
   {
-    "code": "H6"
+    "code": "H6",
+    "tags": [
+      "housing.cube-hotel"
+    ]
   },
   {
-    "code": "I1"
+    "code": "I1",
+    "tags": [
+      "housing",
+      "gang.sinful-adams"
+    ]
   },
   {
-    "code": "I2"
+    "code": "I2",
+    "tags": [
+      "entertainment.club"
+    ]
   },
   {
-    "code": "I3"
+    "code": "I3",
+    "tags": [
+      "medical.ripperdoc",
+      "gang.tyger-claws"
+    ]
   },
   {
-    "code": "I4"
+    "code": "I4",
+    "tags": [
+      "housing.studio"
+    ]
   },
   {
-    "code": "I5"
+    "code": "I5",
+    "tags": [
+      "entertainment.bar",
+      "edgerunner.hangout",
+      "entertainment.sport"
+    ]
   },
   {
-    "code": "I6"
+    "code": "I6",
+    "tags": [
+      "housing.cargo-community"
+    ]
   },
   {
-    "code": "I7"
+    "code": "I7",
+    "tags": [
+      "landmark.ruins"
+    ]
   },
   {
-    "code": "I8"
+    "code": "I8",
+    "tags": [
+      "housing.cargo-community"
+    ]
   },
   {
-    "code": "J1"
+    "code": "J1",
+    "tags": [
+      "commerce.market.night",
+      "services.fixer"
+    ]
   },
   {
-    "code": "J2"
+    "code": "J2",
+    "tags": [
+      "housing.studio"
+    ]
   },
   {
-    "code": "J3"
+    "code": "J3",
+    "tags": [
+      "housing.cargo-community"
+    ]
   },
   {
-    "code": "J4"
+    "code": "J4",
+    "tags": [
+      "housing",
+      "nomad"
+    ]
   },
   {
-    "code": "J5"
+    "code": "J5",
+    "tags": [
+      "medical.ripperdoc",
+      "commerce.cyberware"
+    ]
   },
   {
-    "code": "J6"
+    "code": "J6",
+    "tags": [
+      "entertainment.bar"
+    ]
   },
   {
-    "code": "J7"
+    "code": "J7",
+    "tags": [
+      "housing.studio"
+    ]
   },
   {
-    "code": "K1"
+    "code": "K1",
+    "tags": [
+      "services.crematorium"
+    ]
   },
   {
-    "code": "L1"
+    "code": "L1",
+    "tags": [
+      "medical.clinic"
+    ]
   },
   {
-    "code": "L2"
+    "code": "L2",
+    "tags": [
+      "entertainment.restaurant",
+      "entertainment.bar"
+    ]
   },
   {
-    "code": "L3"
+    "code": "L3",
+    "tags": [
+      "housing.cargo-community",
+      "gang.iron-sights"
+    ]
   },
   {
-    "code": "L4"
+    "code": "L4",
+    "tags": [
+      "housing.cargo-community"
+    ]
   },
   {
-    "code": "M1"
+    "code": "M1",
+    "tags": [
+      "corp.militech",
+      "housing.conapt"
+    ]
   },
   {
-    "code": "M2"
+    "code": "M2",
+    "tags": [
+      "corp.militech"
+    ]
   },
   {
-    "code": "N1"
+    "code": "N1",
+    "tags": [
+      "security.police"
+    ]
   },
   {
-    "code": "N2"
+    "code": "N2",
+    "tags": [
+      "housing"
+    ]
   },
   {
-    "code": "N3"
+    "code": "N3",
+    "tags": [
+      "housing.conapt",
+      "corp.petrochem",
+      "corp.sovoil"
+    ]
   },
   {
-    "code": "N4"
+    "code": "N4",
+    "tags": [
+      "corp.petrochem"
+    ]
   },
   {
-    "code": "N5"
+    "code": "N5",
+    "tags": [
+      "entertainment.bar"
+    ]
   },
   {
-    "code": "N6"
+    "code": "N6",
+    "tags": [
+      "entertainment.sport",
+      "gang.wild-things"
+    ]
   },
   {
-    "code": "N7"
+    "code": "N7",
+    "tags": [
+      "entertainment.bar"
+    ]
   },
   {
-    "code": "N8"
+    "code": "N8",
+    "tags": [
+      "entertainment.club.nightclub"
+    ]
   },
   {
-    "code": "N9"
+    "code": "N9",
+    "tags": [
+      "corp.sovoil"
+    ]
   },
   {
-    "code": "N10"
+    "code": "N10",
+    "tags": [
+      "corp.trauma-team",
+      "housing.conapt"
+    ]
   },
   {
-    "code": "N11"
+    "code": "N11",
+    "tags": [
+      "corp.trauma-team",
+      "medical.emergency-response"
+    ]
   },
   {
-    "code": "N12"
+    "code": "N12",
+    "tags": [
+      "entertainment.bar"
+    ]
   },
   {
-    "code": "N13"
+    "code": "N13",
+    "tags": [
+      "housing.cube-hotel"
+    ]
   },
   {
-    "code": "O1"
+    "code": "O1",
+    "tags": [
+      "entertainment.performance"
+    ]
   },
   {
-    "code": "O2"
+    "code": "O2",
+    "tags": [
+      "entertainment.restaurant",
+      "entertainment.bar"
+    ]
   },
   {
-    "code": "P1"
+    "code": "P1",
+    "tags": [
+      "commerce.market"
+    ]
   },
   {
-    "code": "P2"
+    "code": "P2",
+    "tags": [
+      "entertainment.club.nightclub",
+      "entertainment.performance"
+    ]
   },
   {
-    "code": "P3"
+    "code": "P3",
+    "tags": [
+      "lodging.motel"
+    ]
   },
   {
-    "code": "P4"
+    "code": "P4",
+    "tags": [
+      "housing.cube-hotel"
+    ]
   },
   {
-    "code": "P5"
+    "code": "P5",
+    "tags": [
+      "corp.network-54",
+      "media"
+    ]
   },
   {
-    "code": "P6"
+    "code": "P6",
+    "tags": [
+      "corp.network-54",
+      "housing.conapt"
+    ]
   },
   {
-    "code": "P7"
+    "code": "P7",
+    "tags": [
+      "security.fire"
+    ]
   },
   {
-    "code": "P8"
+    "code": "P8",
+    "tags": [
+      "housing.cargo-community"
+    ]
   },
   {
-    "code": "P9"
+    "code": "P9",
+    "tags": [
+      "corp.rocklin-augmentics",
+      "industry.research",
+      "medical.hospital"
+    ]
   },
   {
-    "code": "P10"
+    "code": "P10",
+    "tags": [
+      "corp.rocklin-augmentics",
+      "housing.conapt"
+    ]
   },
   {
-    "code": "P11"
+    "code": "P11",
+    "tags": [
+      "corp.worldsat"
+    ]
   },
   {
-    "code": "Q1"
+    "code": "Q1",
+    "tags": [
+      "entertainment.bar"
+    ]
   },
   {
-    "code": "Q2"
+    "code": "Q2",
+    "tags": [
+      "entertainment.club.nightclub"
+    ]
   },
   {
-    "code": "Q3"
+    "code": "Q3",
+    "tags": [
+      "housing.conapt"
+    ]
   },
   {
-    "code": "Q4"
+    "code": "Q4",
+    "tags": [
+      "landmark.memorial"
+    ]
   },
   {
-    "code": "S1"
+    "code": "S1",
+    "tags": [
+      "services.storage"
+    ]
   },
   {
-    "code": "T1"
+    "code": "T1",
+    "tags": [
+      "corp.dynalar",
+      "housing.apartments"
+    ]
   },
   {
-    "code": "T2"
+    "code": "T2",
+    "tags": [
+      "gang.sixth-street"
+    ]
   },
   {
-    "code": "T3"
+    "code": "T3",
+    "tags": [
+      "corp.biotechnica",
+      "outdoors.park"
+    ]
   },
   {
-    "code": "T4"
+    "code": "T4",
+    "tags": [
+      "housing.studio"
+    ]
   },
   {
-    "code": "T5"
+    "code": "T5",
+    "tags": [
+      "corp.dynalar",
+      "industry.research"
+    ]
   },
   {
-    "code": "T6"
+    "code": "T6",
+    "tags": [
+      "entertainment.bar",
+      "edgerunner.hangout"
+    ]
   },
   {
-    "code": "T7"
+    "code": "T7",
+    "tags": [
+      "commerce"
+    ]
   },
   {
-    "code": "T8"
+    "code": "T8",
+    "tags": [
+      "medical.clinic",
+      "medical.ripperdoc"
+    ]
   },
   {
-    "code": "T9"
+    "code": "T9",
+    "tags": [
+      "housing"
+    ]
   },
   {
-    "code": "T10"
+    "code": "T10",
+    "tags": [
+      "entertainment.sport",
+      "entertainment.club.nightclub",
+      "gang.muses"
+    ]
   },
   {
-    "code": "U1"
+    "code": "U1",
+    "tags": [
+      "services.courier"
+    ]
   },
   {
-    "code": "U2"
+    "code": "U2",
+    "tags": [
+      "housing.apartments",
+      "housing.cargo-community"
+    ]
   },
   {
-    "code": "U3"
+    "code": "U3",
+    "tags": [
+      "corp.yang-s-wheels",
+      "industry.factory",
+      "industry.warehouse"
+    ]
   },
   {
-    "code": "U4"
+    "code": "U4",
+    "tags": [
+      "corp.zhirafa"
+    ]
   },
   {
-    "code": "U5"
+    "code": "U5",
+    "tags": [
+      "corp.zhirafa",
+      "housing.conapt"
+    ]
   },
   {
-    "code": "V1"
+    "code": "V1",
+    "tags": [
+      "nomad.aldecaldos"
+    ]
   },
   {
-    "code": "V2"
+    "code": "V2",
+    "tags": [
+      "security.police"
+    ]
   },
   {
-    "code": "V3"
+    "code": "V3",
+    "tags": [
+      "housing.cargo-community"
+    ]
   },
   {
-    "code": "V4"
+    "code": "V4",
+    "tags": [
+      "housing.apartments"
+    ]
   },
   {
-    "code": "V5"
+    "code": "V5",
+    "tags": [
+      "entertainment.bar"
+    ]
   },
   {
-    "code": "V6"
+    "code": "V6",
+    "tags": [
+      "entertainment.bar"
+    ]
   },
   {
-    "code": "V7"
+    "code": "V7",
+    "tags": [
+      "services.garage",
+      "nomad",
+      "commerce.market.night",
+      "services.fixer"
+    ]
   },
   {
-    "code": "W1"
+    "code": "W1",
+    "tags": [
+      "commerce"
+    ]
   },
   {
-    "code": "W2"
+    "code": "W2",
+    "tags": [
+      "housing.cube-hotel"
+    ]
   },
   {
-    "code": "W3"
+    "code": "W3",
+    "tags": [
+      "entertainment.restaurant"
+    ]
   },
   {
-    "code": "W4"
+    "code": "W4",
+    "tags": [
+      "housing.apartments"
+    ]
   },
   {
-    "code": "W5"
+    "code": "W5",
+    "tags": [
+      "entertainment.attraction",
+      "gang.piranhas"
+    ]
   },
   {
-    "code": "W6"
+    "code": "W6",
+    "tags": [
+      "housing.apartments"
+    ]
   },
   {
-    "code": "W7"
+    "code": "W7",
+    "tags": [
+      "housing.cube-hotel"
+    ]
   },
   {
-    "code": "W8"
+    "code": "W8",
+    "tags": [
+      "entertainment.bar"
+    ]
   },
   {
-    "code": "X1"
+    "code": "X1",
+    "tags": [
+      "gang.albino-alligators",
+      "infrastructure.water"
+    ]
   },
   {
-    "code": "X2"
+    "code": "X2",
+    "tags": [
+      "housing.apartments"
+    ]
   },
   {
-    "code": "X3"
+    "code": "X3",
+    "tags": [
+      "housing.cargo-community"
+    ]
   },
   {
-    "code": "X4"
+    "code": "X4",
+    "tags": [
+      "outdoors.farm"
+    ]
   },
   {
-    "code": "X5"
+    "code": "X5",
+    "tags": [
+      "landmark.ruins",
+      "commerce"
+    ]
   }
 ]

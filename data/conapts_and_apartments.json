@@ -1,62 +1,133 @@
 [
   {
-    "code": "CO1"
+    "code": "CO1",
+    "tags": [
+      "corp.biotechnica",
+      "housing.conapt"
+    ]
   },
   {
-    "code": "CO2"
+    "code": "CO2",
+    "tags": [
+      "corp.continental-brands",
+      "housing.conapt"
+    ]
   },
   {
-    "code": "CO3"
+    "code": "CO3",
+    "tags": [
+      "corp.danger-gal",
+      "housing.conapt"
+    ]
   },
   {
-    "code": "CO4"
+    "code": "CO4",
+    "tags": [
+      "corp.militech",
+      "housing.conapt"
+    ]
   },
   {
-    "code": "CO5"
+    "code": "CO5",
+    "tags": [
+      "corp.network-54",
+      "housing.conapt"
+    ]
   },
   {
-    "code": "CO6"
+    "code": "CO6",
+    "tags": [
+      "housing.conapt",
+      "corp.petrochem",
+      "corp.sovoil"
+    ]
   },
   {
-    "code": "CO7"
+    "code": "CO7",
+    "tags": [
+      "corp.rocklin-augmentics",
+      "housing.conapt"
+    ]
   },
   {
-    "code": "CO8"
+    "code": "CO8",
+    "tags": [
+      "corp.trauma-team",
+      "housing.conapt"
+    ]
   },
   {
-    "code": "CO9"
+    "code": "CO9",
+    "tags": [
+      "corp.ziggurat",
+      "housing.conapt"
+    ]
   },
   {
-    "code": "CO10"
+    "code": "CO10",
+    "tags": [
+      "corp.zhirafa",
+      "housing.conapt"
+    ]
   },
   {
-    "code": "SO1"
+    "code": "SO1",
+    "tags": [
+      "housing.studio"
+    ]
   },
   {
-    "code": "SO2"
+    "code": "SO2",
+    "tags": [
+      "housing.studio"
+    ]
   },
   {
-    "code": "SO3"
+    "code": "SO3",
+    "tags": [
+      "housing.studio"
+    ]
   },
   {
-    "code": "SO4"
+    "code": "SO4",
+    "tags": [
+      "housing.studio"
+    ]
   },
   {
-    "code": "SO5"
+    "code": "SO5",
+    "tags": [
+      "housing.studio"
+    ]
   },
   {
-    "code": "SO6"
+    "code": "SO6",
+    "tags": [
+      "housing.studio"
+    ]
   },
   {
-    "code": "SO7"
+    "code": "SO7",
+    "tags": [
+      "housing.studio"
+    ]
   },
   {
-    "code": "SO8"
+    "code": "SO8",
+    "tags": [
+      "housing.studio"
+    ]
   },
   {
-    "code": "SO9"
+    "code": "SO9",
+    "tags": [
+      "housing.studio"
+    ]
   },
   {
-    "code": "SO10"
+    "code": "SO10",
+    "tags": [
+      "housing.studio"
+    ]
   }
 ]

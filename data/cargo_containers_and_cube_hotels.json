@@ -1,62 +1,125 @@
 [
   {
-    "code": "CH1"
+    "code": "CH1",
+    "tags": [
+      "housing.cube-hotel",
+      "corp.orbital-air"
+    ]
   },
   {
-    "code": "CH2"
+    "code": "CH2",
+    "tags": [
+      "housing.cube-hotel",
+      "gang"
+    ]
   },
   {
-    "code": "CH3"
+    "code": "CH3",
+    "tags": [
+      "housing.cube-hotel"
+    ]
   },
   {
-    "code": "CH4"
+    "code": "CH4",
+    "tags": [
+      "housing.cube-hotel"
+    ]
   },
   {
-    "code": "CH5"
+    "code": "CH5",
+    "tags": [
+      "housing.cube-hotel"
+    ]
   },
   {
-    "code": "CH6"
+    "code": "CH6",
+    "tags": [
+      "housing.cube-hotel"
+    ]
   },
   {
-    "code": "CH7"
+    "code": "CH7",
+    "tags": [
+      "housing.cube-hotel"
+    ]
   },
   {
-    "code": "CH8"
+    "code": "CH8",
+    "tags": [
+      "housing.cube-hotel"
+    ]
   },
   {
-    "code": "CH9"
+    "code": "CH9",
+    "tags": [
+      "housing.cube-hotel"
+    ]
   },
   {
-    "code": "CH10"
+    "code": "CH10",
+    "tags": [
+      "housing.cube-hotel"
+    ]
   },
   {
-    "code": "CC1"
+    "code": "CC1",
+    "tags": [
+      "housing.cargo-community"
+    ]
   },
   {
-    "code": "CC2"
+    "code": "CC2",
+    "tags": [
+      "housing.cargo-community"
+    ]
   },
   {
-    "code": "CC3"
+    "code": "CC3",
+    "tags": [
+      "housing.cargo-community"
+    ]
   },
   {
-    "code": "CC4"
+    "code": "CC4",
+    "tags": [
+      "housing.cargo-community"
+    ]
   },
   {
-    "code": "CC5"
+    "code": "CC5",
+    "tags": [
+      "housing.cargo-community"
+    ]
   },
   {
-    "code": "CC6"
+    "code": "CC6",
+    "tags": [
+      "housing.cargo-community"
+    ]
   },
   {
-    "code": "CC7"
+    "code": "CC7",
+    "tags": [
+      "housing.cargo-community"
+    ]
   },
   {
-    "code": "CC8"
+    "code": "CC8",
+    "tags": [
+      "housing.apartments",
+      "housing.cargo-community"
+    ]
   },
   {
-    "code": "CC9"
+    "code": "CC9",
+    "tags": [
+      "housing.cargo-community"
+    ]
   },
   {
-    "code": "CC10"
+    "code": "CC10",
+    "tags": [
+      "housing.cargo-community"
+    ]
   }
 ]

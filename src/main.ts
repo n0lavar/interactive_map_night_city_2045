@@ -12,7 +12,7 @@ import VectorSource from 'ol/source/Vector.js';
 import Zoomify from 'ol/source/Zoomify.js';
 import { Circle, Fill, Stroke, Style, Text } from 'ol/style.js';
 import { height, id, tileBaseUrl, width } from '../data/map.json';
-import { points } from '../data/locations.json';
+import { points, sources } from '../data/locations.json';
 import { imageToMap } from './coordinates.js';
 import { loadLocale, type Locale, type Localization } from './locale.js';
 
@@ -34,6 +34,13 @@ const dot = new Style({
 });
 const labelFill = new Fill({ color: '#fff9e7' });
 const labelOutline = new Stroke({ color: '#101219', width: 3 });
+const publications = import.meta.glob<{ code: string; tags?: string[] }[]>('../data/*.json', {
+  eager: true,
+  import: 'default',
+});
+const tagsByLocation = new Map<string, string[]>(sources.flatMap((source) =>
+  publications[`../data/${source}.json`].map(({ code, tags = [] }) => [`${source}:${code}`, tags] as const),
+));
 const features = points.map(({ x, y, locations }) =>
   new Feature({ geometry: new Point(imageToMap(x, y)), locations }),
 );
@@ -80,7 +87,7 @@ function locationsAtPoint(feature: FeatureLike): string[] {
 
 function showSelection() {
   if (!localization) return;
-  const { locationText } = localization;
+  const { locationText, tagLabel, messages } = localization;
   const locations = selected ? locationsAtPoint(selected) : [];
   records.replaceChildren(...locations.map((reference) => {
     const text = locationText(reference);
@@ -96,6 +103,12 @@ function showSelection() {
     description.textContent = text.description;
     heading.append(name, attribution);
     record.append(heading, description);
+    const tags = tagsByLocation.get(reference);
+    if (tags?.length) {
+      const tagPaths = document.createElement('p');
+      tagPaths.textContent = `${messages.locationTags}: ${tags.map(tagLabel).join(' · ')}`;
+      record.append(tagPaths);
+    }
     return record;
   }));
   detailsPanel.hidden = !selected;
