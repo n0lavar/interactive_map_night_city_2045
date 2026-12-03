@@ -10,3 +10,8 @@ $RECYCLE.BIN/
 
 # Windows shortcuts
 *.lnk
+
+/node_modules/
+/.pnpm-store/
+/dist/
+/public/map/

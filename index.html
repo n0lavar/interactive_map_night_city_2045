@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111319" />
+    <title></title>
+  </head>
+  <body>
+    <header class="toolbar">
+      <h1><span id="city-name"></span> <span class="map-year">2045</span></h1>
+      <div class="toolbar-settings">
+        <span id="location-count" class="location-count"></span>
+        <select id="language">
+          <option value="en" lang="en"></option>
+          <option value="ru" lang="ru"></option>
+        </select>
+      </div>
+    </header>
+    <main class="map-panel">
+      <div id="map" class="map" tabindex="0" role="region"></div>
+      <p id="map-startup" class="map-startup" role="status">
+        <code>pnpm dev</code> · <a href="http://127.0.0.1:5173/">http://127.0.0.1:5173/</a>
+      </p>
+      <div class="map-controls" role="group">
+        <button id="zoom-in" type="button">+</button>
+        <button id="zoom-out" type="button">−</button>
+        <button id="fit-map" type="button"></button>
+      </div>
+      <p id="location-name" class="location-name" role="status" hidden></p>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

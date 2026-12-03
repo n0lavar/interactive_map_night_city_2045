@@ -1,0 +1,648 @@
+{
+  "ui": {
+    "title": "Night City 2045",
+    "cityName": "Night City",
+    "map": "Interactive map of Night City",
+    "language": "Language",
+    "english": "English",
+    "russian": "Русский",
+    "controls": "Map controls",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "fitMap": "Fit map",
+    "startup": "Loading map… If you opened this HTML file directly, start the local server with pnpm dev and open the URL it prints.",
+    "locations": {
+      "one": "location",
+      "other": "locations"
+    }
+  },
+  "tags": {},
+  "locations": {
+    "night_city_atlas": {
+      "A1": {
+        "name": "Camden Court",
+        "description": "A secure apartment complex favored by Solos and Execs."
+      },
+      "A2": {
+        "name": "Chopper’s",
+        "description": "Formerly a butcher’s shop, now a bar. The meat grinder still works if you want to get rid of a body."
+      },
+      "A3": {
+        "name": "Continental Brands Vertical Neighborhood",
+        "description": "Housing for Continental Brands employees. A nightmare to navigate due to its “flavors of the world” theming."
+      },
+      "A4": {
+        "name": "Cube-A-Rama",
+        "description": "A cube hotel with an original brick exterior."
+      },
+      "A5": {
+        "name": "Danger Gal Housing Facility",
+        "description": "Housing for Danger Gal employees. Pink and full of life."
+      },
+      "A6": {
+        "name": "Danger Gal Offices",
+        "description": "Home base for Danger Gal, a private investigation and security Neocorp."
+      },
+      "A7": {
+        "name": "Fiddler’s Green",
+        "description": "An “Irish” pub that’s about as Irish as green beer on Saint Patty’s day."
+      },
+      "A8": {
+        "name": "Greta’s",
+        "description": "The best pool hall in Night City, with a strong lesbian client base."
+      },
+      "A9": {
+        "name": "Holy Angels Church",
+        "description": "A Catholic church run by Father Kevin and Father Paul. Known far and wide as neutral ground in Night City."
+      },
+      "A10": {
+        "name": "Paradiso Terrestre",
+        "description": "An upscale Southern Neo-Italian dining experience. Meals by appointment only."
+      },
+      "A11": {
+        "name": "Short Circuit",
+        "description": "Night City’s premiere Tech and Netrunner bar. Owned and operated by Brain and his husband 3-Piece."
+      },
+      "A12": {
+        "name": "Soprano’s",
+        "description": "An Italian restaurant that leans heavily into its mafioso theming. The real mob gives it a pass."
+      },
+      "A13": {
+        "name": "Torrell and Chiang’s",
+        "description": "Considered by many to be the best tailors in Night City."
+      },
+      "B1": {
+        "name": "The Afterlife",
+        "description": "The premiere edgerunner bar in Night City. Owned by the legendary Solo, Rogue."
+      },
+      "B2": {
+        "name": "Buffalo’s",
+        "description": "The latest in a long line of failing restaurants opened in this location. Serves global fusion cuisine."
+      },
+      "B3": {
+        "name": "City Medical Center",
+        "description": "An enormous hospital complex housing some of the best medical staff and technology in Night City."
+      },
+      "B4": {
+        "name": "The Garden of Earthly Delights",
+        "description": "A full hedonistic experience brothel. A visit starts with dinner and ends with time spent with meat puppets programmed to the client’s specifications."
+      },
+      "B5": {
+        "name": "GraffitiX",
+        "description": "An art gallery displaying the work of Night City’s best up-and-coming artists."
+      },
+      "B6": {
+        "name": "La Lune Blue",
+        "description": "A high-end French restaurant."
+      },
+      "B7": {
+        "name": "Marina FloatHomes",
+        "description": "A collection of small houseboats for rent."
+      },
+      "B8": {
+        "name": "McCartney Cubes",
+        "description": "A cube hotel near the stadium."
+      },
+      "B9": {
+        "name": "McCartney Field Stadium",
+        "description": "This 75,000-seat stadium hosts concerts and championship wrestling. The Slammers, Heat, Death Dealers and Nuke all play here."
+      },
+      "B10": {
+        "name": "Night City Bubbles",
+        "description": "A high-end spa. Some employees can be hired as escorts for the evening."
+      },
+      "B11": {
+        "name": "REO Meatwagon Offices",
+        "description": "Home of Night City’s second-biggest EMS operation."
+      },
+      "B12": {
+        "name": "TravlStay CityCenter",
+        "description": "A cube hotel with paper-thin walls and absolutely no security."
+      },
+      "B13": {
+        "name": "Ziggurat Offices",
+        "description": "The headquarters of Ziggurat, the company responsible for building and maintaining Citinets across the continent. Attached is the Hanging Gardens, which provides housing for employees."
+      },
+      "C1": {
+        "name": "Acadia Way",
+        "description": "A single street containing restored bungalows, gated away from the rest of the world."
+      },
+      "C2": {
+        "name": "Continental Brands Offices",
+        "description": "The Night City headquarters of food juggernaut Continental Brands. Also home to the Oasis Megamart, the largest grocery store in the city."
+      },
+      "C3": {
+        "name": "Cortex Complex",
+        "description": "An ugly office building that vaguely resembles a human brain. Home to Jack Skorkowski Real Estate and DizCom, an industrial design firm."
+      },
+      "C4": {
+        "name": "Delirium",
+        "description": "A gothpunk virtuality club."
+      },
+      "C5": {
+        "name": "Night City Firestation #2",
+        "description": "The most well-funded firestation in Night City. It is well fortified, well equipped, and employs a number of FBC firefighters."
+      },
+      "D1": {
+        "name": "The Ashcroft Hotel",
+        "description": "Once the most luxurious hotel in Night City. Now the center of Maelstrom’s Hot Zone scavenging operations."
+      },
+      "D2": {
+        "name": "The N54",
+        "description": "The former home of Network 54 in Night City. The tallest structure still standing in the Hot Zone – climbing it and tagging the top has become a tradition among urbanauts."
+      },
+      "D3": {
+        "name": "Toggle’s Temple",
+        "description": "An underground firearms range and obstacle course run by a conspiracy theorist named Toggle."
+      },
+      "D4": {
+        "name": "Totentanz",
+        "description": "A chrome metal club and home base for Maelstrom."
+      },
+      "E1": {
+        "name": "Bridgetown",
+        "description": "A cargo container community stacked under the end of the Pelican Boulevard overpass. It isn’t uncommon for bodies to wash up on the waterfront nearby."
+      },
+      "E2": {
+        "name": "Chrome Cross",
+        "description": "A dive bar frequented by the Red Chrome Legion."
+      },
+      "E3": {
+        "name": "Forlorn Hope",
+        "description": "The home of The Forlorn Hope, a venerable edgerunner bar and Night City institution (before the events of Tales of the RED: Hope Reborn)."
+      },
+      "E4": {
+        "name": "Guăngbō Tower",
+        "description": "A symbol of Little China’s aspirations for the future, this restored tower houses a number of organizations and businesses, including the Ling Po Public Library and Virtex’s Virtuality Venue."
+      },
+      "E5": {
+        "name": "Prosperity Gardens Tenements",
+        "description": "A block of mixed-use apartments holding way too many people. For mysterious reasons, it is also one of the safest places to live in Little China."
+      },
+      "F1": {
+        "name": "Biotechnica Campus",
+        "description": "The headquarters of Biotechnica in Night City. Strange sounds can be heard from the campus at night."
+      },
+      "F2": {
+        "name": "Biotechnica Habitation Sphere Alpha",
+        "description": "A geodesic dome serving as housing for Biotechnica employees."
+      },
+      "F3": {
+        "name": "Night City Symphony Hall",
+        "description": "A performance space owned and operated by the Philharmonic Vampyres."
+      },
+      "F4": {
+        "name": "Night City University",
+        "description": "A college campus built up into something of a fortified monastery. The center of higher education in Night City."
+      },
+      "F5": {
+        "name": "Parkside Living",
+        "description": "Apartments occupied primarily by NCU students and some faculty. Always loud and boisterous."
+      },
+      "F6": {
+        "name": "Princessland!",
+        "description": "An abandoned carnival themed around an old animated show. Now home to the Princesses of Justice."
+      },
+      "F7": {
+        "name": "Stems & Seeds",
+        "description": "A guerilla gardening operation run by Lily Larson, a former researcher for Petrochem."
+      },
+      "F8": {
+        "name": "University Cubes",
+        "description": "Cheap rooms for university students on a budget."
+      },
+      "F9": {
+        "name": "Yewtree",
+        "description": "A neo-hipster bar working in collusion with NCU Security to keep students quiet while drinking in the district."
+      },
+      "G1": {
+        "name": "1st Night City Bank",
+        "description": "The largest bank in Night City and the most likely source of loan money for local projects (usually lent to people with plenty of money of their own)."
+      },
+      "G2": {
+        "name": "Air",
+        "description": "An oxygen bar for those who can afford the fresh stuff."
+      },
+      "G3": {
+        "name": "Bear’s",
+        "description": "Famous for its microbrew selection and the moth-eaten bear head sitting above the bar."
+      },
+      "G4": {
+        "name": "City Hall",
+        "description": "The seat of local government in Night City."
+      },
+      "G5": {
+        "name": "City Police Precinct #1",
+        "description": "The first line of defense against the gangs of the combat zones … for those who can afford it."
+      },
+      "G6": {
+        "name": "Club Atlantis",
+        "description": "A glamorous, multi-level club with a flashy, avant-garde, and disorienting style."
+      },
+      "G7": {
+        "name": "Glenlife Perfected",
+        "description": "An apartment building. Looks great on the outside. Not so great on the inside."
+      },
+      "G8": {
+        "name": "Hall of Justice",
+        "description": "Courthouse and jail all in one. An imposing, brutalist structure."
+      },
+      "G9": {
+        "name": "Kasim’s",
+        "description": "A Turkish coffee and tobacco bar. Closed on Fridays so the owner and his family can attend prayers."
+      },
+      "G10": {
+        "name": "Merrill, Asukaga & Finch Offices",
+        "description": "The Night City headquarters of the world’s largest independent financial and investment institution. The tall skyscraper houses additional businesses."
+      },
+      "G11": {
+        "name": "Night City Plaza",
+        "description": "A beautiful park open to the public. The largest green space in Night City."
+      },
+      "G12": {
+        "name": "Raven Microcybernetics",
+        "description": "Night City headquarters for a major cybernetics company. The skyscraper also houses some of the company’s close business partners."
+      },
+      "G13": {
+        "name": "Seafoam",
+        "description": "A cube hotel close to Club Atlantis. The party never stops here, though revelers sometimes wake up after a bender missing money, inventory, or chrome courtesy of the Reckoners."
+      },
+      "H1": {
+        "name": "Crisis Medical Center",
+        "description": "A no-questions asked medical center supplied with surprisingly advanced technology. Multiple Corps use it as a staging ground to run medical experiments."
+      },
+      "H2": {
+        "name": "Highcourt Plaza Hotel",
+        "description": "A classy and well-defended hotel providing excellent service. Most guests arrive via AV to avoid driving through a combat zone."
+      },
+      "H3": {
+        "name": "Honest Hiro’s Used Cars",
+        "description": "A used car dealership supplied by the Steel Vaqueros (and other nomads) and protected by edgerunners who trade service for vehicles."
+      },
+      "H4": {
+        "name": "Mrs. Suzuki’s Bodega",
+        "description": "The most secure and stable market in Old Japantown. Known for being the only distribution point for mushrooms grown by the Shroomers."
+      },
+      "H5": {
+        "name": "The Precipice",
+        "description": "A cargo container community. Many of the residents earn extra cash by volunteering for experiments at Crisis Medical."
+      },
+      "H6": {
+        "name": "Unnamed Cube Hotel",
+        "description": "The rooms are cleaned out by ceiling-mounted water jets, and the locks on the doors are dodgy, but at least there are no cameras and no questions."
+      },
+      "I1": {
+        "name": "The Boneyard",
+        "description": "Formerly the Night City Garden of Rest. Now a shanty town and home to the Sinful Adams. They run an annual festival on Halloween for the district’s residents."
+      },
+      "I2": {
+        "name": "MindNutz Lover",
+        "description": "The hottest braindance club in South Night City."
+      },
+      "I3": {
+        "name": "Savage Docs",
+        "description": "A multi-ripperdoc operation of good reputation protected by both the Yakuza and the Tyger Claws (despite their differences)."
+      },
+      "I4": {
+        "name": "Silverhand Studios",
+        "description": "Apartments and studio space rented out to artists and musicians. Run by the cousin of legendary Rockerboy Kerry Eurodyne."
+      },
+      "I5": {
+        "name": "The Slammer",
+        "description": "A ganger bar. Home of the Arena, a no-holds-barred combat ring gangers can step into to settle their disputes without murder."
+      },
+      "I6": {
+        "name": "South Cargo Village",
+        "description": "A cargo container community. Despite being on the border of The Glen, it is still in a combat zone, and the cops treat it as such."
+      },
+      "I7": {
+        "name": "Union Chapel Building",
+        "description": "Once an architectural landmark. Now abandoned, in theory. Some think the Reckoners use the basement as a refuge."
+      },
+      "I8": {
+        "name": "University Cargo Bay",
+        "description": "Cargo container housing for university students."
+      },
+      "J1": {
+        "name": "Dock 13",
+        "description": "The storefront (and occasional night market) of marketing genius Willy “Mister Amaaaze” Maze."
+      },
+      "J2": {
+        "name": "Dock 14 Studio Apartments",
+        "description": "An apartment building just one dock away from the always loud Dock 13."
+      },
+      "J3": {
+        "name": "Dock Cargo Community",
+        "description": "A cargo container community nestled between the docks."
+      },
+      "J4": {
+        "name": "Flotsam",
+        "description": "A small drift town just off the coast. It consists of several larger vessels run aground connected by smaller boats, rafts, and walkways. The Randy Dandy, a mobile bar, often docks here."
+      },
+      "J5": {
+        "name": "Medical Technologies",
+        "description": "A body bank specializing in growing replacement limbs. Known for buying and selling dodgy cyberware as well."
+      },
+      "J6": {
+        "name": "Rusty’s Dive Shack",
+        "description": "A rough-and-tumble bar for sea-faring types. Built out of the bridge of an old container sub."
+      },
+      "J7": {
+        "name": "South Night City Reclaimed Studio",
+        "description": "An apartment building near the water. Leaving the building risks encountering gangers visiting Medical Technologies."
+      },
+      "K1": {
+        "name": "Herschel’s Crematorium",
+        "description": "A funeral home run by an undertaker who truly believes everyone deserves a dignified sendoff into the next life."
+      },
+      "L1": {
+        "name": "From the Ashes",
+        "description": "A sliding scale clinic run by Phoenix Redwyne."
+      },
+      "L2": {
+        "name": "Jesse James’ Kosher Deli",
+        "description": "More of a saloon than a deli, though for a small fortune you can get a pretty good corned beef on rye."
+      },
+      "L3": {
+        "name": "NC Ionic Semiconductor Building",
+        "description": "A factory-turned-cargo community. Many Iron Sights stash family members here for safety."
+      },
+      "L4": {
+        "name": "The Underground",
+        "description": "The home of the Shroomers, located deep beneath the streets of Night City."
+      },
+      "M1": {
+        "name": "Militech Corporate Operatives Housing",
+        "description": "Secure housing for Militech employees."
+      },
+      "M2": {
+        "name": "Militech Offices",
+        "description": "Night City headquarters for Militech, a one-stop shop for all your military and security needs."
+      },
+      "N1": {
+        "name": "City Police Precinct #3",
+        "description": "A large, well-armed police precinct. The egos of some cops here took a bruising when they were unable to break up the labor strike."
+      },
+      "N2": {
+        "name": "HTown",
+        "description": "A tent city built outside the walls of a gated community. Tensions are high."
+      },
+      "N3": {
+        "name": "Petrochem & SovOil Joint Temporary Housing Solution",
+        "description": "In a twist of irony, both Petrochem and SovOil provide employee housing in the same building. No one is happy about it."
+      },
+      "N4": {
+        "name": "Petrochem Offices",
+        "description": "The heavily defended headquarters of Petrochem in Night City. There’s a small museum dedicated to the history of petroleum. Across the street from the SovOil Offices."
+      },
+      "N5": {
+        "name": "Red Oktober",
+        "description": "A Soviet-themed bar built into an old subway station."
+      },
+      "N6": {
+        "name": "Redline",
+        "description": "Home of the most thrilling bloodsport in Night City and the Wild Things, a gang dedicated to organized competitive violence."
+      },
+      "N7": {
+        "name": "Sakura’s",
+        "description": "A Night City interpretation of an izakaya, an informal bar."
+      },
+      "N8": {
+        "name": "Smash/Cut",
+        "description": "An EDM club where the chromed up go to dance, do drugs, and have anonymous sex."
+      },
+      "N9": {
+        "name": "SovOil Offices",
+        "description": "Night City headquarters for SovOil. Completely off-limits to the public. Across the street from the Petrochem Offices."
+      },
+      "N10": {
+        "name": "Trauma Team Corporate Living Center",
+        "description": "Housing for Trauma Team employees."
+      },
+      "N11": {
+        "name": "Trauma Team Tower",
+        "description": "Night City headquarters for Trauma Team. Includes an AV repair bay and a hospital for the exclusive use of Executive-level clients."
+      },
+      "N12": {
+        "name": "Vargtimmen",
+        "description": "A neo-pagan mead bar. Famous for their solstice and equinox parties."
+      },
+      "N13": {
+        "name": "Watson Central Cubelife",
+        "description": "A bog standard cube hotel."
+      },
+      "O1": {
+        "name": "Nakagawa Kabuki Theater",
+        "description": "The most magnificent building in Northside. Home to a Kabuki troupe said to be the equal of any in Japan, as well as a museum and the central offices of the Tyger Claws leadership."
+      },
+      "O2": {
+        "name": "Yum Seng",
+        "description": "A host and hostess bar famous for its seafood and soundproof karaoke boxes."
+      },
+      "P1": {
+        "name": "Canalside Plaza",
+        "description": "A strip mall. Home to the Sizzle Jams Talent Agency, a Rickshaws, a Capitán Caliente restaurant, the Mane Event hair and nail salon, and an Oasis."
+      },
+      "P2": {
+        "name": "Chatelaine’s",
+        "description": "An early 20th-century style cabaret and burlesque queer club so popular it attracts a number of straight tourists."
+      },
+      "P3": {
+        "name": "Dilly’s",
+        "description": "A love hotel with a unique mascot – a cartoon pickle wearing a rolled-up condom as a beanie."
+      },
+      "P4": {
+        "name": "Evergreen Apartments",
+        "description": "A former big box store transformed into a cube hotel. For the right price, the landlord is more than happy to evict existing tenants for you."
+      },
+      "P5": {
+        "name": "Network 54 Offices",
+        "description": "The Night City headquarters and broadcasting tower for Network 54."
+      },
+      "P6": {
+        "name": "Network 54 Westbrook Private Acres",
+        "description": "A gated community of duplexes for the use of Network 54 employees."
+      },
+      "P7": {
+        "name": "Night City Firestation #1",
+        "description": "A well-supplied firestation. It specializes in AV-based firefighting."
+      },
+      "P8": {
+        "name": "North Cargo Village",
+        "description": "A cargo container community stacked in an abandoned parking lot."
+      },
+      "P9": {
+        "name": "Rocklin Augmentics Campus",
+        "description": "Night City headquarters of Rocklin Augmentics, including offices, meeting spaces, and a research hospital."
+      },
+      "P10": {
+        "name": "Rocklin Augmentics Innovation Hub",
+        "description": "Corporate housing for Rocklin Augmentics employees. They are encouraged to use the various maker spaces built inside."
+      },
+      "P11": {
+        "name": "WorldSat Offices",
+        "description": "A heavily defended compound on the edge of the city. It is not only the local headquarters of WorldSat but also the junction point for satellite communications between Night City and the outside world."
+      },
+      "Q1": {
+        "name": "Anjelika’s",
+        "description": "A host and hostess bar catering to clients with a heavy cyberware fetish."
+      },
+      "Q2": {
+        "name": "Bella Mia",
+        "description": "A club where the affluent and most fashionable residents of Night City go to be seen."
+      },
+      "Q3": {
+        "name": "L’Ermitage",
+        "description": "A high-end apartment complex. Most of the units are rented on a short-term basis by Execs visiting Night City for a prolonged period of time."
+      },
+      "Q4": {
+        "name": "Seral Grove",
+        "description": "An art installation turned high-end burial ground located beneath the district. Burial packages include digital reconstructions of the deceased so visitors can “speak” to their loved ones."
+      },
+      "S1": {
+        "name": "Greenbox Storage Units",
+        "description": "Technically a secure storage facility, but customers have been known to live inside the units."
+      },
+      "T1": {
+        "name": "Acorn Towers",
+        "description": "A dual-tower apartment complex housing Dynalar employees."
+      },
+      "T2": {
+        "name": "The Armory",
+        "description": "A former National Guard armory transformed into the headquarters of 6th Street."
+      },
+      "T3": {
+        "name": "Biotechnica Palm Grove",
+        "description": "A grove of experimental palm trees owned and monitored by Biotechnica."
+      },
+      "T4": {
+        "name": "Converted Motel Studio Apartments",
+        "description": "A no-name motel transformed into no-name apartments on the edge of the city."
+      },
+      "T5": {
+        "name": "Dynalar Campus",
+        "description": "The regional headquarters of Dynalar, a popular cyberware and electronics company."
+      },
+      "T6": {
+        "name": "Forlorn Hope",
+        "description": "The home of The Forlorn Hope, a venerable edgerunner bar and Night City institution (after the events of Tales of the RED: Hope Reborn)."
+      },
+      "T7": {
+        "name": "Nana Meow’s Nursery",
+        "description": "Not a guerilla garden itself but a shop that supplies gear and seeds to guerilla gardeners."
+      },
+      "T8": {
+        "name": "Night City Animal Shelter",
+        "description": "A former veterinarian clinic now occupied by a ripperdoc. It specializes in Exotics and Bioexotics."
+      },
+      "T9": {
+        "name": "Woodland Park",
+        "description": "This neighborhood near Dynalar includes the Burning Bright Bodega and Breeze drugstore. Housing ranges from containers at the Palms to apartments at the Shark and cubes at Zolletta."
+      },
+      "T10": {
+        "name": "Xanadu",
+        "description": "A roller derby rink and disco tech. Home of the Muses."
+      },
+      "U1": {
+        "name": "D.V. Rambling Rose",
+        "description": "An ancient vessel stuck in dry dock. Home base for Fixie’s Couriers."
+      },
+      "U2": {
+        "name": "Old Ironworks Building",
+        "description": "The inside has been converted into apartments, and the landlords have stacked cargo container housing on the roof."
+      },
+      "U3": {
+        "name": "Yang’s Wheels",
+        "description": "The headquarters, manufacturing factory, and warehouse of Yang’s Wheels, Night City’s biggest provider of inexpensive wheeled transportation."
+      },
+      "U4": {
+        "name": "Zhirafa Office Park",
+        "description": "The Night City headquarters of Zhirafa. Drones are used for both labor and security."
+      },
+      "U5": {
+        "name": "Zhirafa Office Park MicroVillage",
+        "description": "Corporate housing for Zhirafa employees, colorfully disguised as cargo containers."
+      },
+      "V1": {
+        "name": "Aldecaldo Camp",
+        "description": "A large multi-cultural encampment sitting at the base of the Petrochem dam. While all nomads are welcome, the camp is primarily dominated by the Aldecaldos."
+      },
+      "V2": {
+        "name": "City Police Precinct #2",
+        "description": "Large but overworked, the cops here rely heavily on drones to patrol their beats."
+      },
+      "V3": {
+        "name": "East Cargo Village",
+        "description": "A dusty cargo container community located near the edge of the city."
+      },
+      "V4": {
+        "name": "Heywood Suites",
+        "description": "An apartment complex situated beneath one of the most heavily trafficked overpasses in Night City. Many residents have level-dampening cyberware installed."
+      },
+      "V5": {
+        "name": "María’s",
+        "description": "A family-owned beer tent located just inside the city limits."
+      },
+      "V6": {
+        "name": "MetalStorm",
+        "description": "A seemingly indestructible bar located under the Pacifica Bridge. Popular with FBCs."
+      },
+      "V7": {
+        "name": "Woodchipper’s Garage",
+        "description": "The home base of Woodchipper, the most influential nomad Fixer in Night City. She throws her famous Night Markets/ block parties in the cul-de-sac to the southwest."
+      },
+      "W1": {
+        "name": "Bits’n’Bolts",
+        "description": "A hole-in-the-wall tech shop with connections to weaponsmith and inventor Faisal."
+      },
+      "W2": {
+        "name": "Cubeland by the Sea",
+        "description": "A shoddy cube hotel a stone’s throw away from Playland by the Sea."
+      },
+      "W3": {
+        "name": "Mister Rice Guy",
+        "description": "An upscale sushi restaurant. Famous for its mascot, Hime Cat."
+      },
+      "W4": {
+        "name": "Playhouse",
+        "description": "An apartment complex with a shady past. Rumors suggest it is haunted."
+      },
+      "W5": {
+        "name": "Playland by the Sea",
+        "description": "Night City’s premiere tourist destination. An amusement park sponsored by various Corporations. The Piranahs hold sway here, and it is home to a surprising number of yogangs (often used by the park as free labor)."
+      },
+      "W6": {
+        "name": "Pleasant Valley Apartments",
+        "description": "An apartment building designed for neo-luddites who want to escape from technoshock overload."
+      },
+      "W7": {
+        "name": "Scenic Cubes",
+        "description": "A cube hotel covered in some of the most expressive graffiti in Night City."
+      },
+      "W8": {
+        "name": "The XX (The Twenty)",
+        "description": "A dive punk bar. Breakfist, the owner, serves juice instead of booze."
+      },
+      "X1": {
+        "name": "Albino Alligator Carwash",
+        "description": "Home base for the Albino Alligators. Also one of the most reliable places to find clean drinking water in the district."
+      },
+      "X2": {
+        "name": "Coronado Heights",
+        "description": "An apartment building so close to Pacifica that it might as well be part of it."
+      },
+      "X3": {
+        "name": "Eagle Rock Stadium",
+        "description": "A former football field transformed into a cargo container community."
+      },
+      "X4": {
+        "name": "Jack ‘N’ the Green",
+        "description": "A guerilla gardening outfit run by reclaimers."
+      },
+      "X5": {
+        "name": "Minimallism",
+        "description": "Reclaimers occupy one side of this abandoned mall. On the other, Fixers take turns hosting what locals call the RC Night Market."
+      }
+    }
+  }
+}

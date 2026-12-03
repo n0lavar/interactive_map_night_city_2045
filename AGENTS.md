@@ -24,8 +24,8 @@ Use a single JSON object with the following fields. Render localized catalog tex
 | `map` | `id`, `width`, `height`, and `tileBaseUrl`. Dimensions are positive integers for the source image used to generate the tiles. Change `id` and migrate or recheck POI positions when the source image is resized, cropped, or otherwise realigned. |
 | `defaultIconId` | ID of the fallback icon. |
 | `icons[]` | `id` and `src`, with `src` pointing to a local static asset such as `icons/clinic.svg` under `public/`. A POI-specific icon uses the same registry. |
-| `tags[]` | `id`, localized `label`, and optional `iconId`. |
-| `locations[]` | `id`, localized `name` and `description`, source-image pixel coordinates `x` and `y`, `tagIds`, and optional `primaryTagId` and `iconId`. `tagIds` may be empty. |
+| `tags[]` | `id` and optional `iconId`. Look up the label by tag ID in the locale file. |
+| `locations[]` | `id`, source-image pixel coordinates `x` and `y`, `tagIds`, and optional `primaryTagId` and `iconId`. `tagIds` may be empty. For imported points, retain the source ID and its location code so locale lookups remain stable. |
 
 - Keep IDs stable and unique within each collection. Use lowercase kebab-case IDs. Validate references, reject repeated tags on a location, and require `primaryTagId`, if present, to appear in that location's `tagIds`. Reject out-of-bounds or non-finite coordinates and report the affected record or field.
 - Store `x` and `y` in pixels of the full-resolution source image. The top-left corner is `(0, 0)`. The X axis grows rightward and the Y axis grows downward. Allow fractional pixel positions within `0 <= x < width` and `0 <= y < height`. With an explicit OpenLayers extent of `[0, 0, width, height]`, convert `(x, y)` to `[x, height - y]`. Convert a map coordinate `[mapX, mapY]` back to `(mapX, height - mapY)` when capturing or dragging a point. Use the same extent for the projection, tile source, and initial view fit.
@@ -34,14 +34,14 @@ Use a single JSON object with the following fields. Render localized catalog tex
 ## Localization
 
 - Use English (`en`) by default and ship Russian (`ru`) as the first translation. Provide a language selector, remember the explicit selection for later visits, and update the document's `lang` attribute when the language changes.
-- Keep interface strings in locale dictionaries keyed by stable message IDs. Translate the public viewer and local authoring mode, including controls, status and error messages, and accessible labels. Require an English entry for every message and use it when a translation is missing.
-- Store each localized catalog field as an object keyed by locale, for example `{"en": "Clinic", "ru": "Клиника"}`. Require a non-empty English value and allow Russian entries to be added incrementally. Fall back to English per field. Keep record IDs, coordinates, tag assignments, and icons shared across locales.
+- Store all translatable text in `public/locales/<language>.json` and serve those dictionaries as separate static files. Use `ui` for interface strings keyed by stable message IDs, including page titles, status and error messages, and accessible labels. Use `tags[tagId].label` for tag labels and `locations[sourceId][locationCode]` for imported point names and descriptions, for example `locations.night_city_atlas.M1.name`. Store source data, coordinates, tag assignments, and icons in the catalog files.
+- Require a non-empty English value for every translatable field. Allow other language files to fill in translations incrementally and fall back to English per field. Use the browser's `Intl` API for number formatting and plural forms. Geography text baked into the raster belongs to the artwork. Render translatable map labels as vector text.
 
 ## First release
 
 1. Confirm the source artwork and record its dimensions and attribution. Generate the tiles and display the full map on initial load.
 2. Render POIs with the resolved icons. Selecting one opens its name, description, and tags. Add a tag filter and a keyboard-accessible location list that selects the same POIs as the map.
-3. Add a local authoring mode that captures coordinates by clicking the map or dragging a selected marker. Provide fields for English and Russian names and descriptions, tags, and an optional icon override. Export the edited catalog as JSON and preserve all translations during import and export. Authors replace `data/locations.json` with the validated export to commit and publish changes.
+3. Add a local authoring mode that captures coordinates by clicking the map or dragging a selected marker. Provide fields for English and Russian names and descriptions, tags, and an optional icon override. Export geometry and metadata in the catalog and text in separate language files. Preserve translations during import and export by matching stable IDs.
 4. Verify that coordinates round-trip, landmarks align across zoom levels, icon precedence and filters work, and an exported catalog can be loaded again. Check touch, mouse, and keyboard controls on the finished viewer.
 5. Verify that English is used on the first visit, switching to Russian updates interface and catalog text, missing translations fall back to English, and the selected language survives a reload.
 
