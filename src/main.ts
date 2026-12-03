@@ -18,6 +18,7 @@ import { imageToMap } from './coordinates.js';
 import { createDistrictLayer, districtDetails, type DistrictId } from './districts.js';
 import { createFilterPanel } from './filter-panel.js';
 import { loadLocale, type Locale, type Localization } from './locale.js';
+import { rememberControls } from './preferences.js';
 import { securityDetails, type SecurityFields } from './security-details.js';
 import { resolveTagIcons } from './tag-icons.js';
 
@@ -203,7 +204,7 @@ const mapView = document.querySelector<HTMLDetailsElement>('#map-view')!;
 const showLocations = document.querySelector<HTMLInputElement>('#show-locations')!;
 const showDistricts = document.querySelector<HTMLInputElement>('#show-districts')!;
 
-language.value = localStorage.getItem('night-city-language') === 'ru' ? 'ru' : 'en';
+rememberControls(document.body);
 startup.hidden = true;
 let localization: Localization | undefined;
 let selected: Feature<Point> | undefined;
@@ -370,10 +371,7 @@ document.addEventListener('keydown', ({ key, target }) => {
     mapRegion.focus();
   }
 });
-language.addEventListener('change', () => {
-  updateLanguage();
-  localStorage.setItem('night-city-language', language.value);
-});
+language.addEventListener('change', updateLanguage);
 showLocations.addEventListener('change', applyFilters);
 districtArtworkLayer.setVisible(showDistricts.checked);
 districts.layer.setVisible(showDistricts.checked);

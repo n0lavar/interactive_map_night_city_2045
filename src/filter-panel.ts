@@ -1,7 +1,21 @@
 import type { Localization } from './locale.js';
+import { readPreference, saveControlPreference, writePreference } from './preferences.js';
 import { resolveTagIcons } from './tag-icons.js';
 
 type SearchLocation = { reference: string; select: () => void };
+
+const disabledSourcesKey = 'night-city-disabled-sources';
+const selectedTagsKey = 'night-city-selected-tags';
+
+function restoreSelection(key: string, ids: string[]) {
+  try {
+    const saved: unknown = JSON.parse(readPreference(key) ?? '[]');
+    if (Array.isArray(saved)) return new Set(saved.filter((id): id is string => ids.includes(id)));
+  } catch {
+    // Use the default selection if the stored list cannot be read.
+  }
+  return new Set<string>();
+}
 
 function appendHighlight(element: HTMLElement, text: string, start: number, length: number) {
   const mark = document.createElement('mark');
@@ -28,11 +42,16 @@ export function createFilterPanel(
   const results = document.querySelector<HTMLDivElement>('#search-results')!;
   const resultList = document.querySelector<HTMLUListElement>('#search-list')!;
   const status = document.querySelector<HTMLParagraphElement>('#search-status')!;
-  const enabledSources = new Set(sources);
-  const selectedTags = new Set<string>();
+  const disabledSources = restoreSelection(disabledSourcesKey, sources);
+  const enabledSources = new Set(sources.filter((id) => !disabledSources.has(id)));
+  const selectedTags = restoreSelection(selectedTagsKey, tags);
   let localization: Localization;
   let locations: SearchLocation[] = [];
   let tagChoices: Array<{ id: string; label: HTMLLabelElement; input: HTMLInputElement }> = [];
+
+  function saveSelection(key: string, ids: Iterable<string>) {
+    writePreference(key, JSON.stringify([...ids]));
+  }
 
   function searchable(text: string) {
     return text.trim().normalize().toLocaleLowerCase(document.documentElement.lang);
@@ -67,6 +86,7 @@ export function createFilterPanel(
         const index = Array.from(chips.children).indexOf(chip);
         tagChoices.find((choice) => choice.id === id)!.input.checked = false;
         selectedTags.delete(id);
+        saveSelection(selectedTagsKey, selectedTags);
         renderChips();
         (chips.querySelectorAll('button')[Math.min(index, chips.children.length - 1)]
           ?? tagHeading).focus();
@@ -84,7 +104,12 @@ export function createFilterPanel(
     input.addEventListener('change', () => {
       if (input.checked) selected.add(id);
       else selected.delete(id);
-      if (isTag) renderChips();
+      if (isTag) {
+        saveSelection(selectedTagsKey, selectedTags);
+        renderChips();
+      } else {
+        saveSelection(disabledSourcesKey, sources.filter((source) => !enabledSources.has(source)));
+      }
       onFilterChange();
     });
     label.append(input);
@@ -163,6 +188,9 @@ export function createFilterPanel(
     for (const { input } of tagChoices) input.checked = false;
     for (const id of sources) enabledSources.add(id);
     for (const input of sourceOptions.querySelectorAll('input')) input.checked = true;
+    for (const control of [search, tagSearch, matchAny]) saveControlPreference(control);
+    saveSelection(selectedTagsKey, selectedTags);
+    saveSelection(disabledSourcesKey, []);
     refineTagChoices();
     renderChips();
     onFilterChange();

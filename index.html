@@ -11,7 +11,7 @@
       <h1><span id="city-name"></span> <span class="map-year">2045</span></h1>
       <div class="toolbar-settings">
         <span id="location-count" class="location-count"></span>
-        <select id="language">
+        <select id="language" data-preference-key="night-city-language">
           <option value="en" lang="en"></option>
           <option value="ru" lang="ru"></option>
         </select>
@@ -37,7 +37,7 @@
               <p id="search-status" class="search-status" role="status"></p>
               <ul id="search-list" class="search-list"></ul>
             </div>
-            <details class="filter-options">
+            <details id="tag-filters" class="filter-options">
               <summary id="tag-filter-heading"></summary>
               <div class="filter-options-body">
                 <fieldset id="tag-match" class="tag-match">
@@ -50,7 +50,7 @@
               </div>
             </details>
             <div id="selected-tags" class="selected-tags" hidden></div>
-            <details class="filter-options">
+            <details id="source-filters" class="filter-options">
               <summary id="source-filter-heading"></summary>
               <div id="source-options" class="filter-choices filter-options-body"></div>
             </details>
