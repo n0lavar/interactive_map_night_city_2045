@@ -11,6 +11,7 @@ import Projection from 'ol/proj/Projection.js';
 import VectorSource from 'ol/source/Vector.js';
 import Zoomify from 'ol/source/Zoomify.js';
 import { Circle, Fill, Icon, Stroke, Style, Text } from 'ol/style.js';
+import { apply } from 'ol/transform.js';
 import { height, id, tileBaseUrl, width } from '../data/map.json';
 import { points, sources } from '../data/locations.json';
 import { imageToMap } from './coordinates.js';
@@ -40,7 +41,7 @@ const iconUrls = new Map(iconFiles.map((path) => {
 }));
 const iconSize = 26;
 const iconStep = iconSize + 2;
-const dotLayout = { styles: [dot], labelOffset: 12 };
+const dotLayout = { styles: [dot], halfWidth: 7, halfHeight: 7 };
 
 function markerLayout(tags: string[]) {
   const urls = resolveTagIcons(tags, iconUrls);
@@ -55,11 +56,47 @@ function markerLayout(tags: string[]) {
       displacement: [index * iconStep - rowSpan / 2, 0],
     }),
   }));
-  return { styles, labelOffset: (rowSpan + iconSize) / 2 + 6 };
+  return { styles, halfWidth: (rowSpan + iconSize) / 2, halfHeight: iconSize / 2 };
 }
 
+type Bounds = { left: number; top: number; right: number; bottom: number };
+
+const labelFont = '600 16px system-ui, sans-serif';
 const labelFill = new Fill({ color: '#fff9e7' });
 const labelOutline = new Stroke({ color: '#101219', width: 3 });
+const labelGap = 6;
+const labelMeasure = document.createElement('canvas').getContext('2d')!;
+labelMeasure.font = labelFont;
+
+function overlaps(a: Bounds, b: Bounds) {
+  return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+}
+
+function labelLayout(text: string, halfWidth: number, halfHeight: number) {
+  const lines = text.split('\n');
+  const width = Math.ceil(Math.max(...lines.map((line) => labelMeasure.measureText(line).width))) + 8;
+  const height = lines.length * 20 + 4;
+  const horizontalOffset = halfWidth + labelGap + width / 2;
+  const verticalOffset = halfHeight + labelGap + height / 2;
+  const offsets = [[horizontalOffset, 0], [-horizontalOffset, 0], [0, -verticalOffset], [0, verticalOffset]];
+  return offsets.map(([offsetX, offsetY]) => ({
+    bounds: {
+      left: offsetX - width / 2,
+      top: offsetY - height / 2,
+      right: offsetX + width / 2,
+      bottom: offsetY + height / 2,
+    },
+    style: new Style({ text: new Text({
+      text,
+      font: labelFont,
+      offsetX,
+      offsetY,
+      fill: labelFill,
+      stroke: labelOutline,
+    }) }),
+  }));
+}
+
 const publications = import.meta.glob<{ code: string; tags?: string[] }[]>('../data/*.json', {
   eager: true,
   import: 'default',
@@ -77,7 +114,15 @@ const features = points.map(({ x, y, locations }) =>
 const locationTotal = points.reduce((total, point) => total + point.locations.length, 0);
 const source = new VectorSource({ features });
 const markerLayer = new VectorLayer({ source, style: (feature) => feature.get('marker').styles });
-const labelLayer = new VectorLayer({ source, declutter: true, style: null });
+let labelCandidates = new Map<FeatureLike, ReturnType<typeof labelLayout>>();
+let placedLabels = new Map<FeatureLike, { bounds: Bounds; style: Style }>();
+let lastLabelView = '';
+const labelLayer = new VectorLayer({
+  source,
+  style: (feature) => placedLabels.get(feature)?.style,
+  updateWhileAnimating: true,
+  updateWhileInteracting: true,
+});
 const view = new View({
   projection,
   extent,
@@ -91,6 +136,43 @@ const map = new OpenLayersMap({
   interactions: defaultInteractions({ onFocusOnly: false }),
   layers: [new TileLayer({ source: tiles }), markerLayer, labelLayer],
   view,
+});
+
+map.on('precompose', ({ frameState }) => {
+  if (!frameState || !labelCandidates.size) return;
+
+  const { coordinateToPixelTransform, size: [width, height] } = frameState;
+  const viewKey = [width, height, ...coordinateToPixelTransform].join(',');
+  if (viewKey === lastLabelView) return;
+  lastLabelView = viewKey;
+
+  const viewport = { left: 0, top: 0, right: width, bottom: height };
+  const markers = [];
+  for (const feature of features) {
+    const [x, y] = apply(coordinateToPixelTransform, feature.getGeometry()!.getCoordinates());
+    const { halfWidth, halfHeight } = feature.get('marker');
+    const bounds = { left: x - halfWidth, top: y - halfHeight, right: x + halfWidth, bottom: y + halfHeight };
+    if (overlaps(viewport, bounds)) markers.push({ feature, x, y, bounds });
+  }
+
+  const occupied = markers.map(({ bounds }) => bounds);
+  const next = new Map<FeatureLike, { bounds: Bounds; style: Style }>();
+  for (const { feature, x, y } of markers) {
+    for (const { bounds, style } of labelCandidates.get(feature) ?? []) {
+      const candidate = { left: x + bounds.left, top: y + bounds.top, right: x + bounds.right, bottom: y + bounds.bottom };
+      if (candidate.left < 0 || candidate.top < 0 || candidate.right > width || candidate.bottom > height) continue;
+      if (occupied.some((bounds) => overlaps(bounds, candidate))) continue;
+
+      occupied.push(candidate);
+      next.set(feature, { bounds: candidate, style });
+      break;
+    }
+  }
+
+  const stylesChanged = next.size !== placedLabels.size ||
+    [...next].some(([feature, { style }]) => placedLabels.get(feature)?.style !== style);
+  placedLabels = next;
+  if (stylesChanged) labelLayer.changed();
 });
 
 const mapRegion = document.querySelector<HTMLDivElement>('#map')!;
@@ -171,19 +253,13 @@ async function setLanguage(locale: Locale) {
   fitButton.textContent = text.fitMap;
   count.textContent = locationCount(locationTotal);
 
-  const styles = new Map<FeatureLike, Style>(features.map((feature) => {
+  labelCandidates = new Map(features.map((feature) => {
     const names = new Set(locationsAtPoint(feature).map((reference) => locationText(reference).name));
-    return [feature, new Style({ text: new Text({
-      text: [...names].join('\n'),
-      font: '600 16px system-ui, sans-serif',
-      textAlign: 'left',
-      offsetX: feature.get('marker').labelOffset,
-      padding: [2, 3, 2, 3],
-      fill: labelFill,
-      stroke: labelOutline,
-    }) })];
+    const { halfWidth, halfHeight } = feature.get('marker');
+    return [feature, labelLayout([...names].join('\n'), halfWidth, halfHeight)];
   }));
-  labelLayer.setStyle((feature) => styles.get(feature));
+  lastLabelView = '';
+  map.render();
   showSelection();
 }
 
@@ -214,8 +290,13 @@ language.addEventListener('change', () => {
   localStorage.setItem('night-city-language', language.value);
 });
 map.on('click', ({ pixel }) => {
-  const hit = map.forEachFeatureAtPixel(pixel, (feature) => feature, {
-    layerFilter: (layer) => layer === markerLayer || layer === labelLayer,
+  const [x, y] = pixel;
+  // Offset labels can extend beyond OpenLayers' hit buffer around their point geometry.
+  const label = [...placedLabels].find(([, { bounds }]) =>
+    x >= bounds.left && x <= bounds.right && y >= bounds.top && y <= bounds.bottom,
+  );
+  const hit = label?.[0] ?? map.forEachFeatureAtPixel(pixel, (feature) => feature, {
+    layerFilter: (layer) => layer === markerLayer,
     hitTolerance: 6,
   });
   selected = hit instanceof Feature ? hit : undefined;
