@@ -56,6 +56,8 @@ button:hover, select:hover { border-color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
 
 .map-panel {
+  --map-bottom: max(12px, env(safe-area-inset-bottom));
+  --badge-space: 0px;
   position: relative;
   background: radial-gradient(ellipse at center, #1a1c28, #111319 80%);
 }
@@ -81,7 +83,7 @@ button:hover, select:hover { border-color: var(--accent); }
 
 .map-controls {
   position: absolute;
-  bottom: max(12px, env(safe-area-inset-bottom));
+  bottom: calc(var(--map-bottom) + var(--badge-space));
   left: clamp(12px, 3vw, 36px);
   gap: 6px;
 }
@@ -89,12 +91,36 @@ button:hover, select:hover { border-color: var(--accent); }
 .map-controls button { box-shadow: 0 4px 12px #0005; }
 .map-controls button:not(:last-child) { min-width: 44px; font-size: 1.25rem; }
 
+.map-links {
+  position: absolute;
+  right: clamp(12px, 3vw, 36px);
+  bottom: var(--map-bottom);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--control-border);
+  border-radius: 7px;
+  background: var(--control-surface);
+  box-shadow: 0 4px 12px #0005;
+}
+
+.map-links a {
+  display: block;
+  padding: 4px;
+  border-radius: 4px;
+  color: inherit;
+}
+
+.map-links a:hover { background: var(--control-border); }
+.map-links img { display: block; }
+
 .location-filters {
   position: absolute;
   top: 12px;
   left: clamp(12px, 3vw, 36px);
   width: min(21rem, calc(100% - 24px));
-  max-height: calc(100% - 72px);
+  max-height: calc(100% - 72px - var(--badge-space));
   overflow-y: auto;
   overscroll-behavior: contain;
   border: 1px solid var(--control-border);
@@ -273,11 +299,16 @@ button:hover, select:hover { border-color: var(--accent); }
   }
 
   .location-details {
-    --details-bottom: max(64px, calc(env(safe-area-inset-bottom) + 52px));
+    --details-bottom: calc(var(--map-bottom) + 52px + var(--badge-space));
     top: auto;
     bottom: var(--details-bottom);
     max-height: max(44px, calc(50% - var(--details-bottom) - 8px));
   }
+}
+
+@media (max-width: 720px) {
+  .map-panel { --badge-space: 76px; }
+  .map-links { display: grid; grid-template-columns: auto auto; justify-items: end; }
 }
 
 @media (max-width: 380px) {
