@@ -99,16 +99,10 @@
     "id": "entertainment.club.nightclub"
   },
   {
-    "id": "entertainment.club.country-club"
-  },
-  {
     "id": "entertainment.games"
   },
   {
     "id": "entertainment.games.arcade"
-  },
-  {
-    "id": "entertainment.games.laser-tag"
   },
   {
     "id": "entertainment.games.casino"
@@ -357,9 +351,6 @@
     "id": "services.storage"
   },
   {
-    "id": "services.laundry"
-  },
-  {
     "id": "services.salon"
   },
   {
@@ -384,9 +375,6 @@
     "id": "industry.construction"
   },
   {
-    "id": "industry.mine"
-  },
-  {
     "id": "infrastructure"
   },
   {
@@ -402,16 +390,7 @@
     "id": "government"
   },
   {
-    "id": "government.city-hall"
-  },
-  {
-    "id": "government.court"
-  },
-  {
     "id": "government.consulate"
-  },
-  {
-    "id": "government.public-office"
   },
   {
     "id": "security"
@@ -444,12 +423,6 @@
     "id": "education.school"
   },
   {
-    "id": "education.trade-school"
-  },
-  {
-    "id": "education.library"
-  },
-  {
     "id": "education.daycare"
   },
   {
@@ -457,12 +430,6 @@
   },
   {
     "id": "media.radio"
-  },
-  {
-    "id": "media.newsroom"
-  },
-  {
-    "id": "media.studio"
   },
   {
     "id": "religion"
@@ -477,16 +444,10 @@
     "id": "religion.shrine"
   },
   {
-    "id": "religion.mosque"
-  },
-  {
     "id": "outdoors"
   },
   {
     "id": "outdoors.park"
-  },
-  {
-    "id": "outdoors.forest"
   },
   {
     "id": "outdoors.farm"

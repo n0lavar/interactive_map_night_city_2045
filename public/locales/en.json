@@ -133,17 +133,11 @@
     "entertainment.club.nightclub": {
       "label": "Nightclubs"
     },
-    "entertainment.club.country-club": {
-      "label": "Country clubs"
-    },
     "entertainment.games": {
       "label": "Games"
     },
     "entertainment.games.arcade": {
       "label": "Arcades"
-    },
-    "entertainment.games.laser-tag": {
-      "label": "Laser tag"
     },
     "entertainment.games.casino": {
       "label": "Casinos"
@@ -391,9 +385,6 @@
     "services.storage": {
       "label": "Storage"
     },
-    "services.laundry": {
-      "label": "Laundries"
-    },
     "services.salon": {
       "label": "Salons"
     },
@@ -418,9 +409,6 @@
     "industry.construction": {
       "label": "Construction sites"
     },
-    "industry.mine": {
-      "label": "Mines"
-    },
     "infrastructure": {
       "label": "Infrastructure"
     },
@@ -436,17 +424,8 @@
     "government": {
       "label": "Government"
     },
-    "government.city-hall": {
-      "label": "City halls"
-    },
-    "government.court": {
-      "label": "Courts"
-    },
     "government.consulate": {
       "label": "Consulates"
-    },
-    "government.public-office": {
-      "label": "Public offices"
     },
     "security": {
       "label": "Security and emergency services"
@@ -478,12 +457,6 @@
     "education.school": {
       "label": "Schools"
     },
-    "education.trade-school": {
-      "label": "Trade schools"
-    },
-    "education.library": {
-      "label": "Libraries"
-    },
     "education.daycare": {
       "label": "Childcare"
     },
@@ -492,12 +465,6 @@
     },
     "media.radio": {
       "label": "Radio stations"
-    },
-    "media.newsroom": {
-      "label": "Newsrooms"
-    },
-    "media.studio": {
-      "label": "Studios"
     },
     "religion": {
       "label": "Religion"
@@ -511,17 +478,11 @@
     "religion.shrine": {
       "label": "Shrines"
     },
-    "religion.mosque": {
-      "label": "Mosques"
-    },
     "outdoors": {
       "label": "Outdoors"
     },
     "outdoors.park": {
       "label": "Parks"
-    },
-    "outdoors.forest": {
-      "label": "Forests"
     },
     "outdoors.farm": {
       "label": "Farms"

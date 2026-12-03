@@ -334,7 +334,7 @@
   {
     "code": "G4",
     "tags": [
-      "government.city-hall"
+      "government"
     ]
   },
   {
@@ -360,7 +360,7 @@
   {
     "code": "G8",
     "tags": [
-      "government.court",
+      "government",
       "security.detention"
     ]
   },

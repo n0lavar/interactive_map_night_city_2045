@@ -9,7 +9,7 @@
     "code": "LE2",
     "tags": [
       "corp.biotechnica",
-      "outdoors.forest"
+      "outdoors"
     ]
   },
   {
@@ -779,7 +779,7 @@
     "code": "UD11c",
     "tags": [
       "education.university",
-      "education.library"
+      "education"
     ]
   },
   {
@@ -878,7 +878,7 @@
   {
     "code": "UD16",
     "tags": [
-      "services.laundry"
+      "services"
     ]
   },
   {
@@ -938,7 +938,7 @@
   {
     "code": "GL7",
     "tags": [
-      "government.city-hall"
+      "government"
     ]
   },
   {
@@ -1000,7 +1000,7 @@
   {
     "code": "GL11",
     "tags": [
-      "government.public-office"
+      "government"
     ]
   },
   {
@@ -1024,7 +1024,7 @@
   {
     "code": "GL15",
     "tags": [
-      "government.court"
+      "government"
     ]
   },
   {
@@ -1068,7 +1068,7 @@
   {
     "code": "GL22",
     "tags": [
-      "media.newsroom"
+      "media"
     ]
   },
   {
@@ -1499,7 +1499,7 @@
   {
     "code": "RZ5",
     "tags": [
-      "education.trade-school"
+      "education"
     ]
   },
   {
@@ -1541,7 +1541,7 @@
   {
     "code": "RZ12",
     "tags": [
-      "religion.mosque"
+      "religion"
     ]
   },
   {
@@ -2446,7 +2446,7 @@
   {
     "code": "CH6",
     "tags": [
-      "media.studio"
+      "media"
     ]
   },
   {
@@ -2464,7 +2464,7 @@
   {
     "code": "CH9",
     "tags": [
-      "entertainment.games.laser-tag"
+      "entertainment.games"
     ]
   },
   {
@@ -2476,7 +2476,7 @@
   {
     "code": "CH11",
     "tags": [
-      "entertainment.club.country-club"
+      "entertainment.club"
     ]
   },
   {
@@ -2604,7 +2604,7 @@
     "code": "EZ2",
     "tags": [
       "entertainment.games.casino",
-      "entertainment.club.country-club"
+      "entertainment.club"
     ]
   },
   {
@@ -3159,7 +3159,7 @@
   {
     "code": "SD17",
     "tags": [
-      "government.public-office"
+      "government"
     ]
   },
   {
@@ -3458,7 +3458,7 @@
   {
     "code": "OU14",
     "tags": [
-      "industry.mine"
+      "industry"
     ]
   },
   {
