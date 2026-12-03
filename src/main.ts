@@ -4,6 +4,7 @@ import Feature, { type FeatureLike } from 'ol/Feature.js';
 import OpenLayersMap from 'ol/Map.js';
 import View from 'ol/View.js';
 import Point from 'ol/geom/Point.js';
+import { defaults as defaultInteractions } from 'ol/interaction/defaults.js';
 import TileLayer from 'ol/layer/Tile.js';
 import VectorLayer from 'ol/layer/Vector.js';
 import Projection from 'ol/proj/Projection.js';
@@ -13,7 +14,7 @@ import { Circle, Fill, Stroke, Style, Text } from 'ol/style.js';
 import { height, id, tileBaseUrl, width } from '../data/map.json';
 import { points } from '../data/locations.json';
 import { imageToMap } from './coordinates.js';
-import { locationCount, locationText, messages, type Locale } from './locale.js';
+import { loadLocale, type Locale, type Localization } from './locale.js';
 
 const extent = [0, 0, width, height];
 const projection = new Projection({ code: id, units: 'pixels', extent });
@@ -26,7 +27,7 @@ const tiles = new Zoomify({
 
 const dot = new Style({
   image: new Circle({
-    radius: 4,
+    radius: 6,
     fill: new Fill({ color: '#ffe16b' }),
     stroke: new Stroke({ color: '#101219', width: 1.5 }),
   }),
@@ -39,7 +40,7 @@ const features = points.map(({ x, y, locations }) =>
 const locationTotal = points.reduce((total, point) => total + point.locations.length, 0);
 const source = new VectorSource({ features });
 const markerLayer = new VectorLayer({ source, style: dot });
-const labelLayer = new VectorLayer({ source, declutter: true });
+const labelLayer = new VectorLayer({ source, declutter: true, style: null });
 const view = new View({
   projection,
   extent,
@@ -50,6 +51,7 @@ const view = new View({
 const map = new OpenLayersMap({
   target: 'map',
   controls: [],
+  interactions: defaultInteractions({ onFocusOnly: false }),
   layers: [new TileLayer({ source: tiles }), markerLayer, labelLayer],
   view,
 });
@@ -67,7 +69,9 @@ const detailsPanel = document.querySelector<HTMLElement>('#location-details')!;
 const records = document.querySelector<HTMLDivElement>('#location-records')!;
 const closeButton = document.querySelector<HTMLButtonElement>('#close-details')!;
 
-let locale: Locale = localStorage.getItem('night-city-language') === 'ru' ? 'ru' : 'en';
+language.value = localStorage.getItem('night-city-language') === 'ru' ? 'ru' : 'en';
+startup.hidden = true;
+let localization: Localization | undefined;
 let selected: Feature | undefined;
 
 function locationsAtPoint(feature: FeatureLike): string[] {
@@ -75,21 +79,23 @@ function locationsAtPoint(feature: FeatureLike): string[] {
 }
 
 function showSelection() {
+  if (!localization) return;
+  const { locationText } = localization;
   const locations = selected ? locationsAtPoint(selected) : [];
-  records.replaceChildren(...locations.map((reference, index) => {
-    const text = locationText(locale, reference);
-    const record = document.createElement('details');
-    const summary = document.createElement('summary');
-    const name = document.createElement('span');
+  records.replaceChildren(...locations.map((reference) => {
+    const text = locationText(reference);
+    const record = document.createElement('article');
+    const heading = document.createElement('header');
+    const name = document.createElement('h2');
     const attribution = document.createElement('span');
     const description = document.createElement('p');
+    record.className = 'location-record';
     name.textContent = text.name;
     attribution.textContent = `${text.publication} · ${text.code}`;
     attribution.className = 'location-source';
     description.textContent = text.description;
-    summary.append(name, attribution);
-    record.append(summary, description);
-    record.open = index === 0;
+    heading.append(name, attribution);
+    record.append(heading, description);
     return record;
   }));
   detailsPanel.hidden = !selected;
@@ -100,14 +106,16 @@ function closeDetails() {
   showSelection();
 }
 
-function setLanguage(nextLocale: Locale) {
-  locale = nextLocale;
+async function setLanguage(locale: Locale) {
+  const next = await loadLocale(locale);
+  if (language.value !== locale) return;
+  localization = next;
+  const { messages: text, locationText, locationCount } = next;
   document.documentElement.lang = locale;
-  language.value = locale;
-  const text = messages[locale];
   document.title = text.title;
   cityName.textContent = text.cityName;
   startup.textContent = text.startup;
+  startup.hidden = false;
   language.options[0].textContent = text.english;
   language.options[1].textContent = text.russian;
   language.setAttribute('aria-label', text.language);
@@ -118,15 +126,15 @@ function setLanguage(nextLocale: Locale) {
   zoomIn.setAttribute('aria-label', text.zoomIn);
   zoomOut.setAttribute('aria-label', text.zoomOut);
   fitButton.textContent = text.fitMap;
-  count.textContent = locationCount(locale, locationTotal);
+  count.textContent = locationCount(locationTotal);
 
   const styles = new Map<FeatureLike, Style>(features.map((feature) => {
-    const names = new Set(locationsAtPoint(feature).map((reference) => locationText(locale, reference).name));
+    const names = new Set(locationsAtPoint(feature).map((reference) => locationText(reference).name));
     return [feature, new Style({ text: new Text({
       text: [...names].join('\n'),
-      font: '600 13px system-ui, sans-serif',
+      font: '600 16px system-ui, sans-serif',
       textAlign: 'left',
-      offsetX: 9,
+      offsetX: 12,
       padding: [2, 3, 2, 3],
       fill: labelFill,
       stroke: labelOutline,
@@ -138,6 +146,11 @@ function setLanguage(nextLocale: Locale) {
 
 function fitMap() {
   view.fit(extent, { padding: [16, 16, 16, 16] });
+}
+
+function updateLanguage() {
+  const locale = language.value === 'ru' ? 'ru' : 'en';
+  void setLanguage(locale).catch((error) => console.error(error));
 }
 
 fitButton.addEventListener('click', fitMap);
@@ -154,18 +167,18 @@ document.addEventListener('keydown', ({ key }) => {
   }
 });
 language.addEventListener('change', () => {
-  setLanguage(language.value === 'ru' ? 'ru' : 'en');
-  localStorage.setItem('night-city-language', locale);
+  updateLanguage();
+  localStorage.setItem('night-city-language', language.value);
 });
-map.on('singleclick', ({ pixel }) => {
+map.on('click', ({ pixel }) => {
   const hit = map.forEachFeatureAtPixel(pixel, (feature) => feature, {
-    layerFilter: (layer) => layer === markerLayer,
+    layerFilter: (layer) => layer === markerLayer || layer === labelLayer,
     hitTolerance: 6,
   });
   selected = hit instanceof Feature ? hit : undefined;
   showSelection();
 });
 
-setLanguage(locale);
 map.once('rendercomplete', () => startup.remove());
 fitMap();
+updateLanguage();

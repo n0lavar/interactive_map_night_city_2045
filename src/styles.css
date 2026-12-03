@@ -64,6 +64,7 @@ button:hover, select:hover { border-color: var(--accent); }
 
 .map-startup {
   position: absolute;
+  pointer-events: none;
   top: 50%;
   left: 50%;
   width: min(27rem, calc(100% - 32px));
@@ -75,6 +76,8 @@ button:hover, select:hover { border-color: var(--accent); }
   background: var(--control-surface);
   line-height: 1.5;
 }
+
+.map-startup a { pointer-events: auto; }
 
 .map-controls {
   position: absolute;
@@ -109,16 +112,20 @@ button:hover, select:hover { border-color: var(--accent); }
   font-size: 1.25rem;
 }
 
-.location-records details { padding: 14px; }
-.location-records details:first-child summary { padding-inline-end: 46px; }
+.location-record { padding: 14px; }
+.location-record:first-child header { padding-inline-end: 46px; }
 
-.location-records details + details {
+.location-record + .location-record {
   border-top: 1px solid var(--control-border);
 }
 
-.location-records summary { cursor: pointer; font-weight: 650; }
+.location-record h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
+}
 
-.location-records p {
+.location-record p {
   margin: 10px 0 0;
   color: #e0e1e7;
   font-size: 0.875rem;

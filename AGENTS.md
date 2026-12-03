@@ -1,5 +1,10 @@
 # Night City 2045 Interactive Map
 
+## Working agreement
+
+- When the user asks a question, answer it directly. If the answer suggests a change, propose a plan and wait for the user to approve it before implementing. An explicit request to make a change authorizes that change.
+- Serve the local map at `http://127.0.0.1:5173/` in both development and preview. Pass `--port 5173 --strictPort` to Vite. Before starting, stop any existing server for this project. If a different service owns the port, report the conflict and wait for it to be resolved.
+
 ## Project scope
 
 Build a browser-based map of Night City in the Cyberpunk RED 2045 setting. Use the selected high-resolution city artwork as the base map. Visitors can pan and zoom, select a point of interest (POI), read its name and description, and filter markers by tag. Keep source code, identifiers, code comments, and developer documentation in English. Store editorial content as UTF-8.

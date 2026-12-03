@@ -12,7 +12,7 @@
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
     "fitMap": "Fit map",
-    "startup": "Loading map… If you opened this HTML file directly, start the local server with pnpm dev and open the URL it prints.",
+    "startup": "Loading map…",
     "locations": {
       "one": "location",
       "other": "locations"

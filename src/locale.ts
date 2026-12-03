@@ -5,11 +5,13 @@ type PluralLabels = Partial<Record<Intl.LDMLPluralRule, string>>;
 type EnglishUi = typeof import('../public/locales/en.json')['ui'];
 type RussianUi = Partial<Omit<EnglishUi, 'locations'>> & { locations?: PluralLabels };
 
-async function loadLocale<Ui>(locale: Locale): Promise<{
+type Dictionary<Ui> = {
   ui: Ui;
   sources: Record<string, string>;
   locations: LocationDictionary;
-}> {
+};
+
+async function loadDictionary<Ui>(locale: Locale): Promise<Dictionary<Ui>> {
   const response = await fetch(`${import.meta.env.BASE_URL}locales/${locale}.json`);
   if (!response.ok) {
     throw new Error(`Could not load locale ${locale} (${response.status})`);
@@ -17,30 +19,41 @@ async function loadLocale<Ui>(locale: Locale): Promise<{
   return response.json();
 }
 
-const [en, ru] = await Promise.all([
-  loadLocale<EnglishUi>('en'),
-  loadLocale<RussianUi>('ru').catch(() => undefined),
-]);
+const english = loadDictionary<EnglishUi>('en');
+let russian: Promise<Dictionary<RussianUi> | undefined> | undefined;
 
-export const messages = { en: en.ui, ru: { ...en.ui, ...ru?.ui } };
-const locations = { en: en.locations, ru: ru?.locations };
-const sources = { en: en.sources, ru: ru?.sources };
+export type Localization = Awaited<ReturnType<typeof loadLocale>>;
 
-export function locationText(locale: Locale, reference: string) {
-  const [publicationId, code] = reference.split(':');
-  const translation = locations[locale]?.[publicationId]?.[code];
-  const fallback = en.locations[publicationId]?.[code];
+export async function loadLocale(locale: Locale) {
+  if (locale === 'ru') {
+    russian ??= loadDictionary<RussianUi>('ru').catch(() => {
+      russian = undefined;
+      return undefined;
+    });
+  }
+  const [en, translation] = await Promise.all([
+    english,
+    locale === 'ru' ? russian : undefined,
+  ]);
+  const numberFormat = new Intl.NumberFormat(locale);
+  const pluralRules = new Intl.PluralRules(locale);
+  const words: PluralLabels = translation?.ui.locations ?? en.ui.locations;
   return {
-    code,
-    publication: sources[locale]?.[publicationId] ?? en.sources[publicationId] ?? publicationId,
-    name: translation?.name ?? fallback?.name ?? code,
-    description: translation?.description ?? fallback?.description ?? '',
+    messages: { ...en.ui, ...translation?.ui },
+    locationText(reference: string) {
+      const [publicationId, code] = reference.split(':');
+      const localized = translation?.locations[publicationId]?.[code];
+      const fallback = en.locations[publicationId]?.[code];
+      return {
+        code,
+        publication: translation?.sources[publicationId] ?? en.sources[publicationId] ?? publicationId,
+        name: localized?.name ?? fallback?.name ?? code,
+        description: localized?.description ?? fallback?.description ?? '',
+      };
+    },
+    locationCount(count: number) {
+      const fallback = count === 1 ? en.ui.locations.one : en.ui.locations.other;
+      return `${numberFormat.format(count)} ${words[pluralRules.select(count)] ?? fallback}`;
+    },
   };
-}
-
-export function locationCount(locale: Locale, count: number): string {
-  const words: PluralLabels | undefined = locale === 'ru' ? ru?.ui.locations : en.ui.locations;
-  const plural = new Intl.PluralRules(locale).select(count);
-  const fallback = count === 1 ? en.ui.locations.one : en.ui.locations.other;
-  return `${new Intl.NumberFormat(locale).format(count)} ${words?.[plural] ?? fallback}`;
 }
