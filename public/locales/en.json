@@ -299,9 +299,6 @@
     "housing.apartments": {
       "label": "Apartments"
     },
-    "housing.studio": {
-      "label": "Studio apartments"
-    },
     "housing.cube-hotel": {
       "label": "Cube hotels"
     },

@@ -10,11 +10,12 @@ import VectorLayer from 'ol/layer/Vector.js';
 import Projection from 'ol/proj/Projection.js';
 import VectorSource from 'ol/source/Vector.js';
 import Zoomify from 'ol/source/Zoomify.js';
-import { Circle, Fill, Stroke, Style, Text } from 'ol/style.js';
+import { Circle, Fill, Icon, Stroke, Style, Text } from 'ol/style.js';
 import { height, id, tileBaseUrl, width } from '../data/map.json';
 import { points, sources } from '../data/locations.json';
 import { imageToMap } from './coordinates.js';
 import { loadLocale, type Locale, type Localization } from './locale.js';
+import { resolveTagIcons } from './tag-icons.js';
 
 const extent = [0, 0, width, height];
 const projection = new Projection({ code: id, units: 'pixels', extent });
@@ -32,6 +33,31 @@ const dot = new Style({
     stroke: new Stroke({ color: '#101219', width: 1.5 }),
   }),
 });
+const iconFiles = Object.keys(import.meta.glob('/public/icons/*.png'));
+const iconUrls = new Map(iconFiles.map((path) => {
+  const file = path.slice('/public/'.length);
+  return [file.slice('icons/'.length, -'.png'.length), `${import.meta.env.BASE_URL}${file}`];
+}));
+const iconSize = 26;
+const iconStep = iconSize + 2;
+const dotLayout = { styles: [dot], labelOffset: 12 };
+
+function markerLayout(tags: string[]) {
+  const urls = resolveTagIcons(tags, iconUrls);
+  if (urls.length === 0) return dotLayout;
+
+  const rowSpan = (urls.length - 1) * iconStep;
+  const styles = urls.map((src, index) => new Style({
+    image: new Icon({
+      src,
+      width: iconSize,
+      height: iconSize,
+      displacement: [index * iconStep - rowSpan / 2, 0],
+    }),
+  }));
+  return { styles, labelOffset: (rowSpan + iconSize) / 2 + 6 };
+}
+
 const labelFill = new Fill({ color: '#fff9e7' });
 const labelOutline = new Stroke({ color: '#101219', width: 3 });
 const publications = import.meta.glob<{ code: string; tags?: string[] }[]>('../data/*.json', {
@@ -42,11 +68,15 @@ const tagsByLocation = new Map<string, string[]>(sources.flatMap((source) =>
   publications[`../data/${source}.json`].map(({ code, tags = [] }) => [`${source}:${code}`, tags] as const),
 ));
 const features = points.map(({ x, y, locations }) =>
-  new Feature({ geometry: new Point(imageToMap(x, y)), locations }),
+  new Feature({
+    geometry: new Point(imageToMap(x, y)),
+    locations,
+    marker: markerLayout(locations.flatMap((reference) => tagsByLocation.get(reference) ?? [])),
+  }),
 );
 const locationTotal = points.reduce((total, point) => total + point.locations.length, 0);
 const source = new VectorSource({ features });
-const markerLayer = new VectorLayer({ source, style: dot });
+const markerLayer = new VectorLayer({ source, style: (feature) => feature.get('marker').styles });
 const labelLayer = new VectorLayer({ source, declutter: true, style: null });
 const view = new View({
   projection,
@@ -147,7 +177,7 @@ async function setLanguage(locale: Locale) {
       text: [...names].join('\n'),
       font: '600 16px system-ui, sans-serif',
       textAlign: 'left',
-      offsetX: 12,
+      offsetX: feature.get('marker').labelOffset,
       padding: [2, 3, 2, 3],
       fill: labelFill,
       stroke: labelOutline,

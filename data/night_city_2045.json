@@ -851,7 +851,7 @@
   {
     "code": "UD12",
     "tags": [
-      "housing.studio"
+      "housing.apartments"
     ]
   },
   {
@@ -1340,7 +1340,7 @@
   {
     "code": "SN12",
     "tags": [
-      "housing.studio"
+      "housing.apartments"
     ]
   },
   {
@@ -1391,7 +1391,7 @@
   {
     "code": "PN3",
     "tags": [
-      "housing.studio"
+      "housing.apartments"
     ]
   },
   {
@@ -1448,7 +1448,7 @@
   {
     "code": "PN12",
     "tags": [
-      "housing.studio"
+      "housing.apartments"
     ]
   },
   {
@@ -2485,7 +2485,8 @@
   {
     "code": "CH13",
     "tags": [
-      "housing.conapt"
+      "housing.conapt",
+      "housing.apartments"
     ]
   },
   {
@@ -2735,7 +2736,7 @@
   {
     "code": "NH4",
     "tags": [
-      "housing.studio"
+      "housing.apartments"
     ]
   },
   {
