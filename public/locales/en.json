@@ -36,6 +36,8 @@
     "districtSecurity": "Security code",
     "districtFaction": "Security faction",
     "districtIntensity": "Intensity",
+    "securityDay": "Day",
+    "securityNight": "Night",
     "districtUtility": "Utility code",
     "districtUnknown": "Unspecified",
     "locations": {

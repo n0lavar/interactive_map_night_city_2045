@@ -3,6 +3,15 @@
     "code": "LE1",
     "tags": [
       "media.radio"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -10,24 +19,60 @@
     "tags": [
       "corp.biotechnica",
       "outdoors"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Biotechnica Security"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "LE3",
     "tags": [
       "corp"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "LE4",
     "tags": [
       "housing.apartments"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "LE5",
     "tags": [
       "entertainment.bar"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -35,12 +80,30 @@
     "tags": [
       "corp.continental-brands",
       "housing.conapt"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Continental Brands Security"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "LE7",
     "tags": [
       "housing.cube-hotel"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -48,24 +111,60 @@
     "tags": [
       "corp.danger-gal",
       "housing.conapt"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Danger Gal Security"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "LE9",
     "tags": [
       "corp.danger-gal"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Danger Gal Security"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "LE10",
     "tags": [
       "commerce.grocery"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "LE11",
     "tags": [
       "entertainment.bar"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
@@ -73,6 +172,15 @@
     "tags": [
       "entertainment.bar",
       "entertainment.games"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -80,18 +188,45 @@
     "tags": [
       "religion.church",
       "gang.sixth-street"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "6th Street"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "LE14",
     "tags": [
       "commerce.market"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "LE15",
     "tags": [
       "corp.night-corp"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
@@ -99,30 +234,75 @@
     "tags": [
       "lodging.hotel",
       "entertainment.attraction"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "LE17",
     "tags": [
       "entertainment.restaurant.fine-dining"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "LE18",
     "tags": [
       "transport.road.taxi"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Maelstrom"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "LE19",
     "tags": [
       "services.courier"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "LE20",
     "tags": [
       "education.school"
+    ],
+    "security": [
+      {
+        "securityCode": 4,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -130,18 +310,45 @@
     "tags": [
       "entertainment.bar",
       "edgerunner.tech"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Patrons"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
     "code": "LE22",
     "tags": [
       "entertainment.restaurant"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "LE23",
     "tags": [
       "services"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -150,90 +357,225 @@
       "entertainment.bar",
       "edgerunner.hangout",
       "entertainment.club.nightclub"
+    ],
+    "security": [
+      {
+        "securityCode": 11,
+        "faction": [
+          "Patrons"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "UM2",
     "tags": [
       "housing.apartments"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "UM3",
     "tags": [
       "entertainment.restaurant.cafe"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "UM4",
     "tags": [
       "entertainment.games.casino"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "6th Street"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "UM5",
     "tags": [
       "housing"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "UM6",
     "tags": [
       "entertainment.restaurant"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "UM7",
     "tags": [
       "medical.hospital"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "UM8",
     "tags": [
       "gang"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Prime-Time Players"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
     "code": "UM9",
     "tags": [
       "housing.apartments"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "UM10",
     "tags": [
       "commerce.market"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "UM11",
     "tags": [
       "religion"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "UM12",
     "tags": [
       "housing"
+    ],
+    "security": [
+      {
+        "securityCode": 3,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "UM13",
     "tags": [
       "gang.maelstrom"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Maelstrom"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "UM14",
     "tags": [
       "entertainment"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Gold Dragons"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
     "code": "UM15",
     "tags": [
       "entertainment.attraction"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -241,60 +583,150 @@
     "tags": [
       "entertainment.performance",
       "entertainment.club"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "UM17",
     "tags": [
       "industry.warehouse"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "UM18",
     "tags": [
       "industry.research"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Hydrosubsidium Security"
+        ],
+        "intensity": "Heavy"
+      }
     ]
   },
   {
     "code": "UM19",
     "tags": [
       "housing"
+    ],
+    "security": [
+      {
+        "securityCode": 4,
+        "faction": [
+          "Maelstrom"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
     "code": "UM20",
     "tags": [
       "transport.water.taxi"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "UM21",
     "tags": [
       "entertainment.restaurant.fine-dining"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "UM22",
     "tags": [
       "housing.apartments"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "UM23",
     "tags": [
       "housing.apartments"
+    ],
+    "security": [
+      {
+        "securityCode": 4,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "UM24",
     "tags": [
       "housing.cube-hotel"
+    ],
+    "security": [
+      {
+        "securityCode": 3,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "UM25",
     "tags": [
       "entertainment.sport"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
@@ -302,24 +734,60 @@
     "tags": [
       "industry.construction",
       "housing.megabuilding"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Aldecaldos"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "UM27",
     "tags": [
       "commerce"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "UM28",
     "tags": [
       "corp"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "6th Street"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "UM29",
     "tags": [
       "entertainment.club"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -327,30 +795,75 @@
     "tags": [
       "entertainment.bar",
       "entertainment.performance"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "UM31",
     "tags": [
       "services"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "UM32",
     "tags": [
       "entertainment.attraction"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "UM33",
     "tags": [
       "transport.water.dock"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "UM34",
     "tags": [
       "infrastructure.waste"
+    ],
+    "security": [
+      {
+        "securityCode": 3,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -358,24 +871,60 @@
     "tags": [
       "entertainment.bar",
       "entertainment.restaurant"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "UM36",
     "tags": [
       "medical.emergency-response"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "UM37",
     "tags": [
       "housing.cube-hotel"
+    ],
+    "security": [
+      {
+        "securityCode": 3,
+        "faction": [
+          "Maelstrom"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "UM38",
     "tags": [
       "infrastructure.power"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
@@ -383,84 +932,210 @@
     "tags": [
       "corp.ziggurat",
       "housing.conapt"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Ziggurat Security"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "UM40",
     "tags": [
       "corp.ziggurat"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Ziggurat Security"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "DT1",
     "tags": [
       "housing.apartments"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Whitewater"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "DT2",
     "tags": [
       "commerce.market"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Whitewater"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "DT3",
     "tags": [
       "entertainment.restaurant.cafe"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Whitewater"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "DT4",
     "tags": [
       "housing.apartments"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Whitewater"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "DT5",
     "tags": [
       "corp.continental-brands"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Continental Brands Security"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "DT6",
     "tags": [
       "corp"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Continental Brands Security"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "DT7",
     "tags": [
       "corp"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Whitewater"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "DT8",
     "tags": [
       "entertainment.club.nightclub"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "Whitewater"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "DT9",
     "tags": [
       "entertainment.club"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Whitewater"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "DT10",
     "tags": [
       "industry.factory"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "Whitewater"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "DT11",
     "tags": [
       "commerce"
+    ],
+    "security": [
+      {
+        "securityCode": 4,
+        "faction": [
+          "Whitewater"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "DT12",
     "tags": [
       "entertainment.games.arcade"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Eastern Tigers Triad"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -468,66 +1143,165 @@
     "tags": [
       "corp.petrochem",
       "commerce"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "Whitewater"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "DT14",
     "tags": [
       "commerce.weapons"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Eastern Tigers Triad"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "DT15",
     "tags": [
       "services"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Eastern Tiger Triad"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "DT16",
     "tags": [
       "commerce.books"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Whitewater"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "DT17",
     "tags": [
       "entertainment.club"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Patrons"
+        ],
+        "intensity": "Heavy"
+      }
     ]
   },
   {
     "code": "DT18",
     "tags": [
       "housing"
+    ],
+    "security": [
+      {
+        "securityCode": 11,
+        "faction": [
+          "Whitewater"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "DT19",
     "tags": [
       "security.fire"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "DT20",
     "tags": [
       "entertainment.performance"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Julliard Guild"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
     "code": "DT21",
     "tags": [
       "housing.apartments"
+    ],
+    "security": [
+      {
+        "securityCode": 4,
+        "faction": [
+          "Whitewater"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "DT22",
     "tags": [
       "religion.church"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "The Undertow"
+        ],
+        "intensity": "Light"
+      }
     ]
   },
   {
     "code": "DT23",
     "tags": [
       "outdoors.park"
+    ],
+    "security": [
+      {
+        "securityCode": 3,
+        "faction": [
+          "Whitewater"
+        ],
+        "intensity": "Light"
+      }
     ]
   },
   {
@@ -535,42 +1309,103 @@
     "tags": [
       "landmark.ruins",
       "gang.maelstrom"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Maelstrom"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "HZ2",
     "tags": [
       "landmark.ruins"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "The Reckoners"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
     "code": "HZ3",
     "tags": [
       "landmark.ruins"
+    ],
+    "security": [
+      {
+        "securityCode": 2,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "HZ4",
     "tags": [
       "landmark.ruins"
+    ],
+    "security": [
+      {
+        "securityCode": 11,
+        "faction": [],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "HZ5",
     "tags": [
       "infrastructure.waste"
+    ],
+    "security": [
+      {
+        "securityCode": 4,
+        "faction": [
+          "Maelstrom"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "HZ6",
     "tags": [
       "landmark.ruins"
+    ],
+    "security": [
+      {
+        "securityCode": 2,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "HZ7",
     "tags": [
       "medical.clinic"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Lightning Cats"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -578,12 +1413,30 @@
     "tags": [
       "landmark.ruins",
       "corp.network-54"
+    ],
+    "security": [
+      {
+        "securityCode": 2,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "HZ9",
     "tags": [
       "landmark.ruins"
+    ],
+    "security": [
+      {
+        "securityCode": 2,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
@@ -591,6 +1444,15 @@
     "tags": [
       "commerce.weapons",
       "entertainment.sport"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Toggle’s Drones & Patrons"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -598,12 +1460,30 @@
     "tags": [
       "entertainment.club.nightclub",
       "gang.maelstrom"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Maelstrom"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "LC1",
     "tags": [
       "housing.cargo-community"
+    ],
+    "security": [
+      {
+        "securityCode": 3,
+        "faction": [
+          "Gold Dragons"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -611,30 +1491,75 @@
     "tags": [
       "entertainment.bar",
       "gang.red-chrome-legion"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Red Chrome Legion"
+        ],
+        "intensity": "Heavy"
+      }
     ]
   },
   {
     "code": "LC3",
     "tags": [
       "landmark.ruins"
+    ],
+    "security": [
+      {
+        "securityCode": 3,
+        "faction": [
+          "Gold Dragons"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "LC4",
     "tags": [
       "corp"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Gold Dragons"
+        ],
+        "intensity": "Heavy"
+      }
     ]
   },
   {
     "code": "LC5",
     "tags": [
       "religion.temple"
+    ],
+    "security": [
+      {
+        "securityCode": 4,
+        "faction": [
+          "Gold Dragons"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "LC6",
     "tags": [
       "commerce.market"
+    ],
+    "security": [
+      {
+        "securityCode": 4,
+        "faction": [
+          "Gold Dragons"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -642,30 +1567,75 @@
     "tags": [
       "corp",
       "industry.research"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Hydrosubsidium Security"
+        ],
+        "intensity": "Heavy"
+      }
     ]
   },
   {
     "code": "LC8",
     "tags": [
       "medical.pharmacy"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Gold Dragons"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "LC9",
     "tags": [
       "landmark.ruins"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Gold Dragons"
+        ],
+        "intensity": "Heavy"
+      }
     ]
   },
   {
     "code": "LC10",
     "tags": [
       "medical.ripperdoc"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "Gold Dragons"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "LC11",
     "tags": [
       "services.salon"
+    ],
+    "security": [
+      {
+        "securityCode": 4,
+        "faction": [
+          "Gold Dragons"
+        ],
+        "intensity": "Light"
+      }
     ]
   },
   {
@@ -673,36 +1643,88 @@
     "tags": [
       "housing",
       "landmark.ruins"
+    ],
+    "security": [
+      {
+        "securityCode": 3,
+        "faction": [
+          "Gold Dragons"
+        ],
+        "intensity": "Light"
+      }
     ]
   },
   {
     "code": "LC13",
     "tags": [
       "housing.apartments"
+    ],
+    "security": [
+      {
+        "securityCode": 3,
+        "faction": [],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "LC14",
     "tags": [
       "entertainment.attraction"
+    ],
+    "security": [
+      {
+        "securityCode": 3,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "LC15",
     "tags": [
       "landmark.ruins"
+    ],
+    "security": [
+      {
+        "securityCode": 2,
+        "faction": [
+          "Gold Dragons"
+        ],
+        "intensity": "Light"
+      }
     ]
   },
   {
     "code": "UD1",
     "tags": [
       "media.radio"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "NCU Security"
+        ],
+        "intensity": "Light"
+      }
     ]
   },
   {
     "code": "UD2",
     "tags": [
       "entertainment.performance"
+    ],
+    "security": [
+      {
+        "securityCode": 4,
+        "faction": [
+          "NCU Security"
+        ],
+        "intensity": "Light"
+      }
     ]
   },
   {
@@ -710,6 +1732,15 @@
     "tags": [
       "corp.biotechnica",
       "industry.research"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Biotechnica Security"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
@@ -717,12 +1748,30 @@
     "tags": [
       "corp.biotechnica",
       "housing.conapt"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Biotechnica Security"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "UD5",
     "tags": [
       "religion.church"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "NCU Security"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -730,24 +1779,60 @@
     "tags": [
       "commerce.books",
       "entertainment.restaurant.cafe"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "NCU Security"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "UD7",
     "tags": [
       "services.salon"
+    ],
+    "security": [
+      {
+        "securityCode": 4,
+        "faction": [
+          "NCU Security"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "UD8",
     "tags": [
       "entertainment.restaurant.street-food"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "NCU Security"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "UD9",
     "tags": [
       "medical.hospital"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Whitewater"
+        ],
+        "intensity": "Heavy"
+      }
     ]
   },
   {
@@ -755,24 +1840,60 @@
     "tags": [
       "entertainment.performance",
       "gang.philharmonic-vampyres"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "NCU Security"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "UD11",
     "tags": [
       "education.university"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "NCU Security"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "UD11a",
     "tags": [
       "education.university"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "NCU Security"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "UD11b",
     "tags": [
       "education.university"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "NCU Security"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -780,6 +1901,15 @@
     "tags": [
       "education.university",
       "education"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "NCU Security"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -787,12 +1917,30 @@
     "tags": [
       "education.university",
       "housing"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "NCU Security"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "UD11e",
     "tags": [
       "education.university"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "NCU Security"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -800,6 +1948,15 @@
     "tags": [
       "education.university",
       "housing"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "NCU Security"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -807,6 +1964,15 @@
     "tags": [
       "education.university",
       "housing"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "NCU Security"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -814,12 +1980,30 @@
     "tags": [
       "education.university",
       "industry.research"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "NCU Security"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "UD11i",
     "tags": [
       "commerce.grocery"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "NCU Security"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -828,12 +2012,30 @@
       "education.university",
       "medical.clinic",
       "medical.ripperdoc"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "NCU Security"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "UD11k",
     "tags": [
       "education.university"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "NCU Security"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -841,18 +2043,45 @@
     "tags": [
       "education.university",
       "industry.research"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "NCU Security"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "UD11m",
     "tags": [
       "education.university"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "NCU Security"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "UD12",
     "tags": [
       "housing.apartments"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "NCU Security"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -860,12 +2089,30 @@
     "tags": [
       "housing",
       "gang.princesses-of-justice"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Princesses of Justice"
+        ],
+        "intensity": "Heavy"
+      }
     ]
   },
   {
     "code": "UD14",
     "tags": [
       "commerce"
+    ],
+    "security": [
+      {
+        "securityCode": 3,
+        "faction": [
+          "NCU Security"
+        ],
+        "intensity": "Light"
+      }
     ]
   },
   {
@@ -873,72 +2120,180 @@
     "tags": [
       "outdoors.farm",
       "commerce.market"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "NCU Security"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "UD16",
     "tags": [
       "services"
+    ],
+    "security": [
+      {
+        "securityCode": 4,
+        "faction": [
+          "NCU Security"
+        ],
+        "intensity": "Light"
+      }
     ]
   },
   {
     "code": "UD17",
     "tags": [
       "education.daycare"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "NCU Security"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "UD18",
     "tags": [
       "housing.cube-hotel"
+    ],
+    "security": [
+      {
+        "securityCode": 4,
+        "faction": [
+          "NCU Security"
+        ],
+        "intensity": "Light"
+      }
     ]
   },
   {
     "code": "UD19",
     "tags": [
       "entertainment.bar"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "NCU Security"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "GL1",
     "tags": [
       "commerce.bank"
+    ],
+    "security": [
+      {
+        "securityCode": 11,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "GL2",
     "tags": [
       "media.radio"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "The Reckoners"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
     "code": "GL3",
     "tags": [
       "entertainment.bar"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "GL4",
     "tags": [
       "services"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "GL5",
     "tags": [
       "entertainment.bar"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "GL6",
     "tags": [
       "religion"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "GL7",
     "tags": [
       "government"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
@@ -947,90 +2302,225 @@
       "entertainment.club.nightclub",
       "edgerunner.fixer",
       "edgerunner.hangout"
+    ],
+    "security": [
+      {
+        "securityCode": 11,
+        "faction": [
+          "Danger Gal"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "GL9",
     "tags": [
       "government.consulate"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "GL9a",
     "tags": [
       "government.consulate"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "EEC Troops"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "GL9b",
     "tags": [
       "government.consulate"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "SDF Troops"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "GL9c",
     "tags": [
       "government.consulate"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Mexican Troops"
+        ],
+        "intensity": "Heavy"
+      }
     ]
   },
   {
     "code": "GL9d",
     "tags": [
       "government.consulate"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "NorCal Marshals"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "GL9e",
     "tags": [
       "government.consulate"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "OoA Troops"
+        ],
+        "intensity": "Heavy"
+      }
     ]
   },
   {
     "code": "GL9f",
     "tags": [
       "government.consulate"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "GL10",
     "tags": [
       "entertainment.club"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "GL11",
     "tags": [
       "government"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "GL12",
     "tags": [
       "commerce.bank"
+    ],
+    "security": [
+      {
+        "securityCode": 11,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "GL13",
     "tags": [
       "religion.church"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "6th Street"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "GL14",
     "tags": [
       "housing.apartments"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "GL15",
     "tags": [
       "government"
+    ],
+    "security": [
+      {
+        "securityCode": 11,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "GL16",
     "tags": [
       "entertainment.restaurant.cafe"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -1038,12 +2528,30 @@
     "tags": [
       "corp.lazarus",
       "security.private"
+    ],
+    "security": [
+      {
+        "securityCode": 11,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "GL18",
     "tags": [
       "entertainment.restaurant.fine-dining"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -1051,60 +2559,150 @@
     "tags": [
       "corp.merrill-asukaga-and-finch",
       "commerce.bank"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "GL20",
     "tags": [
       "gang.deadwoods"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "The DeadWoods"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "GL21",
     "tags": [
       "security.police"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "GL22",
     "tags": [
       "media"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "GL23",
     "tags": [
       "outdoors.park"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "GL24",
     "tags": [
       "corp.raven-microcybernetics"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "McCain Security"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "GL25",
     "tags": [
       "housing.cube-hotel"
+    ],
+    "security": [
+      {
+        "securityCode": 4,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "GL26",
     "tags": [
       "religion"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "The Reckoners"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
     "code": "GL27",
     "tags": [
       "commerce.bank"
+    ],
+    "security": [
+      {
+        "securityCode": 11,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "GL28",
     "tags": [
       "housing.cargo-community"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Residents"
+        ],
+        "intensity": "Heavy"
+      }
     ]
   },
   {
@@ -1112,36 +2710,90 @@
     "tags": [
       "commerce",
       "edgerunner.fixer"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "OJ2",
     "tags": [
       "gang.kimen-gumi"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "OJ3",
     "tags": [
       "medical.hospital"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "OJ4",
     "tags": [
       "services"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "OJ5",
     "tags": [
       "entertainment.restaurant.street-food"
+    ],
+    "security": [
+      {
+        "securityCode": 4,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "OJ6",
     "tags": [
       "outdoors.park"
+    ],
+    "security": [
+      {
+        "securityCode": 3,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Light"
+      }
     ]
   },
   {
@@ -1149,42 +2801,105 @@
     "tags": [
       "entertainment.games",
       "commerce.grocery"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "OJ8",
     "tags": [
       "lodging.hotel"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Hotel Security"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "OJ9",
     "tags": [
       "commerce.vehicles"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Steve & Friends"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "OJ10",
     "tags": [
       "commerce.bank"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "OJ11",
     "tags": [
       "gang"
+    ],
+    "security": [
+      {
+        "securityCode": 11,
+        "faction": [
+          "Recluse’s Drones"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "OJ12",
     "tags": [
       "education.daycare"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "Red Chrome Legion"
+        ],
+        "intensity": "Light"
+      }
     ]
   },
   {
     "code": "OJ13",
     "tags": [
       "housing"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -1192,42 +2907,105 @@
     "tags": [
       "entertainment.bar",
       "entertainment.restaurant.cafe"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "OJ15",
     "tags": [
       "medical.clinic"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "OJ16",
     "tags": [
       "commerce.grocery"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "OJ17",
     "tags": [
       "commerce"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Iron Sights"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "OJ18",
     "tags": [
       "security.detention"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "OJ19",
     "tags": [
       "housing.cargo-community"
+    ],
+    "security": [
+      {
+        "securityCode": 3,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "OJ20",
     "tags": [
       "corp.sanroo"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Various"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -1235,6 +3013,15 @@
     "tags": [
       "corp.segotari",
       "industry.factory"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -1242,24 +3029,60 @@
     "tags": [
       "corp.segotari",
       "entertainment.games.arcade"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "OJ23",
     "tags": [
       "entertainment"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Iron Sights"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "OJ24",
     "tags": [
       "entertainment"
+    ],
+    "security": [
+      {
+        "securityCode": 4,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "OJ25",
     "tags": [
       "housing.cube-hotel"
+    ],
+    "security": [
+      {
+        "securityCode": 2,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Light"
+      }
     ]
   },
   {
@@ -1267,6 +3090,15 @@
     "tags": [
       "gang.red-chrome-legion",
       "commerce"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Red Chrome Legion"
+        ],
+        "intensity": "Light"
+      }
     ]
   },
   {
@@ -1274,24 +3106,60 @@
     "tags": [
       "housing",
       "gang.sinful-adams"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "The Sinful Adams"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "SN2",
     "tags": [
       "transport.road.taxi"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Combat Cabb"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "SN3",
     "tags": [
       "commerce.market"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "Scythe Security"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
     "code": "SN4",
     "tags": [
       "security.military"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "The DeadWoods"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -1299,18 +3167,45 @@
     "tags": [
       "corp.gunmart",
       "commerce.weapons"
+    ],
+    "security": [
+      {
+        "securityCode": "1-",
+        "faction": [
+          "GunMart Security"
+        ],
+        "intensity": "Heavy"
+      }
     ]
   },
   {
     "code": "SN6",
     "tags": [
       "housing"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Scythe Security"
+        ],
+        "intensity": "Heavy"
+      }
     ]
   },
   {
     "code": "SN7",
     "tags": [
       "education.daycare"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "The DeadWoods"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -1318,18 +3213,45 @@
     "tags": [
       "corp.lazarus",
       "security.private"
+    ],
+    "security": [
+      {
+        "securityCode": 11,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "SN9",
     "tags": [
       "security.private"
+    ],
+    "security": [
+      {
+        "securityCode": 11,
+        "faction": [
+          "MAX-TAC"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "SN10",
     "tags": [
       "entertainment.club"
+    ],
+    "security": [
+      {
+        "securityCode": 3,
+        "faction": [
+          "Scythe Security"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
@@ -1337,12 +3259,30 @@
     "tags": [
       "medical.ripperdoc",
       "gang.tyger-claws"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Tyger Claws/Kanzaki"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "SN12",
     "tags": [
       "housing.apartments"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "Scythe Security"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
@@ -1351,36 +3291,90 @@
       "entertainment.bar",
       "edgerunner.hangout",
       "entertainment.sport"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Patrons"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "SN14",
     "tags": [
       "housing.cargo-community"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "SN15",
     "tags": [
       "security.fire"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "The Zoners"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "SN16",
     "tags": [
       "landmark.ruins"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "The Reckoners"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
     "code": "SN17",
     "tags": [
       "housing.cargo-community"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "NCU Security"
+        ],
+        "intensity": "Light"
+      }
     ]
   },
   {
     "code": "PN1",
     "tags": [
       "entertainment.restaurant"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Consortium"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -1388,18 +3382,45 @@
     "tags": [
       "commerce.market.night",
       "edgerunner.fixer"
+    ],
+    "security": [
+      {
+        "securityCode": 2,
+        "faction": [
+          "Thelas Marines"
+        ],
+        "intensity": "Light"
+      }
     ]
   },
   {
     "code": "PN3",
     "tags": [
       "housing.apartments"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "Thelas Marines"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
     "code": "PN4",
     "tags": [
       "housing.cargo-community"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "Thelas Marines"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
@@ -1407,24 +3428,60 @@
     "tags": [
       "housing",
       "nomad"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Thelas Marines"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "PN6",
     "tags": [
       "security.police"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Thelas Marines"
+        ],
+        "intensity": "Heavy"
+      }
     ]
   },
   {
     "code": "PN7",
     "tags": [
       "transport.water.cargo-port"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Thelas Marines"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "PN8",
     "tags": [
       "commerce"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "Thelas Marines"
+        ],
+        "intensity": "Heavy"
+      }
     ]
   },
   {
@@ -1432,12 +3489,30 @@
     "tags": [
       "medical.ripperdoc",
       "commerce.cyberware"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "Various Gangs"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
     "code": "PN10",
     "tags": [
       "commerce.bank"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Consortium"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -1445,24 +3520,60 @@
     "tags": [
       "entertainment.club.nightclub",
       "entertainment.games.casino"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Consortium"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "PN12",
     "tags": [
       "housing.apartments"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "Various Gangs"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
     "code": "PN13",
     "tags": [
       "infrastructure.waste"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Thelas Marines"
+        ],
+        "intensity": "Heavy"
+      }
     ]
   },
   {
     "code": "PN14",
     "tags": [
       "entertainment.bar"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "Thelas Marines"
+        ],
+        "intensity": "Heavy"
+      }
     ]
   },
   {
@@ -1470,84 +3581,210 @@
     "tags": [
       "transport.rail.freight.yard",
       "industry.warehouse"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "Thelas Marines"
+        ],
+        "intensity": "Heavy"
+      }
     ]
   },
   {
     "code": "RZ1",
     "tags": [
       "entertainment.restaurant"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Los Perros Guardianes"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "RZ2",
     "tags": [
       "commerce.vehicles"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "Los Perros Guardianes"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "RZ3",
     "tags": [
       "commerce"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Los Perros Guardianes"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "RZ4",
     "tags": [
       "entertainment.bar"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Los Perros Guardianes"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "RZ5",
     "tags": [
       "education"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "Los Perros Guardianes"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "RZ6",
     "tags": [
       "education.school"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Los Perros Guardianes"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "RZ7",
     "tags": [
       "services.garage"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Los Perros Guardianes"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "RZ8",
     "tags": [
       "entertainment.sport"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Los Perros Guardianes"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "RZ9",
     "tags": [
       "services.crematorium"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "Los Perros Guardianes"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "RZ10",
     "tags": [
       "services"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Los Perros Guardianes"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "RZ11",
     "tags": [
       "infrastructure.waste"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "Los Perros Guardianes"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "RZ12",
     "tags": [
       "religion"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Los Perros Guardianes"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "RZ13",
     "tags": [
       "transport.rail.freight.yard"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Los Perros Guardianes"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -1555,12 +3792,30 @@
     "tags": [
       "transport.rail.ncart.station",
       "commerce.market"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Los Perros Guardianes"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "RZ15",
     "tags": [
       "entertainment.sport"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Los Perros Guardianes"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -1569,18 +3824,45 @@
       "entertainment",
       "gang.iron-sights",
       "gang.weng-fang-tong"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "Iron Sights"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "OC2",
     "tags": [
       "entertainment.sport"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "ERI"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "OC3",
     "tags": [
       "entertainment.sport"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "ERI"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -1589,24 +3871,60 @@
       "commerce.weapons",
       "commerce.cyberware",
       "gang.iron-sights"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Iron Sights"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "OC5",
     "tags": [
       "housing"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "ERI"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "OC6",
     "tags": [
       "commerce"
+    ],
+    "security": [
+      {
+        "securityCode": 3,
+        "faction": [
+          "ERI"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "OC7",
     "tags": [
       "medical.clinic"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "ERI"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -1614,6 +3932,15 @@
     "tags": [
       "housing.cargo-community",
       "gang.iron-sights"
+    ],
+    "security": [
+      {
+        "securityCode": 4,
+        "faction": [
+          "Iron Sights"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -1621,84 +3948,210 @@
     "tags": [
       "entertainment.restaurant",
       "entertainment.bar"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "ERI"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "OC10",
     "tags": [
       "commerce.grocery"
+    ],
+    "security": [
+      {
+        "securityCode": 3,
+        "faction": [
+          "ERI"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "OC11",
     "tags": [
       "housing.cargo-community"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "ERI"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "OC12",
     "tags": [
       "entertainment.club"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "ERI"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "OC13",
     "tags": [
       "infrastructure.power"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "ERI"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "OC14",
     "tags": [
       "outdoors.park"
+    ],
+    "security": [
+      {
+        "securityCode": 4,
+        "faction": [
+          "ERI"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "OC15",
     "tags": [
       "housing.cargo-community"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "The Shroomers"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
     "code": "OC16",
     "tags": [
       "housing"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "The Faded"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "OC16a",
     "tags": [
       "media.radio"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "The Faded"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "OC16b",
     "tags": [
       "commerce.books"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "The Faded"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "OC16c",
     "tags": [
       "education.school"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "The Faded"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "OC16d",
     "tags": [
       "religion"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "The Faded"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "OC16e",
     "tags": [
       "industry"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "The Faded"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "OC16f",
     "tags": [
       "entertainment.restaurant"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "The Faded"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -1706,6 +4159,15 @@
     "tags": [
       "transport.air.airport",
       "security.military"
+    ],
+    "security": [
+      {
+        "securityCode": 11,
+        "faction": [
+          "COG MPs"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
@@ -1713,6 +4175,15 @@
     "tags": [
       "medical",
       "security.military"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "COG MPs"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
@@ -1720,6 +4191,15 @@
     "tags": [
       "education.school",
       "security.military"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "COG MPs"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -1727,24 +4207,60 @@
     "tags": [
       "medical.emergency-response",
       "security.fire"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "COG MPs"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "NM5",
     "tags": [
       "security.checkpoint"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "COG MPs"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "NM6",
     "tags": [
       "entertainment.restaurant"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "COG MPs"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "NM7",
     "tags": [
       "security.police"
+    ],
+    "security": [
+      {
+        "securityCode": 11,
+        "faction": [
+          "COG MPs"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
@@ -1752,48 +4268,120 @@
     "tags": [
       "corp.militech",
       "housing.conapt"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "NM9",
     "tags": [
       "corp.militech"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "NM10",
     "tags": [
       "security.military"
+    ],
+    "security": [
+      {
+        "securityCode": 11,
+        "faction": [
+          "COG MPs"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "NM11",
     "tags": [
       "housing"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "COG MPs"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "NM12",
     "tags": [
       "security.military"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "COG MPs"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "NM13",
     "tags": [
       "outdoors"
+    ],
+    "security": [
+      {
+        "securityCode": 11,
+        "faction": [
+          "COG MPs"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "NM14",
     "tags": [
       "commerce"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "COG MPs"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "NM15",
     "tags": [
       "entertainment.sport"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "COG MPs"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -1801,12 +4389,30 @@
     "tags": [
       "security.military",
       "transport.water.dock"
+    ],
+    "security": [
+      {
+        "securityCode": 11,
+        "faction": [
+          "COG MPs"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "NM17",
     "tags": [
       "entertainment.club"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "COG MPs"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -1814,66 +4420,174 @@
     "tags": [
       "entertainment.sport",
       "gang.tyger-claws"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "WD2",
     "tags": [
       "government.consulate"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Canadian Troops"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "WD3",
     "tags": [
       "education.daycare"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Arzin Tynon"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "WD4",
     "tags": [
       "transport.water.dock"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "WD5",
     "tags": [
       "services.garage"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "WD6",
     "tags": [
       "corp"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium",
+        "period": "day"
+      },
+      {
+        "securityCode": 4,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light",
+        "period": "night"
+      }
     ]
   },
   {
     "code": "WD7",
     "tags": [
       "entertainment.restaurant"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "WD8",
     "tags": [
       "commerce"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "WD9",
     "tags": [
       "commerce"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "WD10",
     "tags": [
       "housing"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "WD11",
     "tags": [
       "commerce"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -1882,18 +4596,45 @@
       "housing.conapt",
       "corp.petrochem",
       "corp.sovoil"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "Petrochem/SovOil Security"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "WD13",
     "tags": [
       "housing.megabuilding"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "WD14",
     "tags": [
       "housing.megabuilding"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -1901,42 +4642,105 @@
     "tags": [
       "commerce.weapons",
       "edgerunner.fixer"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "Patrons"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "WD16",
     "tags": [
       "security.police"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "WD17",
     "tags": [
       "government.consulate"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "SovOil Security"
+        ],
+        "intensity": "Heavy"
+      }
     ]
   },
   {
     "code": "WD18",
     "tags": [
       "gang.dragula-racers"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Dragula Racers"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "WD19",
     "tags": [
       "entertainment.bar"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "WD20",
     "tags": [
       "religion.temple"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "Tyger Claws"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "WD21",
     "tags": [
       "corp.petrochem"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Petrochem Security"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
@@ -1944,6 +4748,15 @@
     "tags": [
       "corp.petrochem",
       "industry.refinery"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Petrochem Security"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -1951,12 +4764,30 @@
     "tags": [
       "entertainment.attraction",
       "nomad"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Staff"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "WD24",
     "tags": [
       "entertainment.bar"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -1964,36 +4795,90 @@
     "tags": [
       "entertainment.sport",
       "gang.wild-things"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Wild Things"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "WD26",
     "tags": [
       "entertainment.bar"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "WD27",
     "tags": [
       "corp"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "WD28",
     "tags": [
       "entertainment.club.nightclub"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "WD29",
     "tags": [
       "entertainment.restaurant.street-food"
+    ],
+    "security": [
+      {
+        "securityCode": 4,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "WD30",
     "tags": [
       "corp.sovoil"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "SovOil Security"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
@@ -2001,6 +4886,15 @@
     "tags": [
       "corp.sovoil",
       "industry.refinery"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "SovOil Security"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -2008,6 +4902,15 @@
     "tags": [
       "corp.trauma-team",
       "medical.emergency-response"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
@@ -2015,12 +4918,30 @@
     "tags": [
       "corp.trauma-team",
       "housing.conapt"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Trauma Team Security"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "WD34",
     "tags": [
       "commerce.vehicles"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -2028,78 +4949,276 @@
     "tags": [
       "entertainment.bar",
       "entertainment.restaurant"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "WD36",
     "tags": [
       "entertainment.bar"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "WD37",
     "tags": [
       "housing.cube-hotel"
+    ],
+    "security": [
+      {
+        "securityCode": 4,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "WD38",
     "tags": [
       "entertainment.sport"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "WD6a",
     "tags": [
       "corp"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium",
+        "period": "day"
+      },
+      {
+        "securityCode": 4,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light",
+        "period": "night"
+      }
     ]
   },
   {
     "code": "WD6b",
     "tags": [
       "corp"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium",
+        "period": "day"
+      },
+      {
+        "securityCode": 4,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light",
+        "period": "night"
+      }
     ]
   },
   {
     "code": "WD6c",
     "tags": [
       "corp"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium",
+        "period": "day"
+      },
+      {
+        "securityCode": 4,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light",
+        "period": "night"
+      }
     ]
   },
   {
     "code": "WD6d",
     "tags": [
       "corp"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium",
+        "period": "day"
+      },
+      {
+        "securityCode": 4,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light",
+        "period": "night"
+      }
     ]
   },
   {
     "code": "WD6e",
     "tags": [
       "corp"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium",
+        "period": "day"
+      },
+      {
+        "securityCode": 4,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light",
+        "period": "night"
+      }
     ]
   },
   {
     "code": "WD6f",
     "tags": [
       "corp"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium",
+        "period": "day"
+      },
+      {
+        "securityCode": 4,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light",
+        "period": "night"
+      }
     ]
   },
   {
     "code": "WD6g",
     "tags": [
       "corp"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium",
+        "period": "day"
+      },
+      {
+        "securityCode": 4,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light",
+        "period": "night"
+      }
     ]
   },
   {
     "code": "WD6h",
     "tags": [
       "corp.segotari"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium",
+        "period": "day"
+      },
+      {
+        "securityCode": 4,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light",
+        "period": "night"
+      }
     ]
   },
   {
     "code": "WD6i",
     "tags": [
       "corp"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium",
+        "period": "day"
+      },
+      {
+        "securityCode": 4,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light",
+        "period": "night"
+      }
     ]
   },
   {
@@ -2107,18 +5226,45 @@
     "tags": [
       "media.radio",
       "gang.g3"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "G3"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "KB2",
     "tags": [
       "media.radio"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "KB3",
     "tags": [
       "commerce"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "G3"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -2127,6 +5273,15 @@
       "medical.ripperdoc",
       "edgerunner.tech",
       "gang.tyger-claws"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -2134,12 +5289,30 @@
     "tags": [
       "entertainment.club",
       "gang.tyger-claws"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "Tyger Claws"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "KB6",
     "tags": [
       "medical.clinic"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -2147,12 +5320,30 @@
     "tags": [
       "entertainment.games.casino",
       "entertainment.bar"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "Tyger Claws"
+        ],
+        "intensity": "Light"
+      }
     ]
   },
   {
     "code": "KB8",
     "tags": [
       "entertainment.performance"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -2160,54 +5351,135 @@
     "tags": [
       "commerce.market",
       "gang.tyger-claws"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "KB10",
     "tags": [
       "industry.factory"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "KB11",
     "tags": [
       "commerce"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "KB12",
     "tags": [
       "education.school"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "KB13",
     "tags": [
       "services.storage"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "KB14",
     "tags": [
       "entertainment.performance"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "KB15",
     "tags": [
       "lodging.motel"
+    ],
+    "security": [
+      {
+        "securityCode": 3,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Light"
+      }
     ]
   },
   {
     "code": "KB16",
     "tags": [
       "commerce.grocery"
+    ],
+    "security": [
+      {
+        "securityCode": 2,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Light"
+      }
     ]
   },
   {
     "code": "KB17",
     "tags": [
       "entertainment.restaurant.cafe"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "G3"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -2215,18 +5487,45 @@
     "tags": [
       "corp.sanroo",
       "commerce.weapons"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Kimen-Gumi/G3"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "KB19",
     "tags": [
       "corp.segotari"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "KB20",
     "tags": [
       "housing.apartments"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -2234,18 +5533,45 @@
     "tags": [
       "education.school",
       "gang.tyger-claws"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Kimen-Gumi"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "KB22",
     "tags": [
       "entertainment.sport"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Staff and Students"
+        ],
+        "intensity": "Heavy"
+      }
     ]
   },
   {
     "code": "KB23",
     "tags": [
       "gang.tyger-claws"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Tyger Claws"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
@@ -2253,24 +5579,60 @@
     "tags": [
       "entertainment.restaurant",
       "entertainment.bar"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Danger Gal"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "NW1",
     "tags": [
       "transport.air.taxi"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "6th Street"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "NW2",
     "tags": [
       "commerce.cyberware"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "NW3",
     "tags": [
       "commerce.market"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -2278,54 +5640,135 @@
     "tags": [
       "entertainment.club.nightclub",
       "entertainment.performance"
+    ],
+    "security": [
+      {
+        "securityCode": 4,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Light"
+      }
     ]
   },
   {
     "code": "NW5",
     "tags": [
       "landmark"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Net54 Security"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
     "code": "NW6",
     "tags": [
       "religion.shrine"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Tombstone Preservers/Tyger Claws"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "NW7",
     "tags": [
       "lodging.motel"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "NW8",
     "tags": [
       "housing.cube-hotel"
+    ],
+    "security": [
+      {
+        "securityCode": 3,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "NW9",
     "tags": [
       "entertainment"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "NW10",
     "tags": [
       "commerce.market"
+    ],
+    "security": [
+      {
+        "securityCode": 3,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "NW11",
     "tags": [
       "services"
+    ],
+    "security": [
+      {
+        "securityCode": 3,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "NW12",
     "tags": [
       "medical.clinic"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -2333,6 +5776,15 @@
     "tags": [
       "industry.construction",
       "housing.megabuilding"
+    ],
+    "security": [
+      {
+        "securityCode": 2,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -2340,12 +5792,30 @@
     "tags": [
       "media.radio",
       "corp.network-54"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Net54 Security"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "NW15",
     "tags": [
       "corp.network-54"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
@@ -2353,18 +5823,45 @@
     "tags": [
       "corp.network-54",
       "housing.conapt"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Net54 Security"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "NW17",
     "tags": [
       "security.fire"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "NW18",
     "tags": [
       "housing.cargo-community"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Kimen-Gumi/NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -2373,6 +5870,15 @@
       "corp.rocklin-augmentics",
       "industry.research",
       "medical.hospital"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Rocklin Aug Security"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
@@ -2380,12 +5886,30 @@
     "tags": [
       "corp.rocklin-augmentics",
       "housing.conapt"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Rocklin Aug Security"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "NW21",
     "tags": [
       "entertainment.performance"
+    ],
+    "security": [
+      {
+        "securityCode": 4,
+        "faction": [
+          "Various"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -2393,96 +5917,240 @@
     "tags": [
       "housing.cargo-community",
       "housing.cube-hotel"
+    ],
+    "security": [
+      {
+        "securityCode": 4,
+        "faction": [
+          "Arzin Tynon"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "NW23",
     "tags": [
       "corp"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "NW24",
     "tags": [
       "entertainment.bar"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Street Queens"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "NW25",
     "tags": [
       "corp.worldsat"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "CH1",
     "tags": [
       "media.radio"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "CH2",
     "tags": [
       "entertainment.bar"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "CH3",
     "tags": [
       "entertainment.club.nightclub"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "CH4",
     "tags": [
       "entertainment.attraction"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "CH5",
     "tags": [
       "security.checkpoint"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Militech/Lazarus"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "CH6",
     "tags": [
       "media"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "CH7",
     "tags": [
       "landmark.memorial"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Tombstone Preservers"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "CH8",
     "tags": [
       "medical.pharmacy"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "CH9",
     "tags": [
       "entertainment.games"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "CH10",
     "tags": [
       "religion.church"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "CH11",
     "tags": [
       "entertainment.club"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "CH12",
     "tags": [
       "lodging.hotel"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -2490,114 +6158,285 @@
     "tags": [
       "housing.conapt",
       "housing.apartments"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "CH14",
     "tags": [
       "services"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "CH15",
     "tags": [
       "landmark.memorial"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "CH16",
     "tags": [
       "security.private"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "CH17",
     "tags": [
       "housing"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "CH18",
     "tags": [
       "education.daycare"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "EZ1",
     "tags": [
       "housing"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "EZ1a",
     "tags": [
       "housing.private-residence"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "EZ1b",
     "tags": [
       "housing.private-residence"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "EZ1c",
     "tags": [
       "housing.private-residence"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "EZ1d",
     "tags": [
       "housing.private-residence"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "EZ1e",
     "tags": [
       "housing.private-residence"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "EZ1f",
     "tags": [
       "housing.private-residence"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "EZ1g",
     "tags": [
       "housing.private-residence"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "EZ1h",
     "tags": [
       "housing.private-residence"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "EZ1i",
     "tags": [
       "housing.private-residence"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Danger Gal"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "EZ1j",
     "tags": [
       "housing.private-residence"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "EZ1k",
     "tags": [
       "housing.private-residence"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "EZ1l",
     "tags": [
       "housing.private-residence"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
@@ -2605,30 +6444,75 @@
     "tags": [
       "entertainment.games.casino",
       "entertainment.club"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "EZ3",
     "tags": [
       "entertainment.restaurant.cafe"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "EZ4",
     "tags": [
       "services"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "EZ5",
     "tags": [
       "education.daycare"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "EZ6",
     "tags": [
       "government"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
@@ -2636,78 +6520,195 @@
     "tags": [
       "corp.lazarus",
       "security.private"
+    ],
+    "security": [
+      {
+        "securityCode": 11,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "EZ8",
     "tags": [
       "transport.rail.monorail.station"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "EZ9",
     "tags": [
       "commerce.grocery"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "EZ10",
     "tags": [
       "corp"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "HD1",
     "tags": [
       "housing"
+    ],
+    "security": [
+      {
+        "securityCode": 4,
+        "faction": [
+          "SK Securities"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "HD2",
     "tags": [
       "corp"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "SK Securities"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "HD3",
     "tags": [
       "entertainment.sport"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "SK Securities"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "HD4",
     "tags": [
       "services.storage"
+    ],
+    "security": [
+      {
+        "securityCode": 4,
+        "faction": [
+          "SK Securities"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "HD5",
     "tags": [
       "industry.construction"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "SK Securities"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "HD6",
     "tags": [
       "industry.warehouse"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Continental Brands Security"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "HD7",
     "tags": [
       "transport.rail.freight.yard"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "The DeadWoods"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "HD8",
     "tags": [
       "industry.warehouse"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "SK Securities"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "HD9",
     "tags": [
       "security.private"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "SK Securities"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -2715,6 +6716,15 @@
     "tags": [
       "industry.warehouse",
       "commerce.market.night"
+    ],
+    "security": [
+      {
+        "securityCode": 4,
+        "faction": [
+          "SK Securities"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -2722,30 +6732,75 @@
     "tags": [
       "corp.dynalar",
       "housing.apartments"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Dynalar Security"
+        ],
+        "intensity": "Light"
+      }
     ]
   },
   {
     "code": "NH2",
     "tags": [
       "industry.warehouse"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "6th Street"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "NH3",
     "tags": [
       "gang.sixth-street"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "6th Street"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "NH4",
     "tags": [
       "housing.apartments"
+    ],
+    "security": [
+      {
+        "securityCode": 4,
+        "faction": [
+          "6th Street"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "NH5",
     "tags": [
       "services"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "6th Street"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -2753,12 +6808,30 @@
     "tags": [
       "corp.dynalar",
       "industry.research"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Dynalar Security"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
     "code": "NH7",
     "tags": [
       "outdoors.park"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "6th Street"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -2766,30 +6839,75 @@
     "tags": [
       "entertainment.bar",
       "edgerunner.hangout"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Patrons"
+        ],
+        "intensity": "Hardened Medium/Heavy"
+      }
     ]
   },
   {
     "code": "NH9",
     "tags": [
       "services"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "6th Street"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "NH10",
     "tags": [
       "entertainment.sport"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "6th Street"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "NH11",
     "tags": [
       "commerce"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "6th Street"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "NH12",
     "tags": [
       "entertainment.club.nightclub"
+    ],
+    "security": [
+      {
+        "securityCode": 4,
+        "faction": [
+          "6th Street"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -2797,24 +6915,60 @@
     "tags": [
       "medical.clinic",
       "medical.ripperdoc"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "6th Street"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "NH14",
     "tags": [
       "government"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "6th Street"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "NH15",
     "tags": [
       "housing"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "6th Street"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "NH16",
     "tags": [
       "commerce"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "6th Street"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -2822,12 +6976,30 @@
     "tags": [
       "landmark.ruins",
       "industry"
+    ],
+    "security": [
+      {
+        "securityCode": 3,
+        "faction": [
+          "6th Street"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "NH18",
     "tags": [
       "housing"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "6th Street"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -2835,12 +7007,30 @@
     "tags": [
       "corp.biotechnica",
       "outdoors.park"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "6th Street"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "NH18b",
     "tags": [
       "commerce.grocery"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "6th Street"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -2848,12 +7038,30 @@
     "tags": [
       "housing.cargo-community",
       "entertainment.restaurant.street-food"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "6th Street"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "NH18d",
     "tags": [
       "housing.apartments"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "6th Street"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -2862,6 +7070,15 @@
       "entertainment.sport",
       "entertainment.club.nightclub",
       "gang.muses"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "6th Street"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -2869,6 +7086,15 @@
     "tags": [
       "housing.cube-hotel",
       "religion"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "6th Street"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -2876,18 +7102,45 @@
     "tags": [
       "nomad.aldecaldos",
       "industry.warehouse"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Aldecaldos Peacekeepers"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "HI2",
     "tags": [
       "entertainment.restaurant.street-food"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "HI3",
     "tags": [
       "corp"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -2895,12 +7148,30 @@
     "tags": [
       "corp.continental-brands",
       "industry.factory"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Continental Brands Security"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "HI5",
     "tags": [
       "services.courier"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Fixie’s Couriers"
+        ],
+        "intensity": "Light"
+      }
     ]
   },
   {
@@ -2908,6 +7179,15 @@
     "tags": [
       "corp.gunmart",
       "industry.factory"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "GunMart Security"
+        ],
+        "intensity": "Heavy"
+      }
     ]
   },
   {
@@ -2915,6 +7195,15 @@
     "tags": [
       "transport.rail.freight.stop",
       "transport.rail.ncart.station"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "The DeadWoods"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -2922,6 +7211,15 @@
     "tags": [
       "corp.militech",
       "industry.factory"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
@@ -2929,6 +7227,15 @@
     "tags": [
       "housing.apartments",
       "housing.cargo-community"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -2936,6 +7243,15 @@
     "tags": [
       "corp.petrochem",
       "industry.factory"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Petrochem Security"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -2943,6 +7259,15 @@
     "tags": [
       "corp.raven-microcybernetics",
       "industry.factory"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "McCain Security"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -2950,12 +7275,30 @@
     "tags": [
       "corp.rocklin-augmentics",
       "industry.factory"
+    ],
+    "security": [
+      {
+        "securityCode": 11,
+        "faction": [
+          "Rocklin Aug Security"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
     "code": "HI13",
     "tags": [
       "entertainment.sport"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -2963,6 +7306,15 @@
     "tags": [
       "corp.sovoil",
       "industry.factory"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "SovOil Security"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -2970,6 +7322,15 @@
     "tags": [
       "corp.trauma-team",
       "industry.factory"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Trauma Team Security"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -2978,12 +7339,30 @@
       "corp.yang-s-wheels",
       "industry.factory",
       "industry.warehouse"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "HI17",
     "tags": [
       "corp.zhirafa"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Zhirafa Security"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
@@ -2991,6 +7370,15 @@
     "tags": [
       "corp.zhirafa",
       "housing.conapt"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "Zhirafa Security"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -2998,6 +7386,15 @@
     "tags": [
       "corp.ziggurat",
       "industry.warehouse"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "Ziggurat Security"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
@@ -3005,12 +7402,30 @@
     "tags": [
       "media.radio",
       "nomad"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "Aldecaldo Peacekeepers"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "SD2",
     "tags": [
       "nomad.aldecaldos"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Aldecaldo Peacekeepers"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -3018,6 +7433,15 @@
     "tags": [
       "nomad.aldecaldos",
       "industry.construction"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Aldecaldo Peacekeepers"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -3025,6 +7449,15 @@
     "tags": [
       "nomad.aldecaldos",
       "commerce.market"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Aldecaldo Peacekeepers"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -3032,6 +7465,15 @@
     "tags": [
       "nomad.aldecaldos",
       "commerce.market"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Aldecaldo Peacekeepers"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -3039,6 +7481,15 @@
     "tags": [
       "nomad.aldecaldos",
       "education.school"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Aldecaldo Peacekeepers"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -3046,6 +7497,15 @@
     "tags": [
       "nomad.aldecaldos",
       "media.radio"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Aldecaldo Peacekeepers"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -3053,6 +7513,15 @@
     "tags": [
       "nomad.aldecaldos",
       "commerce"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Aldecaldo Peacekeepers"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -3060,6 +7529,15 @@
     "tags": [
       "nomad.aldecaldos",
       "outdoors.park"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Aldecaldo Peacekeepers"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -3067,6 +7545,15 @@
     "tags": [
       "nomad.aldecaldos",
       "housing"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Aldecaldo Peacekeepers"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -3074,6 +7561,15 @@
     "tags": [
       "nomad.aldecaldos",
       "security"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Aldecaldo Peacekeepers"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -3081,42 +7577,105 @@
     "tags": [
       "entertainment.sport",
       "nomad.aldecaldos"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Aldecaldo Peacekeepers"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "SD5",
     "tags": [
       "religion.shrine"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "Aldecaldo Peacekeepers"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "SD6",
     "tags": [
       "housing"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "Aldecaldo Peacekeepers"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "SD7",
     "tags": [
       "infrastructure.water"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Petrochem Security"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "SD8",
     "tags": [
       "housing.cargo-community"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "Aldecaldo Peacekeepers"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "SD9",
     "tags": [
       "housing.apartments"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Residents"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
     "code": "SD10",
     "tags": [
       "entertainment.restaurant.street-food"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "Aldecaldo Peacekeepers"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -3124,42 +7683,105 @@
     "tags": [
       "entertainment.performance",
       "entertainment.bar"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "Aldecaldo Peacekeepers"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "SD12",
     "tags": [
       "entertainment.bar"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Aldecaldo Peacekeepers"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "SD13",
     "tags": [
       "housing.megabuilding"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Aldecaldo Peacekeepers"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "SD14",
     "tags": [
       "entertainment.bar"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Patrons"
+        ],
+        "intensity": "Heavy"
+      }
     ]
   },
   {
     "code": "SD15",
     "tags": [
       "security.police"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "SD16",
     "tags": [
       "commerce"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Aldecaldo Peacekeepers"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "SD17",
     "tags": [
       "government"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Aldecaldo Peacekeepers"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -3167,6 +7789,15 @@
     "tags": [
       "corp.sovoil",
       "industry.factory"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "SovOil Security"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
@@ -3176,102 +7807,253 @@
       "nomad",
       "commerce.market.night",
       "edgerunner.fixer"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Aldecaldo Peacekeepers"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "PP1",
     "tags": [
       "landmark"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "PP2",
     "tags": [
       "commerce"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "PP3",
     "tags": [
       "housing.cube-hotel"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "PP4",
     "tags": [
       "industry.construction"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Tanson Security"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
     "code": "PP5",
     "tags": [
       "industry.research"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "PP6",
     "tags": [
       "nomad.jodes"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "Jodes"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "PP7",
     "tags": [
       "entertainment.restaurant"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "PP8",
     "tags": [
       "transport.water.dock"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "PP9",
     "tags": [
       "landmark.ruins"
+    ],
+    "security": [
+      {
+        "securityCode": null,
+        "faction": [],
+        "intensity": null
+      }
     ]
   },
   {
     "code": "PP10",
     "tags": [
       "housing.apartments"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "PP11",
     "tags": [
       "housing.apartments"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "PP12",
     "tags": [
       "security.private"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "PP13",
     "tags": [
       "infrastructure.water"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Hydrosubsidium Security"
+        ],
+        "intensity": "Heavy"
+      }
     ]
   },
   {
     "code": "PP14",
     "tags": [
       "entertainment.sport"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "PP15",
     "tags": [
       "housing.cube-hotel"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "PP16",
     "tags": [
       "commerce"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "6th Street"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
@@ -3279,42 +8061,105 @@
     "tags": [
       "commerce.grocery",
       "medical.ripperdoc"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "PP18",
     "tags": [
       "corp"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Tanson Security"
+        ],
+        "intensity": "Heavy"
+      }
     ]
   },
   {
     "code": "PP19",
     "tags": [
       "entertainment.restaurant.street-food"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "PP20",
     "tags": [
       "entertainment.sport"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Voodoo Boys"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
     "code": "PP21",
     "tags": [
       "media"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "PP22",
     "tags": [
       "entertainment.bar"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "RC1",
     "tags": [
       "media.radio"
+    ],
+    "security": [
+      {
+        "securityCode": 2,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
@@ -3322,42 +8167,105 @@
     "tags": [
       "gang.albino-alligators",
       "infrastructure.water"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Albino Alligators"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
     "code": "RC3",
     "tags": [
       "entertainment.restaurant"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Dirty Hippies"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
     "code": "RC4",
     "tags": [
       "housing.apartments"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "RC5",
     "tags": [
       "gang.weng-fang-tong"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Weng Fang Tong"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
     "code": "RC6",
     "tags": [
       "landmark.ruins"
+    ],
+    "security": [
+      {
+        "securityCode": 2,
+        "faction": [
+          "NCPD"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
     "code": "RC7",
     "tags": [
       "housing.cargo-community"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Steel Vaqueros"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "RC8",
     "tags": [
       "gang.albino-alligators"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Albino Alligators"
+        ],
+        "intensity": "Light"
+      }
     ]
   },
   {
@@ -3365,12 +8273,30 @@
     "tags": [
       "housing",
       "gang.voodoo-boys"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Voodoo Boys"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
     "code": "RC10",
     "tags": [
       "outdoors.farm"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Residents"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
@@ -3378,48 +8304,120 @@
     "tags": [
       "landmark.ruins",
       "commerce"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "6th Street"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "OU1",
     "tags": [
       "media.radio"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Orbital Air Security"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "OU2a",
     "tags": [
       "outdoors.farm"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Sheriff"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "OU2c",
     "tags": [
       "outdoors.farm"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Biotechnica Security"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
     "code": "OU3",
     "tags": [
       "transport.air.airport"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Aldecaldo Peacekeepers"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "OU4",
     "tags": [
       "landmark"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "Sheriff"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "OU5",
     "tags": [
       "infrastructure.waste"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Petrochem/SovOil Security"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {
     "code": "OU6",
     "tags": [
       "transport.space.spaceport"
+    ],
+    "security": [
+      {
+        "securityCode": 10,
+        "faction": [
+          "Orbital Air Security"
+        ],
+        "intensity": "Hardened Heavy"
+      }
     ]
   },
   {
@@ -3427,6 +8425,15 @@
     "tags": [
       "corp.militech",
       "entertainment.sport"
+    ],
+    "security": [
+      {
+        "securityCode": 3,
+        "faction": [
+          "Militech"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
@@ -3434,12 +8441,30 @@
     "tags": [
       "corp.night-corp",
       "infrastructure.power"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Lazarus"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
     "code": "OU10",
     "tags": [
       "industry"
+    ],
+    "security": [
+      {
+        "securityCode": 9,
+        "faction": [
+          "Petrochem/SovOil Security"
+        ],
+        "intensity": "Heavy"
+      }
     ]
   },
   {
@@ -3447,24 +8472,60 @@
     "tags": [
       "corp.petrochem",
       "commerce"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Sheriff"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "OU13",
     "tags": [
       "housing"
+    ],
+    "security": [
+      {
+        "securityCode": 5,
+        "faction": [
+          "Pol-Bud Security"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "OU14",
     "tags": [
       "industry"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Pol-Bud Security"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "OU15",
     "tags": [
       "security.police"
+    ],
+    "security": [
+      {
+        "securityCode": 8,
+        "faction": [
+          "Sheriff"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -3472,12 +8533,30 @@
     "tags": [
       "corp.sovoil",
       "commerce"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Sheriff"
+        ],
+        "intensity": "Hardened Light"
+      }
     ]
   },
   {
     "code": "OU18",
     "tags": [
       "transport.rail.freight.stop"
+    ],
+    "security": [
+      {
+        "securityCode": 7,
+        "faction": [
+          "NorCal Marshals"
+        ],
+        "intensity": "Hardened Medium"
+      }
     ]
   },
   {
@@ -3485,6 +8564,15 @@
     "tags": [
       "entertainment.attraction",
       "gang.piranhas"
+    ],
+    "security": [
+      {
+        "securityCode": 6,
+        "faction": [
+          "Protective Lightning"
+        ],
+        "intensity": "Medium"
+      }
     ]
   },
   {

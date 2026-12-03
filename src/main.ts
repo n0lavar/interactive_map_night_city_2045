@@ -18,6 +18,7 @@ import { imageToMap } from './coordinates.js';
 import { createDistrictLayer, districtDetails, type DistrictId } from './districts.js';
 import { createFilterPanel } from './filter-panel.js';
 import { loadLocale, type Locale, type Localization } from './locale.js';
+import { securityDetails, type SecurityFields } from './security-details.js';
 import { resolveTagIcons } from './tag-icons.js';
 
 const extent = [0, 0, width, height];
@@ -104,12 +105,13 @@ function labelLayout(text: string, halfWidth: number, halfHeight: number) {
   }));
 }
 
-const publications = import.meta.glob<{ code: string; tags?: string[] }[]>('../data/*.json', {
+type PublicationLocation = { code: string; tags?: string[]; security?: SecurityFields[] };
+const publications = import.meta.glob<PublicationLocation[]>('../data/*.json', {
   eager: true,
   import: 'default',
 });
-const tagsByLocation = new Map<string, string[]>(sources.flatMap((source) =>
-  publications[`../data/${source}.json`].map(({ code, tags = [] }) => [`${source}:${code}`, tags] as const),
+const locationsByReference = new Map<string, PublicationLocation>(sources.flatMap((source) =>
+  publications[`../data/${source}.json`].map((location) => [`${source}:${location.code}`, location] as const),
 ));
 const features = points.map(({ x, y, locations }) =>
   new Feature({
@@ -118,7 +120,7 @@ const features = points.map(({ x, y, locations }) =>
   }),
 );
 const filterTags = [...new Set(points.flatMap(({ locations }) =>
-  locations.flatMap((reference) => tagsByLocation.get(reference) ?? []),
+  locations.flatMap((reference) => locationsByReference.get(reference)?.tags ?? []),
 ))];
 const visibleLocations = new Map<Feature<Point>, string[]>();
 const source = new VectorSource<Feature<Point>>();
@@ -227,11 +229,11 @@ function applyFilters() {
     const locations: string[] = feature.get('locations');
     const visible = locations.filter((reference) =>
       enabledSources.has(reference.split(':')[0]) &&
-      (requiredTags.length === 0 || requiredTags[matchTags]((tag) => tagsByLocation.get(reference)?.includes(tag))),
+      (requiredTags.length === 0 || requiredTags[matchTags]((tag) => locationsByReference.get(reference)?.tags?.includes(tag))),
     );
     if (!visible.length) continue;
 
-    const layout = markerLayout(visible.flatMap((reference) => tagsByLocation.get(reference) ?? []));
+    const layout = markerLayout(visible.flatMap((reference) => locationsByReference.get(reference)?.tags ?? []));
     feature.set('marker', layout);
     visibleLocations.set(feature, visible);
     const names = new Set(visible.map((reference) => locationText(reference).name));
@@ -261,7 +263,8 @@ function applyFilters() {
 
 function showSelection() {
   if (!localization) return;
-  const { locationText, tagLabel, messages } = localization;
+  const currentLocale = localization;
+  const { locationText, tagLabel, messages } = currentLocale;
   districts.select(selectedDistrict);
   detailsPanel.setAttribute('aria-label', selectedDistrict ? messages.districtDetails : messages.locationDetails);
   closeButton.setAttribute('aria-label', selectedDistrict ? messages.closeDistrictDetails : messages.closeDetails);
@@ -288,7 +291,11 @@ function showSelection() {
     description.textContent = text.description;
     heading.append(name, attribution);
     record.append(heading, description);
-    const tags = tagsByLocation.get(reference);
+    const location = locationsByReference.get(reference);
+    for (const security of location?.security ?? []) {
+      record.append(securityDetails(security, currentLocale));
+    }
+    const tags = location?.tags;
     if (tags?.length) {
       const tagPaths = document.createElement('p');
       tagPaths.textContent = `${messages.locationTags}: ${tags.map(tagLabel).join(' · ')}`;

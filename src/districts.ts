@@ -7,6 +7,7 @@ import outlines from '../data/district-outlines.json';
 import codes from '../data/districts.json';
 import { imageToMap } from './coordinates.js';
 import type { Localization } from './locale.js';
+import { securityDetails } from './security-details.js';
 
 export type DistrictId = keyof typeof outlines;
 
@@ -44,35 +45,19 @@ export function createDistrictLayer() {
 }
 
 export function districtDetails(id: DistrictId, localization: Localization) {
-  const { districtText, formatNumber, messages, publicationTitle } = localization;
+  const { districtText, publicationTitle } = localization;
   const { name, description } = districtText(id);
-  const { securityCode, faction, intensity, utilityCode } = codes[id];
   const record = document.createElement('article');
   const header = document.createElement('header');
   const title = document.createElement('h2');
   const source = document.createElement('span');
   const summary = document.createElement('p');
-  const stats = document.createElement('dl');
   record.className = 'location-record';
   title.textContent = name;
   source.className = 'location-source';
   source.textContent = publicationTitle('night_city_2045');
   summary.textContent = description;
-  stats.className = 'district-codes';
-  const fields = [
-    [messages.districtSecurity, securityCode === null ? null : formatNumber(securityCode)],
-    [messages.districtFaction, faction.join(' · ')],
-    [messages.districtIntensity, intensity],
-    [messages.districtUtility, typeof utilityCode === 'number' ? formatNumber(utilityCode) : utilityCode],
-  ];
-  for (const [label, value] of fields) {
-    const term = document.createElement('dt');
-    const definition = document.createElement('dd');
-    term.textContent = label;
-    definition.textContent = value || messages.districtUnknown;
-    stats.append(term, definition);
-  }
   header.append(title, source);
-  record.append(header, summary, stats);
+  record.append(header, summary, securityDetails(codes[id], localization));
   return record;
 }

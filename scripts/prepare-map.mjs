@@ -40,11 +40,14 @@ for (const id of registeredTags) {
 }
 const publications = await Promise.all(sources.map(async (source) => [source, await readJson(`data/${source}.json`)]));
 const publishedKeys = new Set();
+const isNonEmptyText = (value) => typeof value === 'string' && value.trim().length > 0;
+const isLocationSecurityCode = (value) => value === null ||
+  (Number.isInteger(value) && value >= 0) || (typeof value === 'string' && /^\d+-$/.test(value));
 for (const [source, entries] of publications) {
   if (!sourceTitles[source]?.trim() || !Array.isArray(entries) || entries.length === 0) {
     throw new Error(`Missing publication title or records: ${source}`);
   }
-  for (const { code, tags = [] } of entries) {
+  for (const { code, tags = [], security } of entries) {
     const key = `${source}:${code}`;
     if (!codePattern.test(code) || publishedKeys.has(key)) {
       throw new Error(`Invalid or duplicate publication record: ${key}`);
@@ -58,6 +61,19 @@ for (const [source, entries] of publications) {
         throw new Error(`Unknown or duplicate tag ${tag} on ${key}`);
       }
       locationTags.add(tag);
+    }
+    if (security !== undefined) {
+      if (!Array.isArray(security) || security.length === 0 || security.some((profile) =>
+        !profile || !isLocationSecurityCode(profile.securityCode) ||
+        !Array.isArray(profile.faction) || !profile.faction.every(isNonEmptyText) ||
+        !(profile.intensity === null || isNonEmptyText(profile.intensity)) ||
+        ![undefined, 'day', 'night'].includes(profile.period))) {
+        throw new Error(`Invalid location security: ${key}`);
+      }
+      const periods = new Set(security.map(({ period }) => period));
+      if (periods.size !== security.length || (security.length > 1 && periods.has(undefined))) {
+        throw new Error(`Invalid location security periods: ${key}`);
+      }
     }
     publishedKeys.add(key);
   }
