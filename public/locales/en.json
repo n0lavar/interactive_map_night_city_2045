@@ -7,6 +7,8 @@
     "english": "English",
     "russian": "Русский",
     "controls": "Map controls",
+    "locationDetails": "Locations at this marker",
+    "closeDetails": "Close location details",
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
     "fitMap": "Fit map",
@@ -17,7 +19,176 @@
     }
   },
   "tags": {},
+  "sources": {
+    "night_city_atlas": "Night City Atlas",
+    "conapts_and_apartments": "Corporate Conapts & Studio Apartments",
+    "cargo_containers_and_cube_hotels": "Cargo Containers & Cube Hotels"
+  },
   "locations": {
+    "cargo_containers_and_cube_hotels": {
+      "CH1": {
+        "name": "Orbital Air Housing Block #3",
+        "description": "Orbital Air built these Morro Rock cubes for Massdriver specialists. Neighbors keep to themselves."
+      },
+      "CH2": {
+        "name": "Scenic Cubes",
+        "description": "The cubes have no windows. Head to the roof for a sweeping view of Night City."
+      },
+      "CH3": {
+        "name": "University Cubes",
+        "description": "You live on the waterfront just outside NCU’s defenses. The university rents half the cubes for adjunct professors and teaching assistants."
+      },
+      "CH4": {
+        "name": "Cube-A-Rama",
+        "description": "This Little Europe hotel kept its historic brick façade. Your cube is cramped, but you can walk to Short Circuit."
+      },
+      "CH5": {
+        "name": "Cubeland by the Sea",
+        "description": "The furniture is as flimsy as this old construction camp. Residents get half-price daytime admission to Playland by the Sea Monday through Thursday."
+      },
+      "CH6": {
+        "name": "A Dilapidated Cube Hotel",
+        "description": "This Hot Zone hotel sits near the Totentanz. Tenants step over bodies on the way to bed."
+      },
+      "CH7": {
+        "name": "Watson Central Cubelife",
+        "description": "Your cube in central Watson is in fair shape. Most neighbors are junior corporate employees still waiting to qualify for company apartments."
+      },
+      "CH8": {
+        "name": "Seafoam",
+        "description": "Club Atlantis patrons keep the party going in your hotel lounge after last call. There’s no bouncer to step in when things get rough."
+      },
+      "CH9": {
+        "name": "McCartney Cubes",
+        "description": "Each floor celebrates a local sports team. Game nights across the street at McCartney Field get loud."
+      },
+      "CH10": {
+        "name": "Unnamed Cube Hotel",
+        "description": "A reinforced door guards this unstaffed hotel. Ceiling jets wash the rooms, but some floors slope away from the drains."
+      },
+      "CC1": {
+        "name": "University Cargo Bay",
+        "description": "NCU’s cheapest off-campus rooms sit in containers stacked seven high. Weekend keg parties compete with Combat Zone gunfire."
+      },
+      "CC2": {
+        "name": "Dock Cargo Community",
+        "description": "These containers sit among Sea Nomads with a reputation for piracy. The Slammer offers a rare drink on dry land."
+      },
+      "CC3": {
+        "name": "South Cargo Village",
+        "description": "Your container overlooks The Glen’s new buildings across a road patrolled by Precinct #1. A night out at Jessie James’ Kosher Deli takes you into the Old Combat Zone."
+      },
+      "CC4": {
+        "name": "Eagle Rock Stadium",
+        "description": "Cargo containers fill a former football field on the Heywood border. MetalStorm is a short walk away."
+      },
+      "CC5": {
+        "name": "The Precipice",
+        "description": "Your container in Old Japantown overlooks the Hot Zone. Nearby Crisis Medical Center is handy for radiation checks."
+      },
+      "CC6": {
+        "name": "North Cargo Village",
+        "description": "Stacked containers fill a New Westbrook parking lot. Renters live near Watson and three heavily guarded corporate sites."
+      },
+      "CC7": {
+        "name": "NC Ionic Semiconductor Building",
+        "description": "Containers occupy the ruins of a Combat Zone factory. The gates stay locked overnight until seven."
+      },
+      "CC8": {
+        "name": "Old Ironworks Building",
+        "description": "Your rooftop container overlooks Zhirafa Office Park from an abandoned factory. Many neighbors supply the company with parts and technical help."
+      },
+      "CC9": {
+        "name": "Bridgetown",
+        "description": "Tenants live beneath a Little China overpass near the Forlorn Hope. Gunfire often breaks out after dark."
+      },
+      "CC10": {
+        "name": "East Cargo Village",
+        "description": "You live in a dusty strip of Cargo Containers on the edge of Heywood, near the Aldecaldo camp. Your neighbors are mostly Nomads and reclaimers, many of which do business with the family."
+      }
+    },
+    "conapts_and_apartments": {
+      "CO1": {
+        "name": "Biotechnica Habitation Sphere Alpha",
+        "description": "Biotechnica staff live under a greenhouse dome. A tunnel connects their housing to work."
+      },
+      "CO2": {
+        "name": "Continental Brands Vertical Neighborhood",
+        "description": "Continental Brands disguises employee apartments as market stalls. Winding streets between them make it easy to get lost."
+      },
+      "CO3": {
+        "name": "Danger Gal Housing Facility",
+        "description": "Danger Gal houses staff opposite its offices in a pink Art Deco complex. Piranhas often stay over."
+      },
+      "CO4": {
+        "name": "Militech Corporate Operatives Housing",
+        "description": "Militech guards these base quarters closely. The rooms are sparse but well furnished."
+      },
+      "CO5": {
+        "name": "Network 54 Westbrook Private Acres",
+        "description": "Network 54 offers private duplexes in a walled hillside community. Residents trade a short commute for seclusion."
+      },
+      "CO6": {
+        "name": "Petrochem & SovOil Joint Temporary Housing Solution",
+        "description": "Two rival firms share flimsy housing near their Watson offices. Even the rooftop hot tub is a source of friction."
+      },
+      "CO7": {
+        "name": "Rocklin Augmentics Innovation Hub",
+        "description": "Rocklin packs employees into experimental campus housing. The layout aims to get coworkers collaborating at home."
+      },
+      "CO8": {
+        "name": "Trauma Team Corporate Living Center",
+        "description": "A tunnel links these comfortable apartments to Trauma Team Tower. Tenants wonder what data management collects."
+      },
+      "CO9": {
+        "name": "Ziggurat Corporate Terrace",
+        "description": "Apartments hang beneath Ziggurat headquarters overlooking the water. Keeping up with neighbors means staying online."
+      },
+      "CO10": {
+        "name": "Zhirafa Office Park MicroVillage",
+        "description": "Colorful cargo doors conceal comfortable corporate apartments. Zhirafa copied the look of a nearby container village."
+      },
+      "SO1": {
+        "name": "Silverhand Studios",
+        "description": "Artists took over this warehouse in the 2020s. The days of subsidized studios are over."
+      },
+      "SO2": {
+        "name": "Coronado Heights",
+        "description": "This building stands near the edge of Pacifica Playground. Only apartments on one side overlook Playland by the Sea."
+      },
+      "SO3": {
+        "name": "Glenlife Perfected",
+        "description": "The expensive façade hides chronic maintenance problems. Even the elevator regularly gives out."
+      },
+      "SO4": {
+        "name": "Heywood Suites",
+        "description": "Trucks thunder overhead at rush hour despite heavy soundproofing. Some neighbors have learned sign language to communicate."
+      },
+      "SO5": {
+        "name": "Marina FloatHomes",
+        "description": "These floating condos sit just offshore in Upper Marina. Fans can walk to McCartney Field."
+      },
+      "SO6": {
+        "name": "South Night City Reclaimed Studio",
+        "description": "Medical Technologies helps keep this waterfront block relatively safe. The nearby NCART station is another story."
+      },
+      "SO7": {
+        "name": "Converted Motel Studio Apartments",
+        "description": "A motel owner converted these rooms into apartments in the 2030s. Many residents are nomads living away from camp."
+      },
+      "SO8": {
+        "name": "Playhouse",
+        "description": "Tenants live on the former set of a reality show. The landlord swears the hidden cameras are gone and the deadly elevator has been replaced."
+      },
+      "SO9": {
+        "name": "Parkside Living",
+        "description": "Your apartment overlooks the Hot Zone within easy reach of The Glen’s clubs. So many NCU students rent here that it feels like a dorm during term."
+      },
+      "SO10": {
+        "name": "Dock 14 Studio Apartments",
+        "description": "These studios sit one pier away from Fixer William Maze’s operation. Bursts of automatic fire keep tenants awake."
+      }
+    },
     "night_city_atlas": {
       "A1": {
         "name": "Camden Court",

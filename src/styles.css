@@ -86,17 +86,51 @@ button:hover, select:hover { border-color: var(--accent); }
 .map-controls button { box-shadow: 0 4px 12px #0005; }
 .map-controls button:not(:last-child) { min-width: 44px; font-size: 1.25rem; }
 
-.location-name {
-  width: max-content;
-  max-width: min(17rem, 75vw);
-  margin: 0;
-  padding: 7px 10px;
+.location-details {
+  position: absolute;
+  top: 12px;
+  right: clamp(12px, 3vw, 36px);
+  width: min(23rem, calc(100% - 24px));
+  max-height: min(34rem, calc(100% - 72px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   border: 1px solid var(--control-border);
-  border-radius: 6px;
+  border-radius: 9px;
   background: var(--control-surface);
+  box-shadow: 0 6px 22px #0006;
+}
+
+.close-details {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 1.25rem;
+}
+
+.location-records details { padding: 14px; }
+.location-records details:first-child summary { padding-inline-end: 46px; }
+
+.location-records details + details {
+  border-top: 1px solid var(--control-border);
+}
+
+.location-records summary { cursor: pointer; font-weight: 650; }
+
+.location-records p {
+  margin: 10px 0 0;
+  color: #e0e1e7;
   font-size: 0.875rem;
-  font-weight: 600;
-  pointer-events: none;
+  line-height: 1.55;
+}
+
+.location-source {
+  display: block;
+  margin-top: 2px;
+  color: #b9bdc8;
+  font-size: 0.8125rem;
+  font-weight: 400;
 }
 
 @media (max-width: 380px) {

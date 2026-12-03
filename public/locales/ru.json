@@ -7,6 +7,8 @@
     "english": "English",
     "russian": "Русский",
     "controls": "Управление картой",
+    "locationDetails": "Локации этого маркера",
+    "closeDetails": "Закрыть сведения о локациях",
     "zoomIn": "Приблизить",
     "zoomOut": "Отдалить",
     "fitMap": "Вся карта",
@@ -19,6 +21,11 @@
     }
   },
   "tags": {},
+  "sources": {
+    "night_city_atlas": "Атлас Найт-Сити",
+    "conapts_and_apartments": "Корпоративные конапты и квартиры-студии",
+    "cargo_containers_and_cube_hotels": "Грузовые контейнеры и куб-отели"
+  },
   "locations": {
     "night_city_atlas": {}
   }

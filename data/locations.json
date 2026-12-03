@@ -1,0 +1,1154 @@
+{
+  "schemaVersion": 5,
+  "sources": [
+    "night_city_atlas",
+    "cargo_containers_and_cube_hotels",
+    "conapts_and_apartments"
+  ],
+  "points": [
+    {
+      "x": 2374,
+      "y": 4063,
+      "locations": [
+        "night_city_atlas:A1"
+      ]
+    },
+    {
+      "x": 2509,
+      "y": 4518,
+      "locations": [
+        "night_city_atlas:A2"
+      ]
+    },
+    {
+      "x": 2306,
+      "y": 4421,
+      "locations": [
+        "night_city_atlas:A3",
+        "conapts_and_apartments:CO2"
+      ]
+    },
+    {
+      "x": 2584,
+      "y": 4343,
+      "locations": [
+        "night_city_atlas:A4",
+        "cargo_containers_and_cube_hotels:CH4"
+      ]
+    },
+    {
+      "x": 1967,
+      "y": 4205,
+      "locations": [
+        "night_city_atlas:A5",
+        "conapts_and_apartments:CO3"
+      ]
+    },
+    {
+      "x": 2017,
+      "y": 4247,
+      "locations": [
+        "night_city_atlas:A6"
+      ]
+    },
+    {
+      "x": 2341,
+      "y": 4186,
+      "locations": [
+        "night_city_atlas:A7"
+      ]
+    },
+    {
+      "x": 2809,
+      "y": 4210,
+      "locations": [
+        "night_city_atlas:A8"
+      ]
+    },
+    {
+      "x": 2192,
+      "y": 4205,
+      "locations": [
+        "night_city_atlas:A9"
+      ]
+    },
+    {
+      "x": 2356,
+      "y": 4487,
+      "locations": [
+        "night_city_atlas:A10"
+      ]
+    },
+    {
+      "x": 2667,
+      "y": 4518,
+      "locations": [
+        "night_city_atlas:A11"
+      ]
+    },
+    {
+      "x": 2313,
+      "y": 4678,
+      "locations": [
+        "night_city_atlas:A12"
+      ]
+    },
+    {
+      "x": 2403,
+      "y": 4748,
+      "locations": [
+        "night_city_atlas:A13"
+      ]
+    },
+    {
+      "x": 3409,
+      "y": 4323,
+      "locations": [
+        "night_city_atlas:B1"
+      ]
+    },
+    {
+      "x": 2942,
+      "y": 4151,
+      "locations": [
+        "night_city_atlas:B2"
+      ]
+    },
+    {
+      "x": 3759,
+      "y": 4534,
+      "locations": [
+        "night_city_atlas:B3"
+      ]
+    },
+    {
+      "x": 3601,
+      "y": 3393,
+      "locations": [
+        "night_city_atlas:B4"
+      ]
+    },
+    {
+      "x": 3809,
+      "y": 4376,
+      "locations": [
+        "night_city_atlas:B5"
+      ]
+    },
+    {
+      "x": 3890,
+      "y": 4358,
+      "locations": [
+        "night_city_atlas:B6"
+      ]
+    },
+    {
+      "x": 3023,
+      "y": 3983,
+      "locations": [
+        "night_city_atlas:B7",
+        "conapts_and_apartments:SO5"
+      ]
+    },
+    {
+      "x": 3373,
+      "y": 4091,
+      "locations": [
+        "night_city_atlas:B8",
+        "cargo_containers_and_cube_hotels:CH9"
+      ]
+    },
+    {
+      "x": 3215,
+      "y": 4141,
+      "locations": [
+        "night_city_atlas:B9"
+      ]
+    },
+    {
+      "x": 3759,
+      "y": 4426,
+      "locations": [
+        "night_city_atlas:B10"
+      ]
+    },
+    {
+      "x": 4065,
+      "y": 4424,
+      "locations": [
+        "night_city_atlas:B11"
+      ]
+    },
+    {
+      "x": 2881,
+      "y": 4199,
+      "locations": [
+        "night_city_atlas:B12"
+      ]
+    },
+    {
+      "x": 3923,
+      "y": 4249,
+      "locations": [
+        "night_city_atlas:B13",
+        "conapts_and_apartments:CO9"
+      ]
+    },
+    {
+      "x": 2173,
+      "y": 4621,
+      "locations": [
+        "night_city_atlas:C1"
+      ]
+    },
+    {
+      "x": 2156,
+      "y": 4425,
+      "locations": [
+        "night_city_atlas:C2"
+      ]
+    },
+    {
+      "x": 2040,
+      "y": 4625,
+      "locations": [
+        "night_city_atlas:C3"
+      ]
+    },
+    {
+      "x": 2081,
+      "y": 4792,
+      "locations": [
+        "night_city_atlas:C4"
+      ]
+    },
+    {
+      "x": 1981,
+      "y": 4625,
+      "locations": [
+        "night_city_atlas:C5"
+      ]
+    },
+    {
+      "x": 3434,
+      "y": 4693,
+      "locations": [
+        "night_city_atlas:D1"
+      ]
+    },
+    {
+      "x": 3009,
+      "y": 4860,
+      "locations": [
+        "night_city_atlas:D2"
+      ]
+    },
+    {
+      "x": 2753,
+      "y": 4461,
+      "locations": [
+        "night_city_atlas:D3"
+      ]
+    },
+    {
+      "x": 3028,
+      "y": 4303,
+      "locations": [
+        "night_city_atlas:D4"
+      ]
+    },
+    {
+      "x": 4259,
+      "y": 4759,
+      "locations": [
+        "night_city_atlas:E1",
+        "cargo_containers_and_cube_hotels:CC9"
+      ]
+    },
+    {
+      "x": 3812,
+      "y": 4968,
+      "locations": [
+        "night_city_atlas:E2"
+      ]
+    },
+    {
+      "x": 4004,
+      "y": 5051,
+      "locations": [
+        "night_city_atlas:E3"
+      ]
+    },
+    {
+      "x": 4021,
+      "y": 4701,
+      "locations": [
+        "night_city_atlas:E4"
+      ]
+    },
+    {
+      "x": 3962,
+      "y": 4784,
+      "locations": [
+        "night_city_atlas:E5"
+      ]
+    },
+    {
+      "x": 2640,
+      "y": 4954,
+      "locations": [
+        "night_city_atlas:F1"
+      ]
+    },
+    {
+      "x": 2567,
+      "y": 4879,
+      "locations": [
+        "night_city_atlas:F2",
+        "conapts_and_apartments:CO1"
+      ]
+    },
+    {
+      "x": 2217,
+      "y": 5038,
+      "locations": [
+        "night_city_atlas:F3"
+      ]
+    },
+    {
+      "x": 1992,
+      "y": 4996,
+      "locations": [
+        "night_city_atlas:F4"
+      ]
+    },
+    {
+      "x": 2784,
+      "y": 5029,
+      "locations": [
+        "night_city_atlas:F5",
+        "conapts_and_apartments:SO9"
+      ]
+    },
+    {
+      "x": 2334,
+      "y": 4979,
+      "locations": [
+        "night_city_atlas:F6"
+      ]
+    },
+    {
+      "x": 1808,
+      "y": 5057,
+      "locations": [
+        "night_city_atlas:F7"
+      ]
+    },
+    {
+      "x": 1808,
+      "y": 4923,
+      "locations": [
+        "night_city_atlas:F8",
+        "cargo_containers_and_cube_hotels:CH3"
+      ]
+    },
+    {
+      "x": 2300,
+      "y": 5073,
+      "locations": [
+        "night_city_atlas:F9"
+      ]
+    },
+    {
+      "x": 2753,
+      "y": 5570,
+      "locations": [
+        "night_city_atlas:G1"
+      ]
+    },
+    {
+      "x": 3047,
+      "y": 5223,
+      "locations": [
+        "night_city_atlas:G2"
+      ]
+    },
+    {
+      "x": 2663,
+      "y": 5159,
+      "locations": [
+        "night_city_atlas:G3"
+      ]
+    },
+    {
+      "x": 2842,
+      "y": 5693,
+      "locations": [
+        "night_city_atlas:G4"
+      ]
+    },
+    {
+      "x": 3207,
+      "y": 5293,
+      "locations": [
+        "night_city_atlas:G5"
+      ]
+    },
+    {
+      "x": 3150,
+      "y": 5194,
+      "locations": [
+        "night_city_atlas:G6"
+      ]
+    },
+    {
+      "x": 2566,
+      "y": 5478,
+      "locations": [
+        "night_city_atlas:G7",
+        "conapts_and_apartments:SO3"
+      ]
+    },
+    {
+      "x": 3000,
+      "y": 5678,
+      "locations": [
+        "night_city_atlas:G8"
+      ]
+    },
+    {
+      "x": 2700,
+      "y": 5480,
+      "locations": [
+        "night_city_atlas:G9"
+      ]
+    },
+    {
+      "x": 2946,
+      "y": 5556,
+      "locations": [
+        "night_city_atlas:G10"
+      ]
+    },
+    {
+      "x": 2662,
+      "y": 5306,
+      "locations": [
+        "night_city_atlas:G11"
+      ]
+    },
+    {
+      "x": 2803,
+      "y": 5185,
+      "locations": [
+        "night_city_atlas:G12"
+      ]
+    },
+    {
+      "x": 3036,
+      "y": 5102,
+      "locations": [
+        "night_city_atlas:G13",
+        "cargo_containers_and_cube_hotels:CH8"
+      ]
+    },
+    {
+      "x": 3503,
+      "y": 5293,
+      "locations": [
+        "night_city_atlas:H1"
+      ]
+    },
+    {
+      "x": 3545,
+      "y": 5010,
+      "locations": [
+        "night_city_atlas:H2"
+      ]
+    },
+    {
+      "x": 3603,
+      "y": 5243,
+      "locations": [
+        "night_city_atlas:H3"
+      ]
+    },
+    {
+      "x": 3603,
+      "y": 5143,
+      "locations": [
+        "night_city_atlas:H4"
+      ]
+    },
+    {
+      "x": 3428,
+      "y": 4977,
+      "locations": [
+        "night_city_atlas:H5",
+        "cargo_containers_and_cube_hotels:CC5"
+      ]
+    },
+    {
+      "x": 3678,
+      "y": 5252,
+      "locations": [
+        "night_city_atlas:H6",
+        "cargo_containers_and_cube_hotels:CH10"
+      ]
+    },
+    {
+      "x": 2480,
+      "y": 5165,
+      "locations": [
+        "night_city_atlas:I1"
+      ]
+    },
+    {
+      "x": 2376,
+      "y": 5140,
+      "locations": [
+        "night_city_atlas:I2"
+      ]
+    },
+    {
+      "x": 2452,
+      "y": 5328,
+      "locations": [
+        "night_city_atlas:I3"
+      ]
+    },
+    {
+      "x": 2601,
+      "y": 5998,
+      "locations": [
+        "night_city_atlas:I4",
+        "conapts_and_apartments:SO1"
+      ]
+    },
+    {
+      "x": 2369,
+      "y": 6124,
+      "locations": [
+        "night_city_atlas:I5"
+      ]
+    },
+    {
+      "x": 2901,
+      "y": 5891,
+      "locations": [
+        "night_city_atlas:I6",
+        "cargo_containers_and_cube_hotels:CC3"
+      ]
+    },
+    {
+      "x": 2284,
+      "y": 5223,
+      "locations": [
+        "night_city_atlas:I7"
+      ]
+    },
+    {
+      "x": 1984,
+      "y": 5207,
+      "locations": [
+        "night_city_atlas:I8",
+        "cargo_containers_and_cube_hotels:CC1"
+      ]
+    },
+    {
+      "x": 1976,
+      "y": 5857,
+      "locations": [
+        "night_city_atlas:J1"
+      ]
+    },
+    {
+      "x": 2009,
+      "y": 5915,
+      "locations": [
+        "night_city_atlas:J2",
+        "conapts_and_apartments:SO10"
+      ]
+    },
+    {
+      "x": 2009,
+      "y": 5973,
+      "locations": [
+        "night_city_atlas:J3",
+        "cargo_containers_and_cube_hotels:CC2"
+      ]
+    },
+    {
+      "x": 1701,
+      "y": 5432,
+      "locations": [
+        "night_city_atlas:J4"
+      ]
+    },
+    {
+      "x": 1951,
+      "y": 5490,
+      "locations": [
+        "night_city_atlas:J5"
+      ]
+    },
+    {
+      "x": 2026,
+      "y": 5648,
+      "locations": [
+        "night_city_atlas:J6"
+      ]
+    },
+    {
+      "x": 1917,
+      "y": 5548,
+      "locations": [
+        "night_city_atlas:J7",
+        "conapts_and_apartments:SO6"
+      ]
+    },
+    {
+      "x": 2467,
+      "y": 5840,
+      "locations": [
+        "night_city_atlas:K1"
+      ]
+    },
+    {
+      "x": 3386,
+      "y": 5443,
+      "locations": [
+        "night_city_atlas:L1"
+      ]
+    },
+    {
+      "x": 3228,
+      "y": 5935,
+      "locations": [
+        "night_city_atlas:L2"
+      ]
+    },
+    {
+      "x": 3620,
+      "y": 5527,
+      "locations": [
+        "night_city_atlas:L3",
+        "cargo_containers_and_cube_hotels:CC7"
+      ]
+    },
+    {
+      "x": 3511,
+      "y": 5443,
+      "locations": [
+        "night_city_atlas:L4"
+      ]
+    },
+    {
+      "x": 2926,
+      "y": 2684,
+      "locations": [
+        "night_city_atlas:M1",
+        "conapts_and_apartments:CO4"
+      ]
+    },
+    {
+      "x": 2592,
+      "y": 2751,
+      "locations": [
+        "night_city_atlas:M2"
+      ]
+    },
+    {
+      "x": 2592,
+      "y": 3251,
+      "locations": [
+        "night_city_atlas:N1"
+      ]
+    },
+    {
+      "x": 3059,
+      "y": 1926,
+      "locations": [
+        "night_city_atlas:N2"
+      ]
+    },
+    {
+      "x": 3272,
+      "y": 2734,
+      "locations": [
+        "night_city_atlas:N3",
+        "conapts_and_apartments:CO6"
+      ]
+    },
+    {
+      "x": 3331,
+      "y": 2834,
+      "locations": [
+        "night_city_atlas:N4"
+      ]
+    },
+    {
+      "x": 2922,
+      "y": 3584,
+      "locations": [
+        "night_city_atlas:N5"
+      ]
+    },
+    {
+      "x": 3079,
+      "y": 3729,
+      "locations": [
+        "night_city_atlas:N6"
+      ]
+    },
+    {
+      "x": 3162,
+      "y": 3304,
+      "locations": [
+        "night_city_atlas:N7"
+      ]
+    },
+    {
+      "x": 3271,
+      "y": 2571,
+      "locations": [
+        "night_city_atlas:N8"
+      ]
+    },
+    {
+      "x": 3246,
+      "y": 2846,
+      "locations": [
+        "night_city_atlas:N9"
+      ]
+    },
+    {
+      "x": 3028,
+      "y": 3058,
+      "locations": [
+        "night_city_atlas:N10",
+        "conapts_and_apartments:CO8"
+      ]
+    },
+    {
+      "x": 3111,
+      "y": 2924,
+      "locations": [
+        "night_city_atlas:N11"
+      ]
+    },
+    {
+      "x": 2411,
+      "y": 2908,
+      "locations": [
+        "night_city_atlas:N12"
+      ]
+    },
+    {
+      "x": 2994,
+      "y": 2988,
+      "locations": [
+        "night_city_atlas:N13",
+        "cargo_containers_and_cube_hotels:CH7"
+      ]
+    },
+    {
+      "x": 3262,
+      "y": 3538,
+      "locations": [
+        "night_city_atlas:O1"
+      ]
+    },
+    {
+      "x": 3271,
+      "y": 3188,
+      "locations": [
+        "night_city_atlas:O2"
+      ]
+    },
+    {
+      "x": 4717,
+      "y": 4851,
+      "locations": [
+        "night_city_atlas:P1"
+      ]
+    },
+    {
+      "x": 4265,
+      "y": 3559,
+      "locations": [
+        "night_city_atlas:P2"
+      ]
+    },
+    {
+      "x": 4106,
+      "y": 3226,
+      "locations": [
+        "night_city_atlas:P3"
+      ]
+    },
+    {
+      "x": 3940,
+      "y": 3409,
+      "locations": [
+        "night_city_atlas:P4"
+      ]
+    },
+    {
+      "x": 4279,
+      "y": 3359,
+      "locations": [
+        "night_city_atlas:P5"
+      ]
+    },
+    {
+      "x": 4419,
+      "y": 3484,
+      "locations": [
+        "night_city_atlas:P6",
+        "conapts_and_apartments:CO5"
+      ]
+    },
+    {
+      "x": 4702,
+      "y": 4701,
+      "locations": [
+        "night_city_atlas:P7"
+      ]
+    },
+    {
+      "x": 3702,
+      "y": 3276,
+      "locations": [
+        "night_city_atlas:P8",
+        "cargo_containers_and_cube_hotels:CC6"
+      ]
+    },
+    {
+      "x": 4511,
+      "y": 4684,
+      "locations": [
+        "night_city_atlas:P9"
+      ]
+    },
+    {
+      "x": 4627,
+      "y": 4768,
+      "locations": [
+        "night_city_atlas:P10",
+        "conapts_and_apartments:CO7"
+      ]
+    },
+    {
+      "x": 4286,
+      "y": 2801,
+      "locations": [
+        "night_city_atlas:P11"
+      ]
+    },
+    {
+      "x": 4535,
+      "y": 4001,
+      "locations": [
+        "night_city_atlas:Q1"
+      ]
+    },
+    {
+      "x": 4560,
+      "y": 3901,
+      "locations": [
+        "night_city_atlas:Q2"
+      ]
+    },
+    {
+      "x": 4585,
+      "y": 4209,
+      "locations": [
+        "night_city_atlas:Q3"
+      ]
+    },
+    {
+      "x": 4860,
+      "y": 3476,
+      "locations": [
+        "night_city_atlas:Q4"
+      ]
+    },
+    {
+      "x": 4326,
+      "y": 5568,
+      "locations": [
+        "night_city_atlas:S1"
+      ]
+    },
+    {
+      "x": 5030,
+      "y": 5109,
+      "locations": [
+        "night_city_atlas:T1"
+      ]
+    },
+    {
+      "x": 4563,
+      "y": 5634,
+      "locations": [
+        "night_city_atlas:T2"
+      ]
+    },
+    {
+      "x": 4966,
+      "y": 5018,
+      "locations": [
+        "night_city_atlas:T3"
+      ]
+    },
+    {
+      "x": 5557,
+      "y": 5452,
+      "locations": [
+        "night_city_atlas:T4",
+        "conapts_and_apartments:SO7"
+      ]
+    },
+    {
+      "x": 4841,
+      "y": 5068,
+      "locations": [
+        "night_city_atlas:T5"
+      ]
+    },
+    {
+      "x": 4841,
+      "y": 4977,
+      "locations": [
+        "night_city_atlas:T6"
+      ]
+    },
+    {
+      "x": 4707,
+      "y": 5418,
+      "locations": [
+        "night_city_atlas:T7"
+      ]
+    },
+    {
+      "x": 5057,
+      "y": 5352,
+      "locations": [
+        "night_city_atlas:T8"
+      ]
+    },
+    {
+      "x": 4891,
+      "y": 5002,
+      "locations": [
+        "night_city_atlas:T9"
+      ]
+    },
+    {
+      "x": 4954,
+      "y": 5103,
+      "locations": [
+        "night_city_atlas:T10"
+      ]
+    },
+    {
+      "x": 3951,
+      "y": 6234,
+      "locations": [
+        "night_city_atlas:U1"
+      ]
+    },
+    {
+      "x": 4042,
+      "y": 6268,
+      "locations": [
+        "night_city_atlas:U2",
+        "cargo_containers_and_cube_hotels:CC8"
+      ]
+    },
+    {
+      "x": 4234,
+      "y": 5884,
+      "locations": [
+        "night_city_atlas:U3"
+      ]
+    },
+    {
+      "x": 4117,
+      "y": 5734,
+      "locations": [
+        "night_city_atlas:U4"
+      ]
+    },
+    {
+      "x": 4309,
+      "y": 5834,
+      "locations": [
+        "night_city_atlas:U5",
+        "conapts_and_apartments:CO10"
+      ]
+    },
+    {
+      "x": 5076,
+      "y": 6793,
+      "locations": [
+        "night_city_atlas:V1"
+      ]
+    },
+    {
+      "x": 3759,
+      "y": 6693,
+      "locations": [
+        "night_city_atlas:V2"
+      ]
+    },
+    {
+      "x": 4659,
+      "y": 6734,
+      "locations": [
+        "night_city_atlas:V3",
+        "cargo_containers_and_cube_hotels:CC10"
+      ]
+    },
+    {
+      "x": 4376,
+      "y": 6434,
+      "locations": [
+        "night_city_atlas:V4",
+        "conapts_and_apartments:SO4"
+      ]
+    },
+    {
+      "x": 4426,
+      "y": 7143,
+      "locations": [
+        "night_city_atlas:V5"
+      ]
+    },
+    {
+      "x": 2928,
+      "y": 6485,
+      "locations": [
+        "night_city_atlas:V6"
+      ]
+    },
+    {
+      "x": 4601,
+      "y": 6168,
+      "locations": [
+        "night_city_atlas:V7"
+      ]
+    },
+    {
+      "x": 2711,
+      "y": 6633,
+      "locations": [
+        "night_city_atlas:W1"
+      ]
+    },
+    {
+      "x": 2327,
+      "y": 6541,
+      "locations": [
+        "night_city_atlas:W2",
+        "cargo_containers_and_cube_hotels:CH5"
+      ]
+    },
+    {
+      "x": 2044,
+      "y": 7158,
+      "locations": [
+        "night_city_atlas:W3"
+      ]
+    },
+    {
+      "x": 2452,
+      "y": 6758,
+      "locations": [
+        "night_city_atlas:W4",
+        "conapts_and_apartments:SO8"
+      ]
+    },
+    {
+      "x": 1619,
+      "y": 6866,
+      "locations": [
+        "night_city_atlas:W5"
+      ]
+    },
+    {
+      "x": 2119,
+      "y": 7133,
+      "locations": [
+        "night_city_atlas:W6"
+      ]
+    },
+    {
+      "x": 1877,
+      "y": 6766,
+      "locations": [
+        "night_city_atlas:W7",
+        "cargo_containers_and_cube_hotels:CH2"
+      ]
+    },
+    {
+      "x": 2752,
+      "y": 6716,
+      "locations": [
+        "night_city_atlas:W8"
+      ]
+    },
+    {
+      "x": 2644,
+      "y": 7466,
+      "locations": [
+        "night_city_atlas:X1"
+      ]
+    },
+    {
+      "x": 2636,
+      "y": 7049,
+      "locations": [
+        "night_city_atlas:X2",
+        "conapts_and_apartments:SO2"
+      ]
+    },
+    {
+      "x": 3286,
+      "y": 6691,
+      "locations": [
+        "night_city_atlas:X3",
+        "cargo_containers_and_cube_hotels:CC4"
+      ]
+    },
+    {
+      "x": 3677,
+      "y": 6874,
+      "locations": [
+        "night_city_atlas:X4"
+      ]
+    },
+    {
+      "x": 2877,
+      "y": 6833,
+      "locations": [
+        "night_city_atlas:X5"
+      ]
+    },
+    {
+      "x": 1510,
+      "y": 3810,
+      "locations": [
+        "cargo_containers_and_cube_hotels:CH1"
+      ]
+    },
+    {
+      "x": 2875,
+      "y": 4215,
+      "locations": [
+        "cargo_containers_and_cube_hotels:CH6"
+      ]
+    }
+  ]
+}

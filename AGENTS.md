@@ -9,25 +9,28 @@ Build a browser-based map of Night City in the Cyberpunk RED 2045 setting. Use t
 - Use TypeScript, Vite, and OpenLayers. Use browser-native DOM and CSS for the viewer and its controls. Build a static site with `dist/` as the deployment output.
 - Use an OpenLayers pixel projection, a Zoomify raster tile layer for the artwork, and a vector layer of point features for markers. This keeps tile loading, coordinate transforms, hit detection, and interaction in the map engine. Use OpenLayers `ImageStatic` for small development fixtures and reuse the same coordinate adapter for both raster sources.
 - Generate the Zoomify pyramid offline with libvips (`vips dzsave <source-image> <output-directory> --layout zoomify --tile-size 256`). Serve the generated files from a versioned path such as `public/map/night-city-2045-v1/`. Record the original image dimensions and the tile base URL in the catalog. Check the generated pyramid with the actual image, including edge tiles and odd-sized levels, before release.
-- Use `data/locations.json` as the versioned source of truth. Validate it during the build and bundle the validated data into the static site. Keep the raster and icon assets outside the catalog. Preserve IDs if the catalog later moves behind an API. Introduce a server and a relational database only when shared online editing or access control becomes a requirement.
+- Register publications and map points in `data/locations.json`. Each `sources` ID identifies a file at `data/<sourceId>.json` containing only records published in that source. Validate and bundle the catalog during the build. Keep the raster and icon assets outside the catalog. Preserve IDs if the catalog later moves behind an API. Introduce a server and a relational database only when shared online editing or access control becomes a requirement.
 - Keep coordinate conversion, catalog validation, and icon resolution independent of the map UI. Resolve deployed asset paths against the site base so the site also works when hosted under a subpath.
 
 OpenLayers was selected for its built-in Zoomify source and support for vector features in the same pixel-based view. Leaflet with `CRS.Simple` also supports fictional maps and can use an XYZ tile pyramid. OpenSeadragon supports deep zoom and image overlays, with POI selection and editing handled by application code.
 
 ## Catalog contract
 
-Use a single JSON object with the following fields. Render localized catalog text as plain text.
+Store catalog metadata and source records in JSON. Render localized catalog text as plain text.
 
 | Field | Contract |
 | --- | --- |
 | `schemaVersion` | Integer. Start at `1` and bump for incompatible format changes. |
+| `sources[]` | IDs of the publications included in the map. Each publication file lists its location codes. |
 | `map` | `id`, `width`, `height`, and `tileBaseUrl`. Dimensions are positive integers for the source image used to generate the tiles. Change `id` and migrate or recheck POI positions when the source image is resized, cropped, or otherwise realigned. |
 | `defaultIconId` | ID of the fallback icon. |
 | `icons[]` | `id` and `src`, with `src` pointing to a local static asset such as `icons/clinic.svg` under `public/`. A POI-specific icon uses the same registry. |
 | `tags[]` | `id` and optional `iconId`. Look up the label by tag ID in the locale file. |
-| `locations[]` | `id`, source-image pixel coordinates `x` and `y`, `tagIds`, and optional `primaryTagId` and `iconId`. `tagIds` may be empty. For imported points, retain the source ID and its location code so locale lookups remain stable. |
+| `points[]` | Source-image pixel coordinates `x` and `y` and a non-empty `locations` array. Each entry is a `sourceId:code` string pointing to a record in a publication file. |
+| `locations[]` | `id`, `tagIds`, and optional `primaryTagId` and `iconId`. `tagIds` may be empty. For imported locations, retain the source ID and location code so locale lookups remain stable. |
 
-- Keep IDs stable and unique within each collection. Use lowercase kebab-case IDs. Validate references, reject repeated tags on a location, and require `primaryTagId`, if present, to appear in that location's `tagIds`. Reject out-of-bounds or non-finite coordinates and report the affected record or field.
+- Keep IDs stable and unique within each collection. Use lowercase kebab-case for tag and icon IDs. Preserve publication IDs and printed location codes. Validate references, reject repeated tags on a location, and require `primaryTagId`, if present, to appear in that location's `tagIds`. Reject out-of-bounds or non-finite coordinates and report the affected record or field.
+- Keep a separate location entry, identifier, and description for each publication. Attach matching Atlas and housing DLC entries to the same marker. Use the publication ID from each location reference to resolve its title in the locale file.
 - Store `x` and `y` in pixels of the full-resolution source image. The top-left corner is `(0, 0)`. The X axis grows rightward and the Y axis grows downward. Allow fractional pixel positions within `0 <= x < width` and `0 <= y < height`. With an explicit OpenLayers extent of `[0, 0, width, height]`, convert `(x, y)` to `[x, height - y]`. Convert a map coordinate `[mapX, mapY]` back to `(mapX, height - mapY)` when capturing or dragging a point. Use the same extent for the projection, tile source, and initial view fit.
 - Resolve marker icons in this order. Use the location's `iconId` if set. Then use the `primaryTagId` tag's icon if available. Then use the first tag with an icon in `tagIds` order. Finally, use `defaultIconId`.
 
