@@ -272,6 +272,9 @@
     "edgerunner": {
       "label": "Edgerunners"
     },
+    "edgerunner.fixer": {
+      "label": "Fixer contacts"
+    },
     "edgerunner.hangout": {
       "label": "Edgerunner hangouts"
     },
@@ -367,9 +370,6 @@
     },
     "services": {
       "label": "Services"
-    },
-    "services.fixer": {
-      "label": "Fixer contacts"
     },
     "services.garage": {
       "label": "Garages"

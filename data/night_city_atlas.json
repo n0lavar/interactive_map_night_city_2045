@@ -346,7 +346,7 @@
     "code": "G6",
     "tags": [
       "entertainment.club.nightclub",
-      "services.fixer"
+      "edgerunner.fixer"
     ]
   },
   {
@@ -485,7 +485,7 @@
     "code": "J1",
     "tags": [
       "commerce.market.night",
-      "services.fixer"
+      "edgerunner.fixer"
     ]
   },
   {
@@ -912,7 +912,7 @@
       "services.garage",
       "nomad",
       "commerce.market.night",
-      "services.fixer"
+      "edgerunner.fixer"
     ]
   },
   {

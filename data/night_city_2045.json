@@ -944,7 +944,7 @@
     "code": "GL8",
     "tags": [
       "entertainment.club.nightclub",
-      "services.fixer"
+      "edgerunner.fixer"
     ]
   },
   {
@@ -1109,7 +1109,7 @@
     "code": "OJ1",
     "tags": [
       "commerce",
-      "services.fixer"
+      "edgerunner.fixer"
     ]
   },
   {
@@ -1385,7 +1385,7 @@
     "code": "PN2",
     "tags": [
       "commerce.market.night",
-      "services.fixer"
+      "edgerunner.fixer"
     ]
   },
   {
@@ -1898,7 +1898,7 @@
     "code": "WD15",
     "tags": [
       "commerce.weapons",
-      "services.fixer"
+      "edgerunner.fixer"
     ]
   },
   {
@@ -3172,7 +3172,7 @@
       "services.garage",
       "nomad",
       "commerce.market.night",
-      "services.fixer"
+      "edgerunner.fixer"
     ]
   },
   {

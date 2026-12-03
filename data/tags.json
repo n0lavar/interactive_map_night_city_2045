@@ -252,6 +252,9 @@
     "id": "edgerunner"
   },
   {
+    "id": "edgerunner.fixer"
+  },
+  {
     "id": "edgerunner.hangout"
   },
   {
@@ -346,9 +349,6 @@
   },
   {
     "id": "services"
-  },
-  {
-    "id": "services.fixer"
   },
   {
     "id": "services.garage"
