@@ -15,6 +15,19 @@
     "zoomOut": "Zoom out",
     "fitMap": "Fit map",
     "startup": "Loading map…",
+    "filters": "Search and filters",
+    "activeFilters": "{count} active",
+    "searchLocations": "Search visible locations",
+    "searchLocationsHint": "Name, description, or ID",
+    "searchEmpty": "No visible locations match your search.",
+    "filterTags": "Tags",
+    "tagMatch": "Match tags",
+    "tagMatchAll": "All tags",
+    "tagMatchAny": "Any tag",
+    "searchTags": "Find a tag",
+    "removeTag": "Remove {tag}",
+    "filterSources": "Sources",
+    "resetFilters": "Reset all",
     "locations": {
       "one": "location",
       "other": "locations"
@@ -535,24 +548,24 @@
   },
   "locations": {
     "black_chrome": {
-      "A": {
+      "BC1": {
         "name": "3-Piece’s Joint",
         "description": "On the third floor of Short Circuit in Little Europe, the Fixer 3-Piece opens his invitation-only market about once a month. He specializes in refurbished tech, cyberdecks, and software."
       },
-      "B": {
+      "BC2": {
         "name": "Woodchipper’s Block Party",
         "description": "Woodchipper brings Nomad traders to a cul-de-sac near her Santo Domingo garage roughly every other month. The open-air market doubles as a block party, with stalls, music, and street food."
       },
-      "C": {
+      "BC3": {
         "name": "Molly Anderson’s Market",
         "description": "Molly Anderson and their gang hold a monthly market in a fortified underground parking garage beneath a collapsed tower in the Old Combat Zone. They sell salvaged goods, including secondhand cyberware.",
         "notes": "Black Chrome gives no exact address, only the zone."
       },
-      "D": {
+      "BC4": {
         "name": "Mister K’s Midnight Market",
         "description": "Mister Kernaghan hosts a quarterly, invitation-only luxury market and auction on two floors above Club Atlantis in The Glen."
       },
-      "E": {
+      "BC5": {
         "name": "Ms. Mynah’s Night Market",
         "description": "On the fifth of each month, Ms. Mynah hosts an invitation-only night market in the former Minimallism mall in Rancho Coronado. It is known for custom tailoring and ready-to-wear fashion."
       }

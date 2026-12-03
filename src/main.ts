@@ -15,6 +15,7 @@ import { apply } from 'ol/transform.js';
 import { height, id, tileBaseUrl, width } from '../data/map.json';
 import { points, sources } from '../data/locations.json';
 import { imageToMap } from './coordinates.js';
+import { createFilterPanel } from './filter-panel.js';
 import { loadLocale, type Locale, type Localization } from './locale.js';
 import { resolveTagIcons } from './tag-icons.js';
 
@@ -108,13 +109,15 @@ const features = points.map(({ x, y, locations }) =>
   new Feature({
     geometry: new Point(imageToMap(x, y)),
     locations,
-    marker: markerLayout(locations.flatMap((reference) => tagsByLocation.get(reference) ?? [])),
   }),
 );
-const locationTotal = points.reduce((total, point) => total + point.locations.length, 0);
-const source = new VectorSource({ features });
+const filterTags = [...new Set(points.flatMap(({ locations }) =>
+  locations.flatMap((reference) => tagsByLocation.get(reference) ?? []),
+))];
+const visibleLocations = new Map<Feature<Point>, string[]>();
+const source = new VectorSource<Feature<Point>>();
 const markerLayer = new VectorLayer({ source, style: (feature) => feature.get('marker').styles });
-let labelCandidates = new Map<FeatureLike, ReturnType<typeof labelLayout>>();
+const labelCandidates = new Map<FeatureLike, ReturnType<typeof labelLayout>>();
 let placedLabels = new Map<FeatureLike, { bounds: Bounds; style: Style }>();
 let lastLabelView = '';
 const labelLayer = new VectorLayer({
@@ -148,7 +151,7 @@ map.on('precompose', ({ frameState }) => {
 
   const viewport = { left: 0, top: 0, right: width, bottom: height };
   const markers = [];
-  for (const feature of features) {
+  for (const feature of visibleLocations.keys()) {
     const [x, y] = apply(coordinateToPixelTransform, feature.getGeometry()!.getCoordinates());
     const { halfWidth, halfHeight } = feature.get('marker');
     const bounds = { left: x - halfWidth, top: y - halfHeight, right: x + halfWidth, bottom: y + halfHeight };
@@ -191,16 +194,66 @@ const closeButton = document.querySelector<HTMLButtonElement>('#close-details')!
 language.value = localStorage.getItem('night-city-language') === 'ru' ? 'ru' : 'en';
 startup.hidden = true;
 let localization: Localization | undefined;
-let selected: Feature | undefined;
+let selected: Feature<Point> | undefined;
+let selectedReference: string | undefined;
+const filterPanel = createFilterPanel(sources, filterTags, iconUrls, applyFilters);
 
-function locationsAtPoint(feature: FeatureLike): string[] {
-  return feature.get('locations');
+function applyFilters() {
+  if (!localization) return;
+  const { enabledSources, selectedTags, matchAnyTag } = filterPanel;
+  const requiredTags = [...selectedTags];
+  const matchTags = matchAnyTag ? 'some' : 'every';
+  const searchLocations = [];
+  const { locationText, locationCount } = localization;
+
+  source.clear(true);
+  visibleLocations.clear();
+  labelCandidates.clear();
+  placedLabels.clear();
+  lastLabelView = '';
+
+  for (const feature of features) {
+    const locations: string[] = feature.get('locations');
+    const visible = locations.filter((reference) =>
+      enabledSources.has(reference.split(':')[0]) &&
+      (requiredTags.length === 0 || requiredTags[matchTags]((tag) => tagsByLocation.get(reference)?.includes(tag))),
+    );
+    if (!visible.length) continue;
+
+    const layout = markerLayout(visible.flatMap((reference) => tagsByLocation.get(reference) ?? []));
+    feature.set('marker', layout);
+    visibleLocations.set(feature, visible);
+    const names = new Set(visible.map((reference) => locationText(reference).name));
+    labelCandidates.set(feature, labelLayout([...names].join('\n'), layout.halfWidth, layout.halfHeight));
+    for (const reference of visible) {
+      searchLocations.push({ reference, select: () => {
+        selected = feature;
+        selectedReference = reference;
+        view.animate({ center: feature.getGeometry()!.getCoordinates(), duration: 250 });
+        showSelection();
+        detailsPanel.scrollTop = 0;
+        closeButton.focus();
+      } });
+    }
+  }
+
+  source.addFeatures([...visibleLocations.keys()]);
+  filterPanel.setLocations(searchLocations);
+  count.textContent = locationCount(searchLocations.length);
+  if (selected && !visibleLocations.has(selected)) selected = undefined;
+  if (selectedReference && (!selected || !visibleLocations.get(selected)?.includes(selectedReference))) {
+    selectedReference = undefined;
+  }
+  showSelection();
 }
 
 function showSelection() {
   if (!localization) return;
   const { locationText, tagLabel, messages } = localization;
-  const locations = selected ? locationsAtPoint(selected) : [];
+  const visible = selected ? visibleLocations.get(selected) ?? [] : [];
+  const locations = selectedReference
+    ? [selectedReference, ...visible.filter((reference) => reference !== selectedReference)]
+    : visible;
   records.replaceChildren(...locations.map((reference) => {
     const text = locationText(reference);
     const record = document.createElement('article');
@@ -236,6 +289,7 @@ function showSelection() {
 
 function closeDetails() {
   selected = undefined;
+  selectedReference = undefined;
   showSelection();
 }
 
@@ -243,7 +297,7 @@ async function setLanguage(locale: Locale) {
   const next = await loadLocale(locale);
   if (language.value !== locale) return;
   localization = next;
-  const { messages: text, locationText, locationCount } = next;
+  const { messages: text } = next;
   document.documentElement.lang = locale;
   document.title = text.title;
   cityName.textContent = text.cityName;
@@ -259,16 +313,8 @@ async function setLanguage(locale: Locale) {
   zoomIn.setAttribute('aria-label', text.zoomIn);
   zoomOut.setAttribute('aria-label', text.zoomOut);
   fitButton.textContent = text.fitMap;
-  count.textContent = locationCount(locationTotal);
-
-  labelCandidates = new Map(features.map((feature) => {
-    const names = new Set(locationsAtPoint(feature).map((reference) => locationText(reference).name));
-    const { halfWidth, halfHeight } = feature.get('marker');
-    return [feature, labelLayout([...names].join('\n'), halfWidth, halfHeight)];
-  }));
-  lastLabelView = '';
-  map.render();
-  showSelection();
+  filterPanel.setLanguage(next);
+  applyFilters();
 }
 
 function fitMap() {
@@ -287,8 +333,8 @@ closeButton.addEventListener('click', () => {
   closeDetails();
   mapRegion.focus();
 });
-document.addEventListener('keydown', ({ key }) => {
-  if (key === 'Escape' && selected) {
+document.addEventListener('keydown', ({ key, target }) => {
+  if (key === 'Escape' && selected && !(target instanceof Element && target.closest('#location-filters'))) {
     closeDetails();
     mapRegion.focus();
   }
@@ -303,11 +349,13 @@ map.on('click', ({ pixel }) => {
   const label = [...placedLabels].find(([, { bounds }]) =>
     x >= bounds.left && x <= bounds.right && y >= bounds.top && y <= bounds.bottom,
   );
-  const hit = label?.[0] ?? map.forEachFeatureAtPixel(pixel, (feature) => feature, {
+  // Both the label placements and the marker layer use the same point features.
+  const hit = (label?.[0] ?? map.forEachFeatureAtPixel(pixel, (feature) => feature, {
     layerFilter: (layer) => layer === markerLayer,
     hitTolerance: 6,
-  });
-  selected = hit instanceof Feature ? hit : undefined;
+  })) as Feature<Point> | undefined;
+  selected = hit && visibleLocations.has(hit) ? hit : undefined;
+  selectedReference = undefined;
   showSelection();
 });
 

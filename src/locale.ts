@@ -39,8 +39,14 @@ export async function loadLocale(locale: Locale) {
   const numberFormat = new Intl.NumberFormat(locale);
   const pluralRules = new Intl.PluralRules(locale);
   const words: PluralLabels = translation?.ui.locations ?? en.ui.locations;
+  const publicationTitle = (id: string) => translation?.sources[id] ?? en.sources[id] ?? id;
   return {
     messages: { ...en.ui, ...translation?.ui },
+    publicationTitle,
+    activeFilterCount(count: number) {
+      return (translation?.ui.activeFilters ?? en.ui.activeFilters)
+        .replace('{count}', () => numberFormat.format(count));
+    },
     tagLabel(id: string) {
       return translation?.tags[id]?.label ?? en.tags[id]?.label ?? id;
     },
@@ -50,7 +56,7 @@ export async function loadLocale(locale: Locale) {
       const fallback = en.locations[publicationId]?.[code];
       return {
         code,
-        publication: translation?.sources[publicationId] ?? en.sources[publicationId] ?? publicationId,
+        publication: publicationTitle(publicationId),
         name: localized?.name ?? fallback?.name ?? code,
         description: localized?.description ?? fallback?.description ?? '',
         notes: localized?.notes ?? fallback?.notes,

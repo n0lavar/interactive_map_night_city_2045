@@ -27,6 +27,35 @@
         <button id="zoom-out" type="button">−</button>
         <button id="fit-map" type="button"></button>
       </div>
+      <details id="location-filters" class="location-filters" hidden>
+        <summary><span id="filter-heading"></span><span id="active-filter-count" hidden></span></summary>
+        <div class="filter-body">
+          <label for="location-search" id="location-search-label"></label>
+          <input id="location-search" type="search" autocomplete="off" />
+          <div id="search-results" hidden>
+            <p id="search-status" class="search-status" role="status"></p>
+            <ul id="search-list" class="search-list"></ul>
+          </div>
+          <details class="filter-options">
+            <summary id="tag-filter-heading"></summary>
+            <div class="filter-options-body">
+              <fieldset id="tag-match" class="tag-match">
+                <legend id="tag-match-label"></legend>
+                <label><input id="tag-match-any" type="radio" name="tag-match" checked /> <span id="tag-match-any-label"></span></label>
+                <label><input id="tag-match-all" type="radio" name="tag-match" /> <span id="tag-match-all-label"></span></label>
+              </fieldset>
+              <input id="tag-search" type="search" autocomplete="off" />
+              <div id="tag-options" class="filter-choices"></div>
+            </div>
+          </details>
+          <div id="selected-tags" class="selected-tags" hidden></div>
+          <details class="filter-options">
+            <summary id="source-filter-heading"></summary>
+            <div id="source-options" class="filter-choices filter-options-body"></div>
+          </details>
+          <button id="reset-filters" type="button"></button>
+        </div>
+      </details>
       <aside id="location-details" class="location-details" hidden>
         <button id="close-details" class="close-details" type="button">×</button>
         <div id="location-records" class="location-records"></div>

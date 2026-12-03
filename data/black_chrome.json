@@ -1,22 +1,22 @@
 [
   {
-    "code": "A",
+    "code": "BC1",
     "tags": ["commerce.market.night", "edgerunner.fixer"]
   },
   {
-    "code": "B",
+    "code": "BC2",
     "tags": ["commerce.market.night", "edgerunner.fixer", "nomad"]
   },
   {
-    "code": "C",
+    "code": "BC3",
     "tags": ["commerce.market.night", "edgerunner.fixer"]
   },
   {
-    "code": "D",
+    "code": "BC4",
     "tags": ["commerce.market.night", "edgerunner.fixer"]
   },
   {
-    "code": "E",
+    "code": "BC5",
     "tags": ["commerce.market.night", "edgerunner.fixer"]
   }
 ]
