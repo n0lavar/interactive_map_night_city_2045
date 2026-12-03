@@ -1,162 +1,189 @@
 {
   "Little Europe": {
     "securityCode": 7,
+    "color": "#e89115",
     "faction": ["NCPD"],
     "intensity": "Hardened Medium",
     "utilityCode": 3
   },
   "Upper Marina": {
     "securityCode": 7,
+    "color": "#e89115",
     "faction": ["NCPD"],
     "intensity": "Hardened Medium",
     "utilityCode": 2
   },
   "Downtown": {
     "securityCode": 8,
+    "color": "#86c51a",
     "faction": ["Whitewater"],
     "intensity": "Hardened Light",
     "utilityCode": 3
   },
   "The Hot Zone": {
     "securityCode": 2,
+    "color": "#e1273f",
     "faction": ["NCPD"],
     "intensity": "Hardened Heavy",
     "utilityCode": 10
   },
   "Little China": {
     "securityCode": 5,
+    "color": "#f5601c",
     "faction": ["Gold Dragons"],
     "intensity": "Hardened Light",
     "utilityCode": 6
   },
   "University District": {
     "securityCode": 6,
+    "color": "#ef7918",
     "faction": ["NCU Security"],
     "intensity": "Hardened Light",
     "utilityCode": 5
   },
   "The Glen": {
     "securityCode": 8,
+    "color": "#86c51a",
     "faction": ["NCPD"],
     "intensity": "Hardened Medium",
     "utilityCode": 3
   },
   "Old Japantown": {
     "securityCode": 5,
+    "color": "#f5601c",
     "faction": ["Kimen-Gumi"],
     "intensity": "Hardened Light",
     "utilityCode": 7
   },
   "South Night City": {
     "securityCode": 5,
+    "color": "#f5601c",
     "faction": ["Scythe Security"],
     "intensity": "Medium",
     "utilityCode": 6
   },
   "Port of Night City": {
     "securityCode": 7,
+    "color": "#e89115",
     "faction": ["Thelas Marines"],
     "intensity": "Heavy",
     "utilityCode": 4
   },
   "Reclamation Zone": {
     "securityCode": 8,
+    "color": "#86c51a",
     "faction": ["Los Perros Guardianes"],
     "intensity": "Hardened Light",
     "utilityCode": 5
   },
   "Old Combat Zone": {
     "securityCode": 3,
+    "color": "#ec392e",
     "faction": ["ERI"],
     "intensity": "Hardened Medium",
     "utilityCode": 8
   },
   "NorCal Military Base": {
     "securityCode": 10,
+    "color": "#02866f",
     "faction": ["COG MPs"],
     "intensity": "Hardened Medium",
     "utilityCode": 2
   },
   "Watson Development": {
     "securityCode": 7,
+    "color": "#e89115",
     "faction": ["NCPD"],
     "intensity": "Hardened Medium",
     "utilityCode": 3
   },
   "Kabuki": {
     "securityCode": 8,
+    "color": "#86c51a",
     "faction": ["Kimen-Gumi"],
     "intensity": "Hardened Light",
     "utilityCode": 2
   },
   "New Westbrook": {
     "securityCode": 6,
+    "color": "#ef7918",
     "faction": ["NCPD"],
     "intensity": "Hardened Light",
     "utilityCode": 6
   },
   "Charter Hill": {
     "securityCode": 9,
+    "color": "#24cb40",
     "faction": ["Militech"],
     "intensity": "Hardened Medium",
     "utilityCode": 3
   },
   "Executive Zone": {
     "securityCode": 10,
+    "color": "#02866f",
     "faction": ["Lazarus"],
     "intensity": "Hardened Heavy",
     "utilityCode": 2
   },
   "Heywood Docks": {
     "securityCode": 6,
+    "color": "#ef7918",
     "faction": ["SK Securities"],
     "intensity": "Hardened Light",
     "utilityCode": 4
   },
   "North Heywood": {
     "securityCode": 6,
+    "color": "#ef7918",
     "faction": ["6th Street"],
     "intensity": "Hardened Light",
     "utilityCode": 5
   },
   "Heywood Industrial Zone": {
     "securityCode": 8,
+    "color": "#86c51a",
     "faction": ["NCPD"],
     "intensity": "Hardened Medium",
     "utilityCode": 3
   },
   "Santo Domingo": {
     "securityCode": 7,
+    "color": "#e89115",
     "faction": ["Aldecaldo Peacekeepers"],
     "intensity": "Hardened Light",
     "utilityCode": 6
   },
   "Pacifica Playground": {
     "securityCode": 8,
+    "color": "#86c51a",
     "faction": ["Militech"],
     "intensity": "Hardened Light",
     "utilityCode": 2
   },
   "Rancho Coronado": {
     "securityCode": 2,
+    "color": "#e1273f",
     "faction": ["NCPD"],
     "intensity": "Hardened Heavy",
     "utilityCode": 9
   },
   "Outskirts": {
     "securityCode": 5,
+    "color": "#f5601c",
     "faction": ["Sheriff"],
     "intensity": "Hardened Light",
     "utilityCode": "Variable"
   },
   "Playland by the Sea": {
     "securityCode": 6,
+    "color": "#ef7918",
     "faction": ["Protective Lightning"],
     "intensity": "Medium",
     "utilityCode": 2
   },
   "Morro Rock": {
     "securityCode": null,
+    "color": "#a0a6b5",
     "faction": [],
     "intensity": null,
     "utilityCode": null

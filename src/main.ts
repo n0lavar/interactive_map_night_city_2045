@@ -12,7 +12,7 @@ import VectorSource from 'ol/source/Vector.js';
 import Zoomify from 'ol/source/Zoomify.js';
 import { Circle, Fill, Icon, Stroke, Style, Text } from 'ol/style.js';
 import { apply } from 'ol/transform.js';
-import { height, id, tileBaseUrl, width } from '../data/map.json';
+import { districtTileBaseUrl, height, id, tileBaseUrl, width } from '../data/map.json';
 import { points, sources } from '../data/locations.json';
 import { imageToMap } from './coordinates.js';
 import { createDistrictLayer, districtDetails, type DistrictId } from './districts.js';
@@ -22,12 +22,17 @@ import { resolveTagIcons } from './tag-icons.js';
 
 const extent = [0, 0, width, height];
 const projection = new Projection({ code: id, units: 'pixels', extent });
-const tiles = new Zoomify({
-  url: `${import.meta.env.BASE_URL}${tileBaseUrl}`,
-  size: [width, height],
-  extent,
-  projection,
-});
+function createArtworkSource(baseUrl: string, transition?: number) {
+  return new Zoomify({
+    url: `${import.meta.env.BASE_URL}${baseUrl}{TileGroup}/{z}-{x}-{y}.webp`,
+    size: [width, height],
+    extent,
+    projection,
+    transition,
+  });
+}
+const tiles = createArtworkSource(tileBaseUrl);
+const districtArtworkLayer = new TileLayer({ source: createArtworkSource(districtTileBaseUrl, 0) });
 
 const dot = new Style({
   image: new Circle({
@@ -139,7 +144,7 @@ const map = new OpenLayersMap({
   target: 'map',
   controls: [],
   interactions: defaultInteractions({ onFocusOnly: false }),
-  layers: [new TileLayer({ source: tiles }), districts.layer, markerLayer, labelLayer],
+  layers: [new TileLayer({ source: tiles }), districtArtworkLayer, districts.layer, markerLayer, labelLayer],
   view,
 });
 
@@ -363,8 +368,10 @@ language.addEventListener('change', () => {
   localStorage.setItem('night-city-language', language.value);
 });
 showLocations.addEventListener('change', applyFilters);
+districtArtworkLayer.setVisible(showDistricts.checked);
 districts.layer.setVisible(showDistricts.checked);
 showDistricts.addEventListener('change', () => {
+  districtArtworkLayer.setVisible(showDistricts.checked);
   districts.layer.setVisible(showDistricts.checked);
   if (!showDistricts.checked && selectedDistrict) closeDetails();
 });

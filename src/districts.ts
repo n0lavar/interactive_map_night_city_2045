@@ -11,15 +11,14 @@ import type { Localization } from './locale.js';
 export type DistrictId = keyof typeof outlines;
 
 export function createDistrictLayer() {
-  const normal = new Style({
-    fill: new Fill({ color: 'rgba(105, 204, 223, 0.10)' }),
-    stroke: new Stroke({ color: 'rgba(149, 216, 229, 0.42)', width: 1 }),
-  });
-  const highlighted = new Style({
-    fill: new Fill({ color: 'rgba(105, 204, 223, 0.27)' }),
-    stroke: new Stroke({ color: '#a4ecf7', width: 2 }),
+  const fill = new Fill({ color: [0, 0, 0, 0] });
+  const normal = new Style({ fill });
+  const colors = new Set(Object.values(codes).map(({ color }) => color));
+  const highlighted = new Map(Array.from(colors, (color) => [color, new Style({
+    fill,
+    stroke: new Stroke({ color, width: 2.5 }),
     zIndex: 1,
-  });
+  })]));
   const features = (Object.keys(outlines) as DistrictId[]).map((id) =>
     new Feature({
       districtId: id,
@@ -29,7 +28,10 @@ export function createDistrictLayer() {
   let selected: DistrictId | undefined;
   const layer = new VectorLayer({
     source: new VectorSource({ features }),
-    style: (feature) => feature.get('districtId') === selected ? highlighted : normal,
+    style: (feature) => {
+      const id: DistrictId = feature.get('districtId');
+      return id === selected ? highlighted.get(codes[id].color) : normal;
+    },
   });
   return {
     layer,

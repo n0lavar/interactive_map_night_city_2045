@@ -1,9 +1,10 @@
 import { mkdir, readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import sharp from 'sharp';
+import { recolorDistricts } from './district-artwork.mjs';
 
 const readJson = async (path) => JSON.parse(await readFile(path, 'utf8'));
-const { width, height, tileBaseUrl } = await readJson('data/map.json');
+const { width, height, tileBaseUrl, districtTileBaseUrl, districtTintExclusions } = await readJson('data/map.json');
 const { schemaVersion, sources, points } = await readJson('data/locations.json');
 const sourceIdPattern = /^[a-z][a-z0-9_-]*$/;
 const codePattern = /^(?:[A-Z]|[A-Z]+\d+[a-z]?)$/;
@@ -106,18 +107,17 @@ for (const [locale, localizedSources] of Object.entries({ en: english, ru: russi
 const districtCodes = await readJson('data/districts.json');
 const districtOutlines = await readJson('data/district-outlines.json');
 const isCode = (value) => value === null || (Number.isInteger(value) && value >= 1 && value <= 10);
-for (const [name, { securityCode, faction, intensity, utilityCode }] of Object.entries(districtCodes)) {
+for (const [name, { securityCode, color, faction, intensity, utilityCode }] of Object.entries(districtCodes)) {
+  if (typeof color !== 'string' || !/^#[\da-f]{6}$/i.test(color)) {
+    throw new Error(`Invalid district color: ${name}`);
+  }
   if (!isCode(securityCode) || !(isCode(utilityCode) || utilityCode === 'Variable') ||
       !Array.isArray(faction) || faction.some((item) => typeof item !== 'string' || !item.trim()) ||
       !(intensity === null || (typeof intensity === 'string' && intensity.trim()))) {
     throw new Error(`Invalid district codes: ${name}`);
   }
 }
-for (const [name, { outline }] of Object.entries(districtOutlines)) {
-  if (!Object.hasOwn(districtCodes, name)) throw new Error(`Missing district codes: ${name}`);
-  if (!englishDistricts?.[name]?.name?.trim() || !englishDistricts[name].description?.trim()) {
-    throw new Error(`Missing English district text: ${name}`);
-  }
+function validateOutline(outline, name) {
   if (!Array.isArray(outline) || outline.length < 4 ||
       outline.some((point) => !Array.isArray(point) || point.length !== 2 ||
         !Number.isFinite(point[0]) || point[0] < 0 || point[0] >= width ||
@@ -128,6 +128,16 @@ for (const [name, { outline }] of Object.entries(districtOutlines)) {
     throw new Error(`Unclosed district outline: ${name}`);
   }
 }
+for (const [name, { outline }] of Object.entries(districtOutlines)) {
+  if (!Object.hasOwn(districtCodes, name)) throw new Error(`Missing district codes: ${name}`);
+  if (!englishDistricts?.[name]?.name?.trim() || !englishDistricts[name].description?.trim()) {
+    throw new Error(`Missing English district text: ${name}`);
+  }
+  validateOutline(outline, name);
+}
+for (const [name, outline] of Object.entries(districtTintExclusions)) {
+  validateOutline(outline, name);
+}
 
 const artwork = sharp('assets/source/night-city-2045-clean.png');
 const dimensions = await artwork.metadata();
@@ -135,9 +145,15 @@ if (dimensions.width !== width || dimensions.height !== height) {
   throw new Error(`Expected ${width} × ${height} source pixels, got ${dimensions.width} × ${dimensions.height}`);
 }
 
-const outputPath = `${resolve('public', tileBaseUrl)}.dz`;
-await mkdir(dirname(outputPath), { recursive: true });
-await artwork.jpeg({ quality: 90, chromaSubsampling: '4:4:4' })
-  .tile({ layout: 'zoomify', depth: 'onetile', size: 256 })
-  .toFile(outputPath);
+async function writeZoomify(image, baseUrl) {
+  const outputPath = `${resolve('public', baseUrl)}.dz`;
+  await mkdir(dirname(outputPath), { recursive: true });
+  await image.webp({ lossless: true, effort: 2 })
+    .tile({ layout: 'zoomify', depth: 'onetile', size: 256 })
+    .toFile(outputPath);
+}
+
+await writeZoomify(artwork.clone(), tileBaseUrl);
+const districtArtwork = await recolorDistricts(artwork, districtOutlines, districtCodes, districtTintExclusions);
+await writeZoomify(districtArtwork, districtTileBaseUrl);
 console.log(`Prepared Zoomify tiles for ${points.length} map points and ${locationKeys.size} locations.`);
