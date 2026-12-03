@@ -1,6 +1,7 @@
 export type Locale = 'en' | 'ru';
 type LocationText = { name?: string; description?: string; notes?: string };
 type LocationDictionary = Record<string, Record<string, LocationText>>;
+type DistrictDictionary = Record<string, Pick<LocationText, 'name' | 'description'>>;
 type PluralLabels = Partial<Record<Intl.LDMLPluralRule, string>>;
 type EnglishUi = typeof import('../public/locales/en.json')['ui'];
 type RussianUi = Partial<Omit<EnglishUi, 'locations'>> & { locations?: PluralLabels };
@@ -9,6 +10,7 @@ type Dictionary<Ui> = {
   ui: Ui;
   sources: Record<string, string>;
   locations: LocationDictionary;
+  districts?: DistrictDictionary;
   tags: Record<string, { label: string }>;
 };
 
@@ -43,6 +45,15 @@ export async function loadLocale(locale: Locale) {
   return {
     messages: { ...en.ui, ...translation?.ui },
     publicationTitle,
+    formatNumber: numberFormat.format,
+    districtText(id: string) {
+      const localized = translation?.districts?.[id];
+      const fallback = en.districts?.[id];
+      return {
+        name: localized?.name ?? fallback?.name ?? id,
+        description: localized?.description ?? fallback?.description ?? '',
+      };
+    },
     activeFilterCount(count: number) {
       return (translation?.ui.activeFilters ?? en.ui.activeFilters)
         .replace('{count}', () => numberFormat.format(count));

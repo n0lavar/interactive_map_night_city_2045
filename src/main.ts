@@ -15,6 +15,7 @@ import { apply } from 'ol/transform.js';
 import { height, id, tileBaseUrl, width } from '../data/map.json';
 import { points, sources } from '../data/locations.json';
 import { imageToMap } from './coordinates.js';
+import { createDistrictLayer, districtDetails, type DistrictId } from './districts.js';
 import { createFilterPanel } from './filter-panel.js';
 import { loadLocale, type Locale, type Localization } from './locale.js';
 import { resolveTagIcons } from './tag-icons.js';
@@ -126,6 +127,7 @@ const labelLayer = new VectorLayer({
   updateWhileAnimating: true,
   updateWhileInteracting: true,
 });
+const districts = createDistrictLayer();
 const view = new View({
   projection,
   extent,
@@ -137,7 +139,7 @@ const map = new OpenLayersMap({
   target: 'map',
   controls: [],
   interactions: defaultInteractions({ onFocusOnly: false }),
-  layers: [new TileLayer({ source: tiles }), markerLayer, labelLayer],
+  layers: [new TileLayer({ source: tiles }), districts.layer, markerLayer, labelLayer],
   view,
 });
 
@@ -190,12 +192,16 @@ const startup = document.querySelector<HTMLParagraphElement>('#map-startup')!;
 const detailsPanel = document.querySelector<HTMLElement>('#location-details')!;
 const records = document.querySelector<HTMLDivElement>('#location-records')!;
 const closeButton = document.querySelector<HTMLButtonElement>('#close-details')!;
+const mapView = document.querySelector<HTMLDetailsElement>('#map-view')!;
+const showLocations = document.querySelector<HTMLInputElement>('#show-locations')!;
+const showDistricts = document.querySelector<HTMLInputElement>('#show-districts')!;
 
 language.value = localStorage.getItem('night-city-language') === 'ru' ? 'ru' : 'en';
 startup.hidden = true;
 let localization: Localization | undefined;
 let selected: Feature<Point> | undefined;
 let selectedReference: string | undefined;
+let selectedDistrict: DistrictId | undefined;
 const filterPanel = createFilterPanel(sources, filterTags, iconUrls, applyFilters);
 
 function applyFilters() {
@@ -212,7 +218,7 @@ function applyFilters() {
   placedLabels.clear();
   lastLabelView = '';
 
-  for (const feature of features) {
+  for (const feature of showLocations.checked ? features : []) {
     const locations: string[] = feature.get('locations');
     const visible = locations.filter((reference) =>
       enabledSources.has(reference.split(':')[0]) &&
@@ -229,6 +235,7 @@ function applyFilters() {
       searchLocations.push({ reference, select: () => {
         selected = feature;
         selectedReference = reference;
+        selectedDistrict = undefined;
         view.animate({ center: feature.getGeometry()!.getCoordinates(), duration: 250 });
         showSelection();
         detailsPanel.scrollTop = 0;
@@ -250,6 +257,14 @@ function applyFilters() {
 function showSelection() {
   if (!localization) return;
   const { locationText, tagLabel, messages } = localization;
+  districts.select(selectedDistrict);
+  detailsPanel.setAttribute('aria-label', selectedDistrict ? messages.districtDetails : messages.locationDetails);
+  closeButton.setAttribute('aria-label', selectedDistrict ? messages.closeDistrictDetails : messages.closeDetails);
+  if (selectedDistrict) {
+    records.replaceChildren(districtDetails(selectedDistrict, localization));
+    detailsPanel.hidden = false;
+    return;
+  }
   const visible = selected ? visibleLocations.get(selected) ?? [] : [];
   const locations = selectedReference
     ? [selectedReference, ...visible.filter((reference) => reference !== selectedReference)]
@@ -290,6 +305,7 @@ function showSelection() {
 function closeDetails() {
   selected = undefined;
   selectedReference = undefined;
+  selectedDistrict = undefined;
   showSelection();
 }
 
@@ -308,11 +324,13 @@ async function setLanguage(locale: Locale) {
   language.setAttribute('aria-label', text.language);
   mapRegion.setAttribute('aria-label', text.map);
   controls.setAttribute('aria-label', text.controls);
-  detailsPanel.setAttribute('aria-label', text.locationDetails);
-  closeButton.setAttribute('aria-label', text.closeDetails);
   zoomIn.setAttribute('aria-label', text.zoomIn);
   zoomOut.setAttribute('aria-label', text.zoomOut);
   fitButton.textContent = text.fitMap;
+  document.querySelector('#view-heading')!.textContent = text.viewMenu;
+  document.querySelector('#show-locations-label')!.textContent = text.viewLocations;
+  document.querySelector('#show-districts-label')!.textContent = text.viewDistricts;
+  mapView.hidden = false;
   filterPanel.setLanguage(next);
   applyFilters();
 }
@@ -334,7 +352,8 @@ closeButton.addEventListener('click', () => {
   mapRegion.focus();
 });
 document.addEventListener('keydown', ({ key, target }) => {
-  if (key === 'Escape' && selected && !(target instanceof Element && target.closest('#location-filters'))) {
+  if (key === 'Escape' && (selected || selectedDistrict) &&
+      !(target instanceof Element && target.closest('.map-menus'))) {
     closeDetails();
     mapRegion.focus();
   }
@@ -342,6 +361,12 @@ document.addEventListener('keydown', ({ key, target }) => {
 language.addEventListener('change', () => {
   updateLanguage();
   localStorage.setItem('night-city-language', language.value);
+});
+showLocations.addEventListener('change', applyFilters);
+districts.layer.setVisible(showDistricts.checked);
+showDistricts.addEventListener('change', () => {
+  districts.layer.setVisible(showDistricts.checked);
+  if (!showDistricts.checked && selectedDistrict) closeDetails();
 });
 map.on('click', ({ pixel }) => {
   const [x, y] = pixel;
@@ -356,7 +381,13 @@ map.on('click', ({ pixel }) => {
   })) as Feature<Point> | undefined;
   selected = hit && visibleLocations.has(hit) ? hit : undefined;
   selectedReference = undefined;
+  selectedDistrict = !selected && showDistricts.checked
+    ? map.forEachFeatureAtPixel<DistrictId>(pixel, (feature) => feature.get('districtId'), {
+      layerFilter: (layer) => layer === districts.layer,
+    })
+    : undefined;
   showSelection();
+  detailsPanel.scrollTop = 0;
 });
 
 map.once('rendercomplete', () => startup.remove());

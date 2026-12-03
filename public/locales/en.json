@@ -28,9 +28,125 @@
     "removeTag": "Remove {tag}",
     "filterSources": "Sources",
     "resetFilters": "Reset all",
+    "viewMenu": "View",
+    "viewLocations": "Locations",
+    "viewDistricts": "Districts",
+    "districtDetails": "District details",
+    "closeDistrictDetails": "Close district details",
+    "districtSecurity": "Security code",
+    "districtFaction": "Security faction",
+    "districtIntensity": "Intensity",
+    "districtUtility": "Utility code",
+    "districtUnknown": "Unspecified",
     "locations": {
       "one": "location",
       "other": "locations"
+    }
+  },
+  "districts": {
+    "Little Europe": {
+      "name": "Little Europe",
+      "description": "Corporate towers and aging brick buildings share a district of close-knit neighborhoods. Small businesses serve working-class communities just blocks from some of Night City's wealthiest companies."
+    },
+    "Upper Marina": {
+      "name": "Upper Marina",
+      "description": "The waterfront's restaurants, galleries, and sports venues are part of an effort to revive the district's prewar prosperity. Luxury developments and spaces like McCartney Field Stadium draw crowds, while service and construction workers struggle to keep up with rents."
+    },
+    "Downtown": {
+      "name": "Downtown",
+      "description": "Workers settled in Downtown after corporations pulled out during the Fourth Corporate War. Their neighborhood is now being reshaped by gentrification as corporate money returns."
+    },
+    "The Hot Zone": {
+      "name": "The Hot Zone",
+      "description": "A nuclear blast in 2023 destroyed Night City's original corporate center. The ruins remain largely cut off from city services, a short walk from the towers rising around them."
+    },
+    "Little China": {
+      "name": "Little China",
+      "description": "Crowded night markets and rebuilding projects mark the better-off streets, while gang warfare and poverty persist elsewhere. City manager David Ling Po has considerable influence over which parts of the district prosper."
+    },
+    "University District": {
+      "name": "University District",
+      "description": "Night City University, the city's sole surviving institution of higher education, anchors this district. Campus life has the trappings of an older American college town, alongside armed defenses and local gangs."
+    },
+    "The Glen": {
+      "name": "The Glen",
+      "description": "The Glen is a civic and business center where white-collar workers keep the city running. Its public institutions and commercial offices sit alongside informal dealings and street-level businesses."
+    },
+    "Old Japantown": {
+      "name": "Old Japantown",
+      "description": "The 2023 blast destabilized the ground and spread radioactive debris across the neighborhood. Many residents moved north to what became Kabuki, while those who stayed rebuilt a community amid continued gang conflict."
+    },
+    "South Night City": {
+      "name": "South Night City",
+      "description": "Night City's oldest combat zone is still marked by gang fighting, poverty, and corruption. Residents work to improve living conditions even as local power brokers profit from the district's problems."
+    },
+    "Port of Night City": {
+      "name": "Port of Night City",
+      "description": "The Thelas operate the city's busiest port. Most of Night City's inbound and outbound goods pass through its docks, making the district central to reconstruction and trade."
+    },
+    "Reclamation Zone": {
+      "name": "Reclamation Zone",
+      "description": "Rail crews and working families have built a community around restoring and maintaining NCART. The sound of rail repairs and traffic from the elevated Skyline highway is part of daily life."
+    },
+    "Old Combat Zone": {
+      "name": "Old Combat Zone",
+      "description": "Decades of corporate expansion and urban conflict shaped this neighborhood. Angel Radio gives residents a local source of news and a way to keep up with events in the district."
+    },
+    "NorCal Military Base": {
+      "name": "NorCal Military Base",
+      "description": "The base dates to the treaty that recognized Northern California as a Free State in 2016. It began as a shared military installation and remains a tightly controlled enclave."
+    },
+    "Watson Development": {
+      "name": "Watson Development",
+      "description": "Much of Watson was built over North Oak and old Westbrook. Investment from the Japan-based corporations of the Night City Co-Prosperity Sphere has made it one of the fastest-growing parts of the city."
+    },
+    "Kabuki": {
+      "name": "Kabuki",
+      "description": "Many Japanese and Japanese-descended Night Citizens settled here after the destruction of Japantown and the anti-Japanese violence that followed. The neighborhood became a new center for their community."
+    },
+    "New Westbrook": {
+      "name": "New Westbrook",
+      "description": "The Fourth Corporate War transformed this part of Westbrook. Content production, entertainment, and the constant demand for material to fill the city's screens shape life in the district."
+    },
+    "Charter Hill": {
+      "name": "Charter Hill",
+      "description": "An affluent suburb carved out of New Westbrook for corporate managers and aspiring executives. It surrounds the Executive Zone, whose security walls are visible from some homes."
+    },
+    "Executive Zone": {
+      "name": "Executive Zone",
+      "description": "Night City's wealthiest residents live in a walled enclave on the eastern edge of the city. Private security protects its estates, landscaped grounds, and exclusive amenities."
+    },
+    "Heywood Docks": {
+      "name": "Heywood Docks",
+      "description": "The Skiv Family runs the docks with backing from a corporate coalition that includes Decker, Tanaka & Rogers. Companies in the neighboring industrial zone use the docks as a shipping alternative to the Thelas-run port."
+    },
+    "North Heywood": {
+      "name": "North Heywood",
+      "description": "Working-class neighborhoods, aging factories, and rundown cube hotels share the district with corporate enclaves like the Dynalar Campus. Residents still contend with difficult living conditions even in its quieter streets."
+    },
+    "Heywood Industrial Zone": {
+      "name": "Heywood Industrial Zone",
+      "description": "Factories, warehouses, and depots offer companies cheap land and room to expand. Industry brings heavy smog, giving the district some of the city's worst air pollution."
+    },
+    "Santo Domingo": {
+      "name": "Santo Domingo",
+      "description": "Once a suburb and later a refugee camp, Santo Domingo became an Aldecaldo stronghold. The Aldecaldos now contend with city manager Theresa Valentino, El Norte Cartel, and industrial interests to the west."
+    },
+    "Pacifica Playground": {
+      "name": "Pacifica Playground",
+      "description": "Pacifica was planned as an entertainment district. Its casinos, nightlife, and parties draw the rest of Night City, with Playland by the Sea as its best-known attraction."
+    },
+    "Rancho Coronado": {
+      "name": "Rancho Coronado",
+      "description": "A former gated corporate suburb that suffered heavily during the Fourth Corporate War. Many residents fled, and those who remained had to get by as the city's services deteriorated."
+    },
+    "Morro Rock": {
+      "name": "Morro Rock",
+      "description": "Orbital Air is building the Night City Spaceport on Morro Rock. The island's geology ruled out the planned mass driver, so the company developed a conventional spaceport. Construction workers and engineers live on and around the island."
+    },
+    "Playland by the Sea": {
+      "name": "Playland by the Sea",
+      "description": "A round-the-clock theme park and resort on a pier in Pacifica Playground. Visitors can buy access to six themed areas with rides, restaurants, and other attractions."
     }
   },
   "tags": {

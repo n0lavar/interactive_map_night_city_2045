@@ -1,0 +1,164 @@
+{
+  "Little Europe": {
+    "securityCode": 7,
+    "faction": ["NCPD"],
+    "intensity": "Hardened Medium",
+    "utilityCode": 3
+  },
+  "Upper Marina": {
+    "securityCode": 7,
+    "faction": ["NCPD"],
+    "intensity": "Hardened Medium",
+    "utilityCode": 2
+  },
+  "Downtown": {
+    "securityCode": 8,
+    "faction": ["Whitewater"],
+    "intensity": "Hardened Light",
+    "utilityCode": 3
+  },
+  "The Hot Zone": {
+    "securityCode": 2,
+    "faction": ["NCPD"],
+    "intensity": "Hardened Heavy",
+    "utilityCode": 10
+  },
+  "Little China": {
+    "securityCode": 5,
+    "faction": ["Gold Dragons"],
+    "intensity": "Hardened Light",
+    "utilityCode": 6
+  },
+  "University District": {
+    "securityCode": 6,
+    "faction": ["NCU Security"],
+    "intensity": "Hardened Light",
+    "utilityCode": 5
+  },
+  "The Glen": {
+    "securityCode": 8,
+    "faction": ["NCPD"],
+    "intensity": "Hardened Medium",
+    "utilityCode": 3
+  },
+  "Old Japantown": {
+    "securityCode": 5,
+    "faction": ["Kimen-Gumi"],
+    "intensity": "Hardened Light",
+    "utilityCode": 7
+  },
+  "South Night City": {
+    "securityCode": 5,
+    "faction": ["Scythe Security"],
+    "intensity": "Medium",
+    "utilityCode": 6
+  },
+  "Port of Night City": {
+    "securityCode": 7,
+    "faction": ["Thelas Marines"],
+    "intensity": "Heavy",
+    "utilityCode": 4
+  },
+  "Reclamation Zone": {
+    "securityCode": 8,
+    "faction": ["Los Perros Guardianes"],
+    "intensity": "Hardened Light",
+    "utilityCode": 5
+  },
+  "Old Combat Zone": {
+    "securityCode": 3,
+    "faction": ["ERI"],
+    "intensity": "Hardened Medium",
+    "utilityCode": 8
+  },
+  "NorCal Military Base": {
+    "securityCode": 10,
+    "faction": ["COG MPs"],
+    "intensity": "Hardened Medium",
+    "utilityCode": 2
+  },
+  "Watson Development": {
+    "securityCode": 7,
+    "faction": ["NCPD"],
+    "intensity": "Hardened Medium",
+    "utilityCode": 3
+  },
+  "Kabuki": {
+    "securityCode": 8,
+    "faction": ["Kimen-Gumi"],
+    "intensity": "Hardened Light",
+    "utilityCode": 2
+  },
+  "New Westbrook": {
+    "securityCode": 6,
+    "faction": ["NCPD"],
+    "intensity": "Hardened Light",
+    "utilityCode": 6
+  },
+  "Charter Hill": {
+    "securityCode": 9,
+    "faction": ["Militech"],
+    "intensity": "Hardened Medium",
+    "utilityCode": 3
+  },
+  "Executive Zone": {
+    "securityCode": 10,
+    "faction": ["Lazarus"],
+    "intensity": "Hardened Heavy",
+    "utilityCode": 2
+  },
+  "Heywood Docks": {
+    "securityCode": 6,
+    "faction": ["SK Securities"],
+    "intensity": "Hardened Light",
+    "utilityCode": 4
+  },
+  "North Heywood": {
+    "securityCode": 6,
+    "faction": ["6th Street"],
+    "intensity": "Hardened Light",
+    "utilityCode": 5
+  },
+  "Heywood Industrial Zone": {
+    "securityCode": 8,
+    "faction": ["NCPD"],
+    "intensity": "Hardened Medium",
+    "utilityCode": 3
+  },
+  "Santo Domingo": {
+    "securityCode": 7,
+    "faction": ["Aldecaldo Peacekeepers"],
+    "intensity": "Hardened Light",
+    "utilityCode": 6
+  },
+  "Pacifica Playground": {
+    "securityCode": 8,
+    "faction": ["Militech"],
+    "intensity": "Hardened Light",
+    "utilityCode": 2
+  },
+  "Rancho Coronado": {
+    "securityCode": 2,
+    "faction": ["NCPD"],
+    "intensity": "Hardened Heavy",
+    "utilityCode": 9
+  },
+  "Outskirts": {
+    "securityCode": 5,
+    "faction": ["Sheriff"],
+    "intensity": "Hardened Light",
+    "utilityCode": "Variable"
+  },
+  "Playland by the Sea": {
+    "securityCode": 6,
+    "faction": ["Protective Lightning"],
+    "intensity": "Medium",
+    "utilityCode": 2
+  },
+  "Morro Rock": {
+    "securityCode": null,
+    "faction": [],
+    "intensity": null,
+    "utilityCode": null
+  }
+}

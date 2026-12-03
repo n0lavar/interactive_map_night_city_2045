@@ -15,7 +15,9 @@ if (schemaVersion !== 5) {
 if (new Set(sources).size !== sources.length || !sources.every((source) => sourceIdPattern.test(source))) {
   throw new Error('Publication source IDs must be valid and unique.');
 }
-const { sources: sourceTitles, locations: english, tags: englishTags } = await readJson('public/locales/en.json');
+const {
+  sources: sourceTitles, locations: english, tags: englishTags, districts: englishDistricts,
+} = await readJson('public/locales/en.json');
 const russian = (await readJson('public/locales/ru.json')).locations;
 const tagDefinitions = await readJson('data/tags.json');
 const registeredTags = new Set();
@@ -98,6 +100,32 @@ for (const [locale, localizedSources] of Object.entries({ en: english, ru: russi
         throw new Error(`Invalid ${locale} translation: ${key}`);
       }
     }
+  }
+}
+
+const districtCodes = await readJson('data/districts.json');
+const districtOutlines = await readJson('data/district-outlines.json');
+const isCode = (value) => value === null || (Number.isInteger(value) && value >= 1 && value <= 10);
+for (const [name, { securityCode, faction, intensity, utilityCode }] of Object.entries(districtCodes)) {
+  if (!isCode(securityCode) || !(isCode(utilityCode) || utilityCode === 'Variable') ||
+      !Array.isArray(faction) || faction.some((item) => typeof item !== 'string' || !item.trim()) ||
+      !(intensity === null || (typeof intensity === 'string' && intensity.trim()))) {
+    throw new Error(`Invalid district codes: ${name}`);
+  }
+}
+for (const [name, { outline }] of Object.entries(districtOutlines)) {
+  if (!Object.hasOwn(districtCodes, name)) throw new Error(`Missing district codes: ${name}`);
+  if (!englishDistricts?.[name]?.name?.trim() || !englishDistricts[name].description?.trim()) {
+    throw new Error(`Missing English district text: ${name}`);
+  }
+  if (!Array.isArray(outline) || outline.length < 4 ||
+      outline.some((point) => !Array.isArray(point) || point.length !== 2 ||
+        !Number.isFinite(point[0]) || point[0] < 0 || point[0] >= width ||
+        !Number.isFinite(point[1]) || point[1] < 0 || point[1] >= height)) {
+    throw new Error(`Invalid district outline: ${name}`);
+  }
+  if (outline[0][0] !== outline.at(-1)[0] || outline[0][1] !== outline.at(-1)[1]) {
+    throw new Error(`Unclosed district outline: ${name}`);
   }
 }
 

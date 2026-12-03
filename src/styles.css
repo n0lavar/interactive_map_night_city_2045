@@ -59,7 +59,7 @@ button:hover, select:hover { border-color: var(--accent); }
   --map-bottom: max(12px, env(safe-area-inset-bottom));
   --badge-space: 0px;
   position: relative;
-  background: radial-gradient(ellipse at center, #1a1c28, #111319 80%);
+  background: #111319;
 }
 
 .map { position: absolute; inset: 0; }
@@ -115,29 +115,40 @@ button:hover, select:hover { border-color: var(--accent); }
 .map-links a:hover { background: var(--control-border); }
 .map-links img { display: block; }
 
-.location-filters {
+.map-menus {
   position: absolute;
   top: 12px;
   left: clamp(12px, 3vw, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   width: min(21rem, calc(100% - 24px));
   max-height: calc(100% - 72px - var(--badge-space));
+  pointer-events: none;
+}
+
+.map-menu {
+  min-height: 44px;
   overflow-y: auto;
   overscroll-behavior: contain;
+  pointer-events: auto;
   border: 1px solid var(--control-border);
   border-radius: 9px;
   background: var(--control-surface);
   box-shadow: 0 6px 22px #0006;
 }
 
-.location-filters summary {
+.map-menu summary {
   padding: 12px;
   font-size: 0.875rem;
   font-weight: 650;
   cursor: pointer;
 }
 
-.location-filters summary::marker { color: var(--accent); }
+.map-menu summary::marker { color: var(--accent); }
 #active-filter-count { margin-inline-start: 8px; color: var(--accent); }
+
+#map-view { flex-shrink: 0; }
 
 .filter-body {
   display: grid;
@@ -293,9 +304,21 @@ button:hover, select:hover { border-color: var(--accent); }
 
 .location-notes strong { display: block; }
 
+.district-codes {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 14px;
+  margin: 12px 0 0;
+  font-size: 0.875rem;
+}
+
+.district-codes dt { color: #b9bdc8; }
+.district-codes dd { margin: 0; }
+
 @media (max-width: 800px) {
-  .map-panel:has(.location-details:not([hidden])) .location-filters {
-    max-height: max(44px, calc(50% - 20px));
+  .map-panel:has(.location-details:not([hidden])) .map-menus {
+    max-height: max(94px, calc(50% - 20px));
+    overflow-y: auto;
   }
 
   .location-details {
