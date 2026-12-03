@@ -94,7 +94,7 @@ button:hover, select:hover { border-color: var(--accent); }
   top: 12px;
   right: clamp(12px, 3vw, 36px);
   width: min(23rem, calc(100% - 24px));
-  max-height: min(34rem, calc(100% - 72px));
+  max-height: calc(100% - 72px);
   overflow-y: auto;
   overscroll-behavior: contain;
   border: 1px solid var(--control-border);
