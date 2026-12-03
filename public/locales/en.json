@@ -31,6 +31,7 @@
     "viewMenu": "View",
     "viewLocations": "Locations",
     "viewDistricts": "Districts",
+    "viewTransit": "Transit lines",
     "districtDetails": "District details",
     "closeDistrictDetails": "Close district details",
     "districtSecurity": "Security code",

@@ -4,7 +4,7 @@ import sharp from 'sharp';
 import { recolorDistricts } from './district-artwork.mjs';
 
 const readJson = async (path) => JSON.parse(await readFile(path, 'utf8'));
-const { width, height, tileBaseUrl, districtTileBaseUrl, districtTintExclusions } = await readJson('data/map.json');
+const { id: mapId, width, height, tileBaseUrl, districtTileBaseUrl, districtTintExclusions } = await readJson('data/map.json');
 const { schemaVersion, sources, points } = await readJson('data/locations.json');
 const sourceIdPattern = /^[a-z][a-z0-9_-]*$/;
 const codePattern = /^(?:[A-Z]|[A-Z]+\d+[a-z]?)$/;
@@ -107,6 +107,60 @@ for (const key of publishedKeys) {
   if (!locationKeys.has(key)) {
     throw new Error(`Publication record has no marker: ${key}`);
   }
+}
+
+const transit = await readJson('data/transit-lines.json');
+if (transit.mapId !== mapId || !sources.includes(transit.sourceId) ||
+    !Array.isArray(transit.routes) || transit.routes.length === 0) {
+  throw new Error('Transit lines require the current map, a registered source, and at least one route.');
+}
+const isRoutePosition = (point) => Array.isArray(point) && point.length === 2 &&
+  point.every(Number.isFinite) && point[0] >= 0 && point[0] <= width && point[1] >= 0 && point[1] <= height;
+const transitIdPattern = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
+const bridgeUsage = new Map();
+for (const [id, path] of Object.entries(transit.bridges)) {
+  if (!transitIdPattern.test(id) || !Array.isArray(path) || path.length < 2 || !path.every(isRoutePosition)) {
+    throw new Error(`Invalid transit bridge geometry: ${id}`);
+  }
+  bridgeUsage.set(id, new Set());
+}
+const routeIds = new Set();
+const hexColor = /^#[0-9a-f]{6}$/i;
+const transitPublication = publications.find(([id]) => id === transit.sourceId)[1];
+for (const { id, color, outline, paths } of transit.routes) {
+  if (typeof id !== 'string' || !transitIdPattern.test(id) || routeIds.has(id)) {
+    throw new Error(`Invalid or duplicate transit route ID: ${id}`);
+  }
+  routeIds.add(id);
+  if (typeof color !== 'string' || typeof outline !== 'string' || !hexColor.test(color) || !hexColor.test(outline)) {
+    throw new Error(`Invalid stroke colors for transit route: ${id}`);
+  }
+  if (!Array.isArray(paths) || paths.length === 0 || paths.some((path) => !Array.isArray(path) || path.length < 2)) {
+    throw new Error(`Invalid geometry for transit route: ${id}`);
+  }
+  const stations = new Set();
+  for (const vertex of paths.flat()) {
+    if (isRoutePosition(vertex)) continue;
+    if (typeof vertex === 'string' && locationKeys.has(`${transit.sourceId}:${vertex}`)) {
+      stations.add(vertex);
+      continue;
+    }
+    const bridge = bridgeUsage.get(vertex?.bridge);
+    if (bridge && !bridge.has(id) && (vertex.reverse === undefined || typeof vertex.reverse === 'boolean')) {
+      bridge.add(id);
+      continue;
+    }
+    throw new Error(`Invalid route anchor for ${id}: ${JSON.stringify(vertex)}`);
+  }
+  const lineTag = id.replace(/^ncart-/, 'transport.rail.ncart.line.');
+  for (const { code, tags } of transitPublication) {
+    if (tags?.includes(lineTag) && !stations.has(code)) {
+      throw new Error(`Transit route ${id} is missing station ${code}`);
+    }
+  }
+}
+for (const [id, routes] of bridgeUsage) {
+  if (routes.size < 2) throw new Error(`Transit bridge must serve at least two routes: ${id}`);
 }
 
 for (const [locale, localizedSources] of Object.entries({ en: english, ru: russian })) {

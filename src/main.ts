@@ -21,6 +21,7 @@ import { loadLocale, type Locale, type Localization } from './locale.js';
 import { rememberControls } from './preferences.js';
 import { securityDetails, type SecurityFields } from './security-details.js';
 import { resolveTagIcons } from './tag-icons.js';
+import { createTransitLayer } from './transit.js';
 
 const extent = [0, 0, width, height];
 const projection = new Projection({ code: id, units: 'pixels', extent });
@@ -136,6 +137,7 @@ const labelLayer = new VectorLayer({
   updateWhileInteracting: true,
 });
 const districts = createDistrictLayer();
+const transitLayer = createTransitLayer();
 const view = new View({
   projection,
   extent,
@@ -147,7 +149,7 @@ const map = new OpenLayersMap({
   target: 'map',
   controls: [],
   interactions: defaultInteractions({ onFocusOnly: false }),
-  layers: [new TileLayer({ source: tiles }), districtArtworkLayer, districts.layer, markerLayer, labelLayer],
+  layers: [new TileLayer({ source: tiles }), districtArtworkLayer, districts.layer, transitLayer, markerLayer, labelLayer],
   view,
 });
 
@@ -203,6 +205,7 @@ const closeButton = document.querySelector<HTMLButtonElement>('#close-details')!
 const mapView = document.querySelector<HTMLDetailsElement>('#map-view')!;
 const showLocations = document.querySelector<HTMLInputElement>('#show-locations')!;
 const showDistricts = document.querySelector<HTMLInputElement>('#show-districts')!;
+const showTransit = document.querySelector<HTMLInputElement>('#show-transit')!;
 
 rememberControls(document.body);
 startup.hidden = true;
@@ -343,6 +346,7 @@ async function setLanguage(locale: Locale) {
   document.querySelector('#view-heading')!.textContent = text.viewMenu;
   document.querySelector('#show-locations-label')!.textContent = text.viewLocations;
   document.querySelector('#show-districts-label')!.textContent = text.viewDistricts;
+  document.querySelector('#show-transit-label')!.textContent = text.viewTransit;
   mapView.hidden = false;
   filterPanel.setLanguage(next);
   applyFilters();
@@ -373,6 +377,8 @@ document.addEventListener('keydown', ({ key, target }) => {
 });
 language.addEventListener('change', updateLanguage);
 showLocations.addEventListener('change', applyFilters);
+transitLayer.setVisible(showTransit.checked);
+showTransit.addEventListener('change', () => transitLayer.setVisible(showTransit.checked));
 districtArtworkLayer.setVisible(showDistricts.checked);
 districts.layer.setVisible(showDistricts.checked);
 showDistricts.addEventListener('change', () => {
