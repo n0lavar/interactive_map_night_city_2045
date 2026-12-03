@@ -221,6 +221,14 @@ function showSelection() {
       tagPaths.textContent = `${messages.locationTags}: ${tags.map(tagLabel).join(' · ')}`;
       record.append(tagPaths);
     }
+    if (text.notes) {
+      const notes = document.createElement('p');
+      const label = document.createElement('strong');
+      label.textContent = messages.locationNotes;
+      notes.className = 'location-notes';
+      notes.append(label, document.createTextNode(` ${text.notes}`));
+      record.append(notes);
+    }
     return record;
   }));
   detailsPanel.hidden = !selected;

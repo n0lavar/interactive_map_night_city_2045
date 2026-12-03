@@ -140,6 +140,13 @@ button:hover, select:hover { border-color: var(--accent); }
   font-weight: 400;
 }
 
+.location-notes {
+  padding-inline-start: 10px;
+  border-inline-start: 2px solid var(--control-border);
+}
+
+.location-notes strong { display: block; }
+
 @media (max-width: 380px) {
   .toolbar-settings { gap: 8px; }
   .location-count { display: none; }

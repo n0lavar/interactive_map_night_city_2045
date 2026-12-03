@@ -1,0 +1,22 @@
+[
+  {
+    "code": "A",
+    "tags": ["commerce.market.night", "edgerunner.fixer"]
+  },
+  {
+    "code": "B",
+    "tags": ["commerce.market.night", "edgerunner.fixer", "nomad"]
+  },
+  {
+    "code": "C",
+    "tags": ["commerce.market.night", "edgerunner.fixer"]
+  },
+  {
+    "code": "D",
+    "tags": ["commerce.market.night", "edgerunner.fixer"]
+  },
+  {
+    "code": "E",
+    "tags": ["commerce.market.night", "edgerunner.fixer"]
+  }
+]

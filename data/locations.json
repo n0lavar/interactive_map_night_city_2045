@@ -4,7 +4,8 @@
     "night_city_atlas",
     "cargo_containers_and_cube_hotels",
     "conapts_and_apartments",
-    "night_city_2045"
+    "night_city_2045",
+    "black_chrome"
   ],
   "points": [
     {
@@ -95,7 +96,8 @@
       "y": 4527.4,
       "locations": [
         "night_city_atlas:A11",
-        "night_city_2045:LE21"
+        "night_city_2045:LE21",
+        "black_chrome:A"
       ]
     },
     {
@@ -455,7 +457,8 @@
       "y": 5169.6,
       "locations": [
         "night_city_atlas:G6",
-        "night_city_2045:GL8"
+        "night_city_2045:GL8",
+        "black_chrome:D"
       ]
     },
     {
@@ -1298,7 +1301,8 @@
         "night_city_atlas:X5",
         "night_city_2045:RC11",
         "night_city_2045:MM34",
-        "night_city_2045:MM34a"
+        "night_city_2045:MM34a",
+        "black_chrome:E"
       ]
     },
     {
@@ -4476,6 +4480,20 @@
       "y": 7338.4,
       "locations": [
         "night_city_2045:MM10a"
+      ]
+    },
+    {
+      "x": 4512,
+      "y": 6386,
+      "locations": [
+        "black_chrome:B"
+      ]
+    },
+    {
+      "x": 3397.55,
+      "y": 5638.5,
+      "locations": [
+        "black_chrome:C"
       ]
     }
   ]

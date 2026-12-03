@@ -1,5 +1,5 @@
 export type Locale = 'en' | 'ru';
-type LocationText = { name?: string; description?: string };
+type LocationText = { name?: string; description?: string; notes?: string };
 type LocationDictionary = Record<string, Record<string, LocationText>>;
 type PluralLabels = Partial<Record<Intl.LDMLPluralRule, string>>;
 type EnglishUi = typeof import('../public/locales/en.json')['ui'];
@@ -53,6 +53,7 @@ export async function loadLocale(locale: Locale) {
         publication: translation?.sources[publicationId] ?? en.sources[publicationId] ?? publicationId,
         name: localized?.name ?? fallback?.name ?? code,
         description: localized?.description ?? fallback?.description ?? '',
+        notes: localized?.notes ?? fallback?.notes,
       };
     },
     locationCount(count: number) {

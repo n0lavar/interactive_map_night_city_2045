@@ -6,7 +6,7 @@ const readJson = async (path) => JSON.parse(await readFile(path, 'utf8'));
 const { width, height, tileBaseUrl } = await readJson('data/map.json');
 const { schemaVersion, sources, points } = await readJson('data/locations.json');
 const sourceIdPattern = /^[a-z][a-z0-9_-]*$/;
-const codePattern = /^[A-Z]+\d+[a-z]?$/;
+const codePattern = /^(?:[A-Z]|[A-Z]+\d+[a-z]?)$/;
 const tagPathPattern = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?:\.[a-z][a-z0-9]*(?:-[a-z0-9]+)*)*$/;
 
 if (schemaVersion !== 5) {
@@ -76,6 +76,9 @@ for (const [index, { x, y, locations }] of points.entries()) {
     const text = english[publication]?.[code];
     if (!text?.name?.trim() || !text.description?.trim()) {
       throw new Error(`Missing English name or description: ${key}`);
+    }
+    if (text.notes !== undefined && (typeof text.notes !== 'string' || !text.notes.trim())) {
+      throw new Error(`Invalid English notes: ${key}`);
     }
     locationKeys.add(key);
   }

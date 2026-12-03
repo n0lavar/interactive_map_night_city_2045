@@ -8,6 +8,7 @@
     "russian": "Русский",
     "controls": "Map controls",
     "locationDetails": "Locations at this marker",
+    "locationNotes": "Notes",
     "locationTags": "Tags",
     "closeDetails": "Close location details",
     "zoomIn": "Zoom in",
@@ -529,9 +530,33 @@
     "night_city_atlas": "Night City Atlas",
     "conapts_and_apartments": "Corporate Conapts & Studio Apartments",
     "cargo_containers_and_cube_hotels": "Cargo Containers & Cube Hotels",
-    "night_city_2045": "Night City 2045"
+    "night_city_2045": "Night City 2045",
+    "black_chrome": "Black Chrome"
   },
   "locations": {
+    "black_chrome": {
+      "A": {
+        "name": "3-Piece’s Joint",
+        "description": "On the third floor of Short Circuit in Little Europe, the Fixer 3-Piece opens his invitation-only market about once a month. He specializes in refurbished tech, cyberdecks, and software."
+      },
+      "B": {
+        "name": "Woodchipper’s Block Party",
+        "description": "Woodchipper brings Nomad traders to a cul-de-sac near her Santo Domingo garage roughly every other month. The open-air market doubles as a block party, with stalls, music, and street food."
+      },
+      "C": {
+        "name": "Molly Anderson’s Market",
+        "description": "Molly Anderson and their gang hold a monthly market in a fortified underground parking garage beneath a collapsed tower in the Old Combat Zone. They sell salvaged goods, including secondhand cyberware.",
+        "notes": "Black Chrome gives no exact address, only the zone."
+      },
+      "D": {
+        "name": "Mister K’s Midnight Market",
+        "description": "Mister Kernaghan hosts a quarterly, invitation-only luxury market and auction on two floors above Club Atlantis in The Glen."
+      },
+      "E": {
+        "name": "Ms. Mynah’s Night Market",
+        "description": "On the fifth of each month, Ms. Mynah hosts an invitation-only night market in the former Minimallism mall in Rancho Coronado. It is known for custom tailoring and ready-to-wear fashion."
+      }
+    },
     "cargo_containers_and_cube_hotels": {
       "CH1": {
         "name": "Orbital Air Housing Block #3",
