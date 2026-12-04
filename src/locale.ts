@@ -40,6 +40,8 @@ export async function loadLocale(locale: Locale) {
     locale === 'ru' ? russian : undefined,
   ]);
   const numberFormat = new Intl.NumberFormat(locale);
+  const hoursFormat = new Intl.NumberFormat(locale, { style: 'unit', unit: 'hour', unitDisplay: 'short' });
+  const minutesFormat = new Intl.NumberFormat(locale, { style: 'unit', unit: 'minute', unitDisplay: 'short' });
   const pluralRules = new Intl.PluralRules(locale);
   const words: PluralLabels = translation?.ui.locations ?? en.ui.locations;
   const publicationTitle = (id: string) => translation?.sources[id] ?? en.sources[id] ?? id;
@@ -47,6 +49,13 @@ export async function loadLocale(locale: Locale) {
     messages: { ...en.ui, ...translation?.ui },
     publicationTitle,
     formatNumber: numberFormat.format,
+    formatDuration(value: number) {
+      const total = Math.ceil(value);
+      if (total < 60) return minutesFormat.format(total);
+      const hours = hoursFormat.format(Math.floor(total / 60));
+      const minutes = total % 60;
+      return minutes ? `${hours} ${minutesFormat.format(minutes)}` : hours;
+    },
     streetName(id: string) {
       return translation?.streets?.[id] ?? en.streets?.[id] ?? '';
     },

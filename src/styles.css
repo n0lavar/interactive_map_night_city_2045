@@ -151,6 +151,24 @@ button:hover, select:hover { border-color: var(--accent); }
 #map-view { flex-shrink: 0; }
 #map-view .filter-choices { max-height: min(22rem, 55dvh); }
 
+#gps[open] { max-height: min(37rem, 54dvh); }
+.gps-body { gap: 10px; }
+.gps-body [hidden] { display: none; }
+.gps-endpoint, .gps-options, .gps-taxis { display: grid; gap: 5px; min-width: 0; }
+.gps-input-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 42px; gap: 6px; }
+.gps-input-row button { padding-inline: 8px; }
+.gps-input-row input::-webkit-search-cancel-button { appearance: none; }
+.gps-clear-point { font-size: 1.25rem; }
+.gps-clear-point:disabled { opacity: 0.5; cursor: default; border-color: var(--control-border); }
+.gps-input-row button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+.gps-picking { cursor: crosshair; }
+.gps-options select { width: 100%; }
+#gps-total { margin: 5px 0 0; color: var(--accent); font-weight: 650; }
+#gps-legs, #gps-stop-list { margin: 4px 0; padding-inline-start: 22px; }
+#gps-legs li, #gps-stop-list li { padding-block: 2px; }
+#gps-stops summary { padding: 4px 0; }
+#gps-reset { justify-self: start; min-height: 36px; }
+
 .map-menu-group {
   border: 1px solid var(--control-border);
   border-radius: 7px;

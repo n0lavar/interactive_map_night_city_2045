@@ -75,6 +75,45 @@
             </div>
           </div>
         </details>
+        <details id="gps" class="map-menu" hidden>
+          <summary id="gps-heading"></summary>
+          <div class="filter-body gps-body">
+            <div class="gps-endpoint">
+              <label for="gps-from" id="gps-from-label"></label>
+              <div class="gps-input-row">
+                <input id="gps-from" type="search" autocomplete="off" aria-controls="gps-from-results" />
+                <button type="button" id="gps-pick-from" aria-pressed="false"></button>
+                <button type="button" id="gps-clear-from" class="gps-clear-point" disabled>×</button>
+              </div>
+              <ul id="gps-from-results" class="search-list" hidden></ul>
+            </div>
+            <div class="gps-endpoint">
+              <label for="gps-to" id="gps-to-label"></label>
+              <div class="gps-input-row">
+                <input id="gps-to" type="search" autocomplete="off" aria-controls="gps-to-results" />
+                <button type="button" id="gps-pick-to" aria-pressed="false"></button>
+                <button type="button" id="gps-clear-to" class="gps-clear-point" disabled>×</button>
+              </div>
+              <ul id="gps-to-results" class="search-list" hidden></ul>
+            </div>
+            <p id="gps-status" class="search-status" role="status"></p>
+            <div class="gps-options" hidden>
+              <label for="gps-mode" id="gps-mode-label"></label>
+              <select id="gps-mode"></select>
+              <div class="gps-taxis" hidden>
+                <label for="gps-taxi" id="gps-taxi-label"></label>
+                <select id="gps-taxi"></select>
+              </div>
+              <p id="gps-total" aria-live="polite"></p>
+              <ol id="gps-legs"></ol>
+              <details id="gps-stops" hidden>
+                <summary id="gps-stops-label"></summary>
+                <ol id="gps-stop-list"></ol>
+              </details>
+            </div>
+            <button type="button" id="gps-reset" hidden></button>
+          </div>
+        </details>
       </div>
       <aside id="location-details" class="location-details" hidden>
         <button id="close-details" class="close-details" type="button">×</button>

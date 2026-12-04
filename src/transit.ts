@@ -62,7 +62,15 @@ function mapPath(path: Position[]) {
   return path.map(([x, y]) => imageToMap(x, y));
 }
 
-export function createTransitLayer() {
+export type TransitConnection = {
+  from: string;
+  to: string;
+  line: string;
+  color: string;
+  path: Position[];
+};
+
+function buildTransitGeometry() {
   const stations = new Map<string, Position>();
   for (const { x, y, locations } of points) {
     for (const reference of locations) stations.set(reference, [x, y]);
@@ -72,6 +80,7 @@ export function createTransitLayer() {
     positions.map((position, index) => ({ position, direction: tangent(positions, index, false) })),
   ]));
   const lanes = new Map<string, { color: string; outline: string }[]>();
+  const connections: TransitConnection[] = [];
 
   const features = routes.map(({ id, color, outline, paths }) => {
     const lines = paths.map((path: RouteVertex[]) => {
@@ -87,7 +96,21 @@ export function createTransitLayer() {
           ? crossing.map(({ position, direction: [dx, dy] }) => ({ position, direction: [-dx, -dy] })).reverse()
           : crossing;
       });
-      return mapPath(interpolate(anchors));
+      const geometry = interpolate(anchors);
+      if (id.startsWith('ncart-')) {
+        let previous: { reference: string; index: number } | undefined;
+        for (const vertex of path) {
+          if (typeof vertex !== 'string') continue;
+          const reference = `${sourceId}:${vertex}`;
+          const index = geometry.indexOf(stations.get(reference)!, (previous?.index ?? -1) + 1);
+          if (previous) {
+            connections.push({ from: previous.reference, to: reference, line: id, color,
+              path: geometry.slice(previous.index, index + 1) });
+          }
+          previous = { reference, index };
+        }
+      }
+      return mapPath(geometry);
     });
     const geometry = new MultiLineString(lines);
     const feature = new Feature(geometry);
@@ -119,8 +142,15 @@ export function createTransitLayer() {
     features.push(feature);
   }
 
+  return { features, connections };
+}
+
+const transitGeometry = buildTransitGeometry();
+export const transitConnections = transitGeometry.connections;
+
+export function createTransitLayer() {
   return new VectorLayer({
-    source: new VectorSource({ features }),
+    source: new VectorSource({ features: transitGeometry.features }),
     visible: false,
   });
 }

@@ -16,9 +16,10 @@ import { Circle, Fill, Icon, Stroke, Style, Text } from 'ol/style.js';
 import { apply } from 'ol/transform.js';
 import { districtTileBaseUrl, height, id, tileBaseUrl, width } from '../data/map.json';
 import { points, sources } from '../data/locations.json';
-import { imageToMap } from './coordinates.js';
+import { imageToMap, mapToImage } from './coordinates.js';
 import { createDistrictLayer, districtDetails, type DistrictId } from './districts.js';
 import { createFilterPanel } from './filter-panel.js';
+import { createGpsPanel } from './gps-panel.js';
 import { labelOverlapsBounds, overlaps, type Bounds } from './label-collisions.js';
 import { loadLocale, type Locale, type Localization } from './locale.js';
 import { readPreference, rememberControls, saveControlPreference, writePreference } from './preferences.js';
@@ -140,6 +141,7 @@ const labelLayer = new VectorLayer({
 const districts = createDistrictLayer();
 const transitLayer = createTransitLayer();
 const streets = createStreetLayers();
+const gps = createGpsPanel(showGpsRoute);
 const view = new View({
   projection,
   extent,
@@ -153,7 +155,7 @@ const map = new OpenLayersMap({
   interactions: defaultInteractions({ onFocusOnly: false }),
   layers: [
     new TileLayer({ source: tiles }), districtArtworkLayer, districts.layer, transitLayer,
-    streets.geometry, streets.selection, streets.names, markerLayer, labelLayer,
+    streets.geometry, streets.selection, streets.names, markerLayer, labelLayer, gps.layer,
   ],
   view,
 });
@@ -219,6 +221,9 @@ const showStreetNames = document.querySelector<HTMLInputElement>('#show-street-n
 const showTransit = document.querySelector<HTMLInputElement>('#show-transit')!;
 const showTransitStops = document.querySelector<HTMLButtonElement>('#show-transit-stops')!;
 const showGmInformation = document.querySelector<HTMLInputElement>('#show-gm-information')!;
+const streetGeometryPreference = 'night-city-control:show-street-geometry';
+let showRoadGeometry = readPreference(streetGeometryPreference) === 'true';
+let gpsActive = false;
 
 rememberControls(document.body);
 startup.hidden = true;
@@ -229,6 +234,35 @@ let selectedDistrict: DistrictId | undefined;
 let selectedStreet: string | undefined;
 const searchStreets = streets.streetIds.map((id) => ({ id, select: () => focusStreet(id) }));
 const filterPanel = createFilterPanel(sources, filterTags, iconUrls, searchStreets, applyFilters);
+
+function updateLayerVisibility() {
+  markerLayer.setVisible(!gpsActive);
+  labelLayer.setVisible(!gpsActive);
+  districtArtworkLayer.setVisible(!gpsActive && showDistricts.checked);
+  districts.layer.setVisible(!gpsActive && showDistricts.checked);
+  transitLayer.setVisible(!gpsActive && showTransit.checked);
+  streets.selection.setVisible(!gpsActive);
+  streets.names.setVisible(!gpsActive && showStreetNames.checked);
+  streets.setGeometryVisible(!gpsActive && showRoadGeometry);
+}
+
+function showGpsRoute(active: boolean, fit: boolean) {
+  if (gpsActive !== active) {
+    gpsActive = active;
+    if (active) closeDetails();
+    updateLayerVisibility();
+  }
+  if (!active || !fit) return;
+  const route = gps.layer.getSource()!.getExtent();
+  if (!route) return;
+  const menus = gps.menu.parentElement!.getBoundingClientRect();
+  const mapBounds = mapRegion.getBoundingClientRect();
+  const padding = mapBounds.width >= 760
+    ? [35, 38, 48, menus.right - mapBounds.left + 24]
+    : [Math.min(mapBounds.height * 0.58, menus.bottom - mapBounds.top + 18), 22, 45, 22];
+  view.cancelAnimations();
+  view.fit(route, { padding, minResolution: 1, duration: 250 });
+}
 
 function applyFilters() {
   if (!localization) return;
@@ -399,6 +433,7 @@ async function setLanguage(locale: Locale) {
   document.querySelector('#show-gm-information-label')!.textContent = text.viewGmInformation;
   mapView.hidden = false;
   filterPanel.setLanguage(next);
+  gps.setLanguage(next);
   applyFilters();
 }
 
@@ -418,8 +453,6 @@ closeButton.addEventListener('click', () => {
   closeDetails();
   mapRegion.focus();
 });
-const streetGeometryPreference = 'night-city-control:show-street-geometry';
-streets.setGeometryVisible(readPreference(streetGeometryPreference) === 'true');
 document.addEventListener('keydown', (event) => {
   const { key, target } = event;
   if (key === '0') {
@@ -427,9 +460,9 @@ document.addEventListener('keydown', (event) => {
         event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (target instanceof HTMLElement && (target.isContentEditable || target.closest('input, textarea, select'))) return;
 
-    const visible = !streets.geometry.getVisible();
-    streets.setGeometryVisible(visible);
-    writePreference(streetGeometryPreference, String(visible));
+    showRoadGeometry = !showRoadGeometry;
+    updateLayerVisibility();
+    writePreference(streetGeometryPreference, String(showRoadGeometry));
     event.preventDefault();
     return;
   }
@@ -444,23 +477,20 @@ document.addEventListener('keydown', (event) => {
 language.addEventListener('change', updateLanguage);
 showLocations.addEventListener('change', applyFilters);
 showGmInformation.addEventListener('change', showSelection);
-streets.names.setVisible(showStreetNames.checked);
-showStreetNames.addEventListener('change', () => streets.names.setVisible(showStreetNames.checked));
-transitLayer.setVisible(showTransit.checked);
-showTransit.addEventListener('change', () => transitLayer.setVisible(showTransit.checked));
+showStreetNames.addEventListener('change', updateLayerVisibility);
+showTransit.addEventListener('change', updateLayerVisibility);
 showTransitStops.addEventListener('click', () => {
   showLocations.checked = true;
   saveControlPreference(showLocations);
   filterPanel.selectOnlyTagBranch('transport');
 });
-districtArtworkLayer.setVisible(showDistricts.checked);
-districts.layer.setVisible(showDistricts.checked);
 showDistricts.addEventListener('change', () => {
-  districtArtworkLayer.setVisible(showDistricts.checked);
-  districts.layer.setVisible(showDistricts.checked);
+  updateLayerVisibility();
   if (!showDistricts.checked && selectedDistrict) closeDetails();
 });
-map.on('click', ({ pixel }) => {
+updateLayerVisibility();
+map.on('click', ({ pixel, coordinate }) => {
+  if (gpsActive) return;
   // Offset labels can extend beyond OpenLayers' hit buffer around their point geometry.
   const label = [...placedLabels].find(([, { coordinate, bounds }]) => {
     const [anchorX, anchorY] = map.getPixelFromCoordinate(coordinate);
@@ -473,6 +503,12 @@ map.on('click', ({ pixel }) => {
     layerFilter: (layer) => layer === markerLayer,
     hitTolerance: 6,
   })) as Feature<Point> | undefined;
+  const [x, y] = mapToImage(hit?.getGeometry()!.getCoordinates() ?? coordinate);
+  if (x >= 0 && x < width && y >= 0 && y < height &&
+      gps.pick([x, y], hit && visibleLocations.get(hit)?.[0])) {
+    closeDetails();
+    return;
+  }
   if (hit && visibleLocations.has(hit)) {
     selectLocation(hit);
     return;
