@@ -150,6 +150,19 @@ button:hover, select:hover { border-color: var(--accent); }
 
 #map-view { flex-shrink: 0; }
 
+.map-menu-group {
+  border: 1px solid var(--control-border);
+  border-radius: 7px;
+  padding-inline: 6px;
+}
+
+#map-view .map-menu-group, .location-search-group {
+  display: grid;
+  gap: 8px;
+}
+
+.location-search-group { padding: 10px 12px; }
+
 .filter-body {
   display: grid;
   gap: 8px;
@@ -157,7 +170,20 @@ button:hover, select:hover { border-color: var(--accent); }
   font-size: 0.875rem;
 }
 
-#reset-filters { justify-self: end; }
+.location-filters { position: relative; }
+
+.location-filters[open] > summary {
+  padding-inline-end: 6rem;
+}
+
+#reset-filters {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-end: 12px;
+  min-height: 32px;
+  padding-inline: 9px;
+  font-size: 0.8125rem;
+}
 
 .filter-body input[type="search"] {
   width: 100%;
@@ -172,9 +198,9 @@ button:hover, select:hover { border-color: var(--accent); }
 }
 
 .filter-body input::placeholder { color: #b9bdc8; }
-.filter-options { border-top: 1px solid var(--control-border); }
-.filter-options summary { padding-inline: 0; }
-.filter-options-body { padding-bottom: 4px; }
+.filter-options summary { padding-inline: 2px; }
+.filter-options-body { padding-bottom: 6px; }
+#tag-filters > .filter-options-body { padding: 4px 6px 8px; }
 
 .tag-match {
   display: flex;
@@ -185,8 +211,8 @@ button:hover, select:hover { border-color: var(--accent); }
   border: 0;
 }
 
-.tag-match legend { margin-bottom: 4px; padding: 0; }
-.tag-match label { display: flex; align-items: center; gap: 5px; min-height: 32px; cursor: pointer; }
+.tag-match legend { margin-bottom: 6px; padding: 0; }
+.tag-match label { display: flex; align-items: center; gap: 8px; min-height: 32px; cursor: pointer; }
 .tag-match input { margin: 0; accent-color: var(--accent); }
 
 .filter-choices, .search-list {
@@ -227,7 +253,7 @@ button:hover, select:hover { border-color: var(--accent); }
   background: var(--accent);
 }
 
-.selected-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.selected-tags { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 6px; }
 
 .selected-tags button {
   display: inline-flex;

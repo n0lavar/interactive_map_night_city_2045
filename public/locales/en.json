@@ -32,6 +32,7 @@
     "viewLocations": "Locations",
     "viewDistricts": "Districts",
     "viewTransit": "Transit lines",
+    "viewGmInformation": "Show GM information",
     "districtDetails": "District details",
     "closeDistrictDetails": "Close district details",
     "districtSecurity": "Security code",

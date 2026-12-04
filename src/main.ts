@@ -206,6 +206,7 @@ const mapView = document.querySelector<HTMLDetailsElement>('#map-view')!;
 const showLocations = document.querySelector<HTMLInputElement>('#show-locations')!;
 const showDistricts = document.querySelector<HTMLInputElement>('#show-districts')!;
 const showTransit = document.querySelector<HTMLInputElement>('#show-transit')!;
+const showGmInformation = document.querySelector<HTMLInputElement>('#show-gm-information')!;
 
 rememberControls(document.body);
 startup.hidden = true;
@@ -273,7 +274,7 @@ function showSelection() {
   detailsPanel.setAttribute('aria-label', selectedDistrict ? messages.districtDetails : messages.locationDetails);
   closeButton.setAttribute('aria-label', selectedDistrict ? messages.closeDistrictDetails : messages.closeDetails);
   if (selectedDistrict) {
-    records.replaceChildren(districtDetails(selectedDistrict, localization));
+    records.replaceChildren(districtDetails(selectedDistrict, currentLocale, showGmInformation.checked));
     detailsPanel.hidden = false;
     return;
   }
@@ -296,8 +297,10 @@ function showSelection() {
     heading.append(name, attribution);
     record.append(heading, description);
     const location = locationsByReference.get(reference);
-    for (const security of location?.security ?? []) {
-      record.append(securityDetails(security, currentLocale));
+    if (showGmInformation.checked) {
+      for (const security of location?.security ?? []) {
+        record.append(securityDetails(security, currentLocale));
+      }
     }
     const tags = location?.tags;
     if (tags?.length) {
@@ -347,6 +350,7 @@ async function setLanguage(locale: Locale) {
   document.querySelector('#show-locations-label')!.textContent = text.viewLocations;
   document.querySelector('#show-districts-label')!.textContent = text.viewDistricts;
   document.querySelector('#show-transit-label')!.textContent = text.viewTransit;
+  document.querySelector('#show-gm-information-label')!.textContent = text.viewGmInformation;
   mapView.hidden = false;
   filterPanel.setLanguage(next);
   applyFilters();
@@ -377,6 +381,7 @@ document.addEventListener('keydown', ({ key, target }) => {
 });
 language.addEventListener('change', updateLanguage);
 showLocations.addEventListener('change', applyFilters);
+showGmInformation.addEventListener('change', showSelection);
 transitLayer.setVisible(showTransit.checked);
 showTransit.addEventListener('change', () => transitLayer.setVisible(showTransit.checked));
 districtArtworkLayer.setVisible(showDistricts.checked);

@@ -44,7 +44,7 @@ export function createDistrictLayer() {
   };
 }
 
-export function districtDetails(id: DistrictId, localization: Localization) {
+export function districtDetails(id: DistrictId, localization: Localization, showGmInformation: boolean) {
   const { districtText, publicationTitle } = localization;
   const { name, description } = districtText(id);
   const record = document.createElement('article');
@@ -58,6 +58,7 @@ export function districtDetails(id: DistrictId, localization: Localization) {
   source.textContent = publicationTitle('night_city_2045');
   summary.textContent = description;
   header.append(title, source);
-  record.append(header, summary, securityDetails(codes[id], localization));
+  record.append(header, summary);
+  if (showGmInformation) record.append(securityDetails(codes[id], localization));
   return record;
 }

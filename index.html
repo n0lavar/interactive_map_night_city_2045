@@ -30,39 +30,48 @@
       <div class="map-menus">
         <details id="location-filters" class="location-filters map-menu" hidden>
           <summary><span id="filter-heading"></span><span id="active-filter-count" hidden></span></summary>
+          <button id="reset-filters" type="button"></button>
           <div class="filter-body">
-            <label for="location-search" id="location-search-label"></label>
-            <input id="location-search" type="search" autocomplete="off" />
-            <div id="search-results" hidden>
-              <p id="search-status" class="search-status" role="status"></p>
-              <ul id="search-list" class="search-list"></ul>
-            </div>
-            <details id="tag-filters" class="filter-options">
-              <summary id="tag-filter-heading"></summary>
-              <div class="filter-options-body">
-                <fieldset id="tag-match" class="tag-match">
-                  <legend id="tag-match-label"></legend>
-                  <label><input id="tag-match-any" type="radio" name="tag-match" checked /> <span id="tag-match-any-label"></span></label>
-                  <label><input id="tag-match-all" type="radio" name="tag-match" /> <span id="tag-match-all-label"></span></label>
-                </fieldset>
-                <input id="tag-search" type="search" autocomplete="off" />
-                <div id="tag-options" class="filter-choices"></div>
+            <div class="map-menu-group location-search-group">
+              <label for="location-search" id="location-search-label"></label>
+              <input id="location-search" type="search" autocomplete="off" />
+              <div id="search-results" hidden>
+                <p id="search-status" class="search-status" role="status"></p>
+                <ul id="search-list" class="search-list"></ul>
               </div>
-            </details>
-            <div id="selected-tags" class="selected-tags" hidden></div>
-            <details id="source-filters" class="filter-options">
+            </div>
+            <div class="map-menu-group">
+              <details id="tag-filters" class="filter-options">
+                <summary id="tag-filter-heading"></summary>
+                <div class="filter-options-body">
+                  <fieldset id="tag-match" class="tag-match">
+                    <legend id="tag-match-label"></legend>
+                    <label><input id="tag-match-any" type="radio" name="tag-match" checked /> <span id="tag-match-any-label"></span></label>
+                    <label><input id="tag-match-all" type="radio" name="tag-match" /> <span id="tag-match-all-label"></span></label>
+                  </fieldset>
+                  <input id="tag-search" type="search" autocomplete="off" />
+                  <div id="tag-options" class="filter-choices"></div>
+                </div>
+              </details>
+              <div id="selected-tags" class="selected-tags" hidden></div>
+            </div>
+            <details id="source-filters" class="filter-options map-menu-group">
               <summary id="source-filter-heading"></summary>
               <div id="source-options" class="filter-choices filter-options-body"></div>
             </details>
-            <button id="reset-filters" type="button"></button>
           </div>
         </details>
         <details id="map-view" class="map-menu" hidden>
           <summary id="view-heading"></summary>
           <div class="filter-body filter-choices">
-            <label><input id="show-locations" type="checkbox" checked /> <span id="show-locations-label"></span></label>
-            <label><input id="show-districts" type="checkbox" checked /> <span id="show-districts-label"></span></label>
-            <label><input id="show-transit" type="checkbox" /> <span id="show-transit-label"></span></label>
+            <div class="map-menu-group">
+              <label><input id="show-gm-information" type="checkbox" /> <span id="show-gm-information-label"></span></label>
+            </div>
+            <div class="map-menu-group">
+              <label><input id="show-locations" type="checkbox" checked /> <span id="show-locations-label"></span></label>
+              <label><input id="show-districts" type="checkbox" /> <span id="show-districts-label"></span></label>
+              <label><input id="show-transit" type="checkbox" /> <span id="show-transit-label"></span></label>
+            </div>
           </div>
         </details>
       </div>
