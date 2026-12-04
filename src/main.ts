@@ -18,7 +18,7 @@ import { imageToMap } from './coordinates.js';
 import { createDistrictLayer, districtDetails, type DistrictId } from './districts.js';
 import { createFilterPanel } from './filter-panel.js';
 import { loadLocale, type Locale, type Localization } from './locale.js';
-import { rememberControls } from './preferences.js';
+import { rememberControls, saveControlPreference } from './preferences.js';
 import { securityDetails, type SecurityFields } from './security-details.js';
 import { resolveTagIcons } from './tag-icons.js';
 import { createTransitLayer } from './transit.js';
@@ -206,6 +206,7 @@ const mapView = document.querySelector<HTMLDetailsElement>('#map-view')!;
 const showLocations = document.querySelector<HTMLInputElement>('#show-locations')!;
 const showDistricts = document.querySelector<HTMLInputElement>('#show-districts')!;
 const showTransit = document.querySelector<HTMLInputElement>('#show-transit')!;
+const showTransitStops = document.querySelector<HTMLButtonElement>('#show-transit-stops')!;
 const showGmInformation = document.querySelector<HTMLInputElement>('#show-gm-information')!;
 
 rememberControls(document.body);
@@ -350,6 +351,7 @@ async function setLanguage(locale: Locale) {
   document.querySelector('#show-locations-label')!.textContent = text.viewLocations;
   document.querySelector('#show-districts-label')!.textContent = text.viewDistricts;
   document.querySelector('#show-transit-label')!.textContent = text.viewTransit;
+  showTransitStops.textContent = text.viewTransitStops;
   document.querySelector('#show-gm-information-label')!.textContent = text.viewGmInformation;
   mapView.hidden = false;
   filterPanel.setLanguage(next);
@@ -384,6 +386,11 @@ showLocations.addEventListener('change', applyFilters);
 showGmInformation.addEventListener('change', showSelection);
 transitLayer.setVisible(showTransit.checked);
 showTransit.addEventListener('change', () => transitLayer.setVisible(showTransit.checked));
+showTransitStops.addEventListener('click', () => {
+  showLocations.checked = true;
+  saveControlPreference(showLocations);
+  filterPanel.selectOnlyTagBranch('transport');
+});
 districtArtworkLayer.setVisible(showDistricts.checked);
 districts.layer.setVisible(showDistricts.checked);
 showDistricts.addEventListener('change', () => {

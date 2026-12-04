@@ -161,6 +161,13 @@ button:hover, select:hover { border-color: var(--accent); }
   gap: 8px;
 }
 
+.transit-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
 .location-search-group { padding: 10px 12px; }
 
 .filter-body {
@@ -180,10 +187,15 @@ button:hover, select:hover { border-color: var(--accent); }
   position: absolute;
   inset-block-start: 6px;
   inset-inline-end: 12px;
+}
+
+#reset-filters, #show-transit-stops {
   min-height: 32px;
   padding-inline: 9px;
   font-size: 0.8125rem;
 }
+
+#show-transit-stops { margin-inline-start: auto; }
 
 .filter-body input[type="search"] {
   width: 100%;

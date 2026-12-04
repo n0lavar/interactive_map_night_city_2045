@@ -200,6 +200,18 @@ export function createFilterPanel(
     enabledSources,
     selectedTags,
     get matchAnyTag() { return matchAny.checked; },
+    selectOnlyTagBranch(id: string) {
+      selectedTags.clear();
+      for (const choice of tagChoices) {
+        choice.input.checked = choice.id === id || choice.id.startsWith(`${id}.`);
+        if (choice.input.checked) selectedTags.add(choice.id);
+      }
+      matchAny.checked = true;
+      saveControlPreference(matchAny);
+      saveSelection(selectedTagsKey, selectedTags);
+      renderChips();
+      onFilterChange();
+    },
     setLanguage(next: Localization) {
       localization = next;
       const { messages, publicationTitle, tagLabel } = next;
