@@ -149,6 +149,7 @@ button:hover, select:hover { border-color: var(--accent); }
 #active-filter-count { margin-inline-start: 8px; color: var(--accent); }
 
 #map-view { flex-shrink: 0; }
+#map-view .filter-choices { max-height: min(22rem, 55dvh); }
 
 .map-menu-group {
   border: 1px solid var(--control-border);
@@ -245,11 +246,26 @@ button:hover, select:hover { border-color: var(--accent); }
   cursor: pointer;
 }
 
-.filter-choices label[hidden], .selected-tags[hidden] { display: none; }
 .filter-choices label:hover { background: #242935; }
 .filter-choices input[type="checkbox"] { accent-color: var(--accent); }
 
-.filter-choices img, .selected-tags img {
+.tag-tree, .tag-tree ul { margin: 0; padding: 0; list-style: none; }
+
+.tag-tree {
+  max-height: 24rem;
+  max-height: min(24rem, 56dvh);
+  overflow-wrap: anywhere;
+}
+
+.tag-tree ul {
+  margin-inline-start: 8px;
+  padding-inline-start: 10px;
+  border-inline-start: 1px solid var(--control-border);
+}
+
+.tag-tree input { flex-shrink: 0; }
+
+.filter-choices img {
   width: 22px;
   height: 22px;
   flex: 0 0 auto;
@@ -265,18 +281,6 @@ button:hover, select:hover { border-color: var(--accent); }
   background: var(--accent);
 }
 
-.selected-tags { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 6px; }
-
-.selected-tags button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  padding-inline: 6px;
-  text-align: start;
-}
-
-.selected-tags button > span:last-child { color: var(--accent); }
 .search-status { margin: 0 0 4px; color: #b9bdc8; }
 .search-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .search-list button { display: grid; gap: 2px; width: 100%; padding: 6px 8px; text-align: start; }

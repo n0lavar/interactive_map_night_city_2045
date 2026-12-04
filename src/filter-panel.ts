@@ -3,6 +3,15 @@ import { readPreference, saveControlPreference, writePreference } from './prefer
 import { resolveTagIcons } from './tag-icons.js';
 
 type SearchLocation = { reference: string; select: () => void };
+type SearchStreet = { id: string; select: () => void };
+type TagNode = {
+  id: string;
+  name: string;
+  item: HTMLLIElement;
+  input: HTMLInputElement;
+  children: TagNode[];
+  tagIds: string[];
+};
 
 const disabledSourcesKey = 'night-city-disabled-sources';
 const selectedTagsKey = 'night-city-selected-tags';
@@ -27,6 +36,7 @@ export function createFilterPanel(
   sources: string[],
   tags: string[],
   iconUrls: ReadonlyMap<string, string>,
+  streets: SearchStreet[],
   onFilterChange: () => void,
 ) {
   const panel = document.querySelector<HTMLDetailsElement>('#location-filters')!;
@@ -36,21 +46,28 @@ export function createFilterPanel(
   const tagSearch = document.querySelector<HTMLInputElement>('#tag-search')!;
   const tagHeading = document.querySelector<HTMLElement>('#tag-filter-heading')!;
   const matchAny = document.querySelector<HTMLInputElement>('#tag-match-any')!;
-  const tagOptions = document.querySelector<HTMLDivElement>('#tag-options')!;
+  const tagOptions = document.querySelector<HTMLUListElement>('#tag-options')!;
   const sourceOptions = document.querySelector<HTMLDivElement>('#source-options')!;
-  const chips = document.querySelector<HTMLDivElement>('#selected-tags')!;
   const results = document.querySelector<HTMLDivElement>('#search-results')!;
   const resultList = document.querySelector<HTMLUListElement>('#search-list')!;
   const status = document.querySelector<HTMLParagraphElement>('#search-status')!;
   const disabledSources = restoreSelection(disabledSourcesKey, sources);
   const enabledSources = new Set(sources.filter((id) => !disabledSources.has(id)));
   const selectedTags = restoreSelection(selectedTagsKey, tags);
+  const assignedTags = new Set(tags);
   let localization: Localization;
   let locations: SearchLocation[] = [];
-  let tagChoices: Array<{ id: string; label: HTMLLabelElement; input: HTMLInputElement }> = [];
+  let tagTree: TagNode[] = [];
+  let activeTagGroups: string[][] = [];
 
   function saveSelection(key: string, ids: Iterable<string>) {
     writePreference(key, JSON.stringify([...ids]));
+  }
+
+  function applyTagSelection() {
+    syncTagSelection();
+    saveSelection(selectedTagsKey, selectedTags);
+    onFilterChange();
   }
 
   function searchable(text: string) {
@@ -71,58 +88,118 @@ export function createFilterPanel(
     return dot;
   }
 
-  function renderChips() {
-    chips.hidden = selectedTags.size === 0;
-    chips.replaceChildren(...Array.from(selectedTags, (id) => {
-      const name = localization.tagLabel(id);
-      const chip = document.createElement('button');
-      chip.type = 'button';
-      chip.setAttribute('aria-label', localization.messages.removeTag.replace('{tag}', () => name));
-      const remove = document.createElement('span');
-      remove.textContent = '×';
-      remove.setAttribute('aria-hidden', 'true');
-      chip.append(tagIcon(id), name, remove);
-      chip.addEventListener('click', () => {
-        const index = Array.from(chips.children).indexOf(chip);
-        tagChoices.find((choice) => choice.id === id)!.input.checked = false;
-        selectedTags.delete(id);
-        saveSelection(selectedTagsKey, selectedTags);
-        renderChips();
-        (chips.querySelectorAll('button')[Math.min(index, chips.children.length - 1)]
-          ?? tagHeading).focus();
-        onFilterChange();
-      });
-      return chip;
-    }));
+  function syncTagSelection() {
+    activeTagGroups = [];
+
+    function syncBranch(node: TagNode, parentChecked: boolean) {
+      const count = node.tagIds.filter((id) => selectedTags.has(id)).length;
+      node.input.checked = count === node.tagIds.length;
+      node.input.indeterminate = count > 0 && !node.input.checked;
+      // A fully selected branch matches any of its tags as one filter.
+      if (node.input.checked && !parentChecked) activeTagGroups.push(node.tagIds);
+      for (const child of node.children) syncBranch(child, parentChecked || node.input.checked);
+    }
+
+    for (const node of tagTree) syncBranch(node, false);
   }
 
-  function checkbox(id: string, name: string, selected: Set<string>, isTag = false) {
+  function checkbox(name: string, tagId?: string) {
     const label = document.createElement('label');
     const input = document.createElement('input');
     input.type = 'checkbox';
-    input.checked = selected.has(id);
+    label.append(input);
+    if (tagId) label.append(tagIcon(tagId));
+    const text = document.createElement('span');
+    text.textContent = name;
+    label.append(text);
+    return { label, input };
+  }
+
+  function sourceOption(id: string, name: string) {
+    const { label, input } = checkbox(name);
+    input.checked = enabledSources.has(id);
     input.addEventListener('change', () => {
-      if (input.checked) selected.add(id);
-      else selected.delete(id);
-      if (isTag) {
-        saveSelection(selectedTagsKey, selectedTags);
-        renderChips();
-      } else {
-        saveSelection(disabledSourcesKey, sources.filter((source) => !enabledSources.has(source)));
-      }
+      if (input.checked) enabledSources.add(id);
+      else enabledSources.delete(id);
+      saveSelection(disabledSourcesKey, sources.filter((source) => !enabledSources.has(source)));
       onFilterChange();
     });
-    label.append(input);
-    if (isTag) label.append(tagIcon(id));
-    label.append(name);
-    return { id, label, input };
+    return label;
+  }
+
+  function tagNode(id: string, name: string, children: TagNode[]): TagNode {
+    const tagIds = children.length ? children.flatMap((child) => child.tagIds) : [id];
+    const { label, input } = checkbox(name, id);
+    input.addEventListener('change', () => {
+      for (const tagId of tagIds) {
+        if (input.checked) selectedTags.add(tagId);
+        else selectedTags.delete(tagId);
+      }
+      applyTagSelection();
+    });
+
+    const item = document.createElement('li');
+    item.append(label);
+    if (children.length) {
+      const list = document.createElement('ul');
+      list.append(...children.map((child) => child.item));
+      item.append(list);
+    }
+    return { id, name, item, input, children, tagIds };
+  }
+
+  function renderTagTree() {
+    const tagIds = new Set<string>();
+    for (const id of tags) {
+      const segments = id.split('.');
+      while (segments.length) {
+        tagIds.add(segments.join('.'));
+        segments.pop();
+      }
+    }
+
+    const { tagLabel, messages } = localization;
+    const collator = new Intl.Collator(document.documentElement.lang);
+    const childrenByParent = new Map<string, { id: string; name: string }[]>();
+    const nodes = [...tagIds].map((id) => ({ id, name: tagLabel(id) }));
+    nodes.sort((a, b) => collator.compare(a.name, b.name));
+    for (const node of nodes) {
+      const parent = node.id.substring(0, node.id.lastIndexOf('.'));
+      const siblings = childrenByParent.get(parent) ?? [];
+      siblings.push(node);
+      childrenByParent.set(parent, siblings);
+    }
+
+    function buildBranch(parent: string): TagNode[] {
+      return (childrenByParent.get(parent) ?? []).map(({ id, name }) => {
+        const children = buildBranch(id);
+        if (children.length && assignedTags.has(id)) {
+          const generalName = messages.generalTag.replace('{tag}', () => name);
+          children.push(tagNode(id, generalName, []));
+        }
+        return tagNode(id, name, children);
+      });
+    }
+
+    tagTree = buildBranch('');
+    tagOptions.replaceChildren(...tagTree.map(({ item }) => item));
+    syncTagSelection();
   }
 
   function refineTagChoices() {
     const query = searchable(tagSearch.value);
-    for (const { id, label } of tagChoices) {
-      label.hidden = !searchable(localization.tagLabel(id)).includes(query) && !id.includes(query);
+
+    function updateBranch(node: TagNode, parentMatches: boolean): boolean {
+      const matches = parentMatches || searchable(node.name).includes(query) || node.id.includes(query);
+      let visible = matches;
+      for (const child of node.children) {
+        if (updateBranch(child, matches)) visible = true;
+      }
+      node.item.hidden = !visible;
+      return visible;
     }
+
+    for (const node of tagTree) updateBranch(node, false);
   }
 
   function renderSearch() {
@@ -132,6 +209,22 @@ export function createFilterPanel(
     const byReference = query.includes(':');
     if (query) {
       const pattern = new RegExp(search.value.trim().normalize().replace(/[.*+?^$(){}|[\]\\]/g, '\\$&'), 'iu');
+      function addResult(name: string, nameMatch: RegExpExecArray | null, detail: string, rank: number, select: () => void) {
+        const item = document.createElement('li');
+        const button = document.createElement('button');
+        button.type = 'button';
+        const title = document.createElement('span');
+        if (nameMatch) appendHighlight(title, name, nameMatch.index, nameMatch[0].length);
+        else title.textContent = name;
+        const subtitle = document.createElement('small');
+        subtitle.textContent = detail;
+        button.append(title, subtitle);
+        button.addEventListener('click', select);
+        item.append(button);
+        matches.push({ item, rank });
+        return button;
+      }
+
       for (const { reference, select } of locations) {
         const text = localization.locationText(reference);
         const name = text.name.normalize();
@@ -144,19 +237,11 @@ export function createFilterPanel(
 
         let rank = 4;
         if (id === query) rank = 0;
-        else if (nameMatch?.[0] === name) rank = 1;
+        else if (nameMatch && searchable(name) === query) rank = 1;
         else if (nameMatch) rank = 2;
         else if (idMatches) rank = 3;
 
-        const item = document.createElement('li');
-        const button = document.createElement('button');
-        button.type = 'button';
-        const title = document.createElement('span');
-        if (nameMatch) appendHighlight(title, name, nameMatch.index, nameMatch[0].length);
-        else title.textContent = name;
-        const source = document.createElement('small');
-        source.textContent = text.publication + ' · ' + text.code;
-        button.append(title, source);
+        const button = addResult(name, nameMatch, `${text.publication} · ${text.code}`, rank, select);
         if (descriptionMatch) {
           const start = Math.max(0, descriptionMatch.index - 42);
           const end = Math.min(description.length, descriptionMatch.index + descriptionMatch[0].length + 64);
@@ -167,14 +252,21 @@ export function createFilterPanel(
           if (end < description.length) snippet.append('…');
           button.append(snippet);
         }
-        button.addEventListener('click', select);
-        item.append(button);
-        matches.push({ item, rank });
+      }
+
+      for (const { id, select } of streets) {
+        const name = localization.streetName(id).normalize();
+        const nameMatch = pattern.exec(name);
+        if (!nameMatch) continue;
+
+        addResult(name, nameMatch, localization.messages.searchStreet, searchable(name) === query ? 1 : 2, select);
       }
     }
     matches.sort((a, b) => a.rank - b.rank);
     resultList.replaceChildren(...matches.map(({ item }) => item));
-    status.textContent = matches.length ? localization.locationCount(matches.length) : localization.messages.searchEmpty;
+    status.textContent = matches.length
+      ? localization.messages.searchMatches.replace('{count}', () => localization.formatNumber(matches.length))
+      : localization.messages.searchEmpty;
   }
 
   search.addEventListener('input', renderSearch);
@@ -185,36 +277,34 @@ export function createFilterPanel(
     tagSearch.value = '';
     selectedTags.clear();
     matchAny.checked = true;
-    for (const { input } of tagChoices) input.checked = false;
+    syncTagSelection();
     for (const id of sources) enabledSources.add(id);
     for (const input of sourceOptions.querySelectorAll('input')) input.checked = true;
     for (const control of [search, tagSearch, matchAny]) saveControlPreference(control);
     saveSelection(selectedTagsKey, selectedTags);
     saveSelection(disabledSourcesKey, []);
     refineTagChoices();
-    renderChips();
     onFilterChange();
   });
 
   return {
     enabledSources,
-    selectedTags,
-    get matchAnyTag() { return matchAny.checked; },
     selectOnlyTagBranch(id: string) {
       selectedTags.clear();
-      for (const choice of tagChoices) {
-        choice.input.checked = choice.id === id || choice.id.startsWith(`${id}.`);
-        if (choice.input.checked) selectedTags.add(choice.id);
+      for (const tag of tags) {
+        if (tag === id || tag.startsWith(`${id}.`)) selectedTags.add(tag);
       }
-      matchAny.checked = true;
-      saveControlPreference(matchAny);
-      saveSelection(selectedTagsKey, selectedTags);
-      renderChips();
-      onFilterChange();
+      applyTagSelection();
+    },
+    matchesTags(locationTags: string[]) {
+      const match = matchAny.checked ? 'some' : 'every';
+      return activeTagGroups.length === 0 || activeTagGroups[match]((group) =>
+        group.some((id) => locationTags.includes(id)),
+      );
     },
     setLanguage(next: Localization) {
       localization = next;
-      const { messages, publicationTitle, tagLabel } = next;
+      const { messages, publicationTitle } = next;
       document.querySelector('#filter-heading')!.textContent = messages.filters;
       document.querySelector('#location-search-label')!.textContent = messages.searchLocations;
       document.querySelector('#source-filter-heading')!.textContent = messages.filterSources;
@@ -226,18 +316,14 @@ export function createFilterPanel(
       document.querySelector('#tag-match-any-label')!.textContent = messages.tagMatchAny;
       tagSearch.placeholder = messages.searchTags;
       tagSearch.setAttribute('aria-label', messages.searchTags);
-      const collator = new Intl.Collator(document.documentElement.lang);
-      tagChoices = [...tags].sort((a, b) => collator.compare(tagLabel(a), tagLabel(b)))
-        .map((id) => checkbox(id, tagLabel(id), selectedTags, true));
-      tagOptions.replaceChildren(...tagChoices.map(({ label }) => label));
-      sourceOptions.replaceChildren(...sources.map((id) => checkbox(id, publicationTitle(id), enabledSources).label));
+      renderTagTree();
+      sourceOptions.replaceChildren(...sources.map((id) => sourceOption(id, publicationTitle(id))));
       refineTagChoices();
-      renderChips();
       panel.hidden = false;
     },
     setLocations(visibleLocations: SearchLocation[]) {
       locations = visibleLocations;
-      const count = selectedTags.size + sources.length - enabledSources.size;
+      const count = activeTagGroups.length + sources.length - enabledSources.size;
       activeFilterCount.textContent = count ? localization.activeFilterCount(count) : '';
       activeFilterCount.hidden = count === 0;
       renderSearch();

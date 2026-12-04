@@ -30,9 +30,6 @@
     "id": "transport.rail.monorail"
   },
   {
-    "id": "transport.rail.monorail.station"
-  },
-  {
     "id": "transport.rail.freight"
   },
   {
@@ -57,9 +54,6 @@
     "id": "transport.road"
   },
   {
-    "id": "transport.road.taxi"
-  },
-  {
     "id": "transport.air"
   },
   {
@@ -70,9 +64,6 @@
   },
   {
     "id": "transport.space"
-  },
-  {
-    "id": "transport.space.spaceport"
   },
   {
     "id": "entertainment"

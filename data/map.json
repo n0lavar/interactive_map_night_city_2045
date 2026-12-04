@@ -2,8 +2,8 @@
   "id": "night-city-2045-v1",
   "width": 6600,
   "height": 10200,
-  "tileBaseUrl": "map/night-city-2045-v2/",
-  "districtTileBaseUrl": "map/night-city-2045-districts-v1/",
+  "tileBaseUrl": "map/night-city-2045-v7/",
+  "districtTileBaseUrl": "map/night-city-2045-districts-v6/",
   "districtTintExclusions": {
     "Hot Zone crater": [
       [2731,4526], [2733,4468], [2777,4418], [2789,4356], [2844,4285], [2921,4233],

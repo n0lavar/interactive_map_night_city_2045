@@ -2,6 +2,7 @@ import { mkdir, readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import sharp from 'sharp';
 import { recolorDistricts } from './district-artwork.mjs';
+import { validateRoadNetwork } from './validate-road-network.mjs';
 
 const readJson = async (path) => JSON.parse(await readFile(path, 'utf8'));
 const { id: mapId, width, height, tileBaseUrl, districtTileBaseUrl, districtTintExclusions } = await readJson('data/map.json');
@@ -17,7 +18,7 @@ if (new Set(sources).size !== sources.length || !sources.every((source) => sourc
   throw new Error('Publication source IDs must be valid and unique.');
 }
 const {
-  sources: sourceTitles, locations: english, tags: englishTags, districts: englishDistricts,
+  sources: sourceTitles, locations: english, tags: englishTags, districts: englishDistricts, streets: englishStreets,
 } = await readJson('public/locales/en.json');
 const russian = (await readJson('public/locales/ru.json')).locations;
 const tagDefinitions = await readJson('data/tags.json');
@@ -117,6 +118,35 @@ if (transit.mapId !== mapId || !sources.includes(transit.sourceId) ||
 const isRoutePosition = (point) => Array.isArray(point) && point.length === 2 &&
   point.every(Number.isFinite) && point[0] >= 0 && point[0] <= width && point[1] >= 0 && point[1] <= height;
 const transitIdPattern = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
+const streetCatalog = await readJson('data/streets.json');
+if (streetCatalog.mapId !== mapId || !Array.isArray(streetCatalog.streets) || !streetCatalog.streets.length) {
+  throw new Error('Street geometry requires the current map and at least one street.');
+}
+const streetIds = new Set();
+const isStreetPath = (path) => Array.isArray(path) && path.length >= 2 && path.every(isRoutePosition) &&
+  path.slice(1).every(([x, y], index) => x !== path[index][0] || y !== path[index][1]);
+for (const { id, segments, labels, labelPriority = 0 } of streetCatalog.streets) {
+  if (typeof id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) ||
+      streetIds.has(id) || !isNonEmptyText(englishStreets?.[id])) {
+    throw new Error(`Invalid, duplicate, or unnamed street: ${id}`);
+  }
+  if (!Number.isInteger(labelPriority) || labelPriority < 0 || labelPriority > 2) {
+    throw new Error(`Invalid street label priority: ${id}`);
+  }
+  streetIds.add(id);
+  if (!Array.isArray(segments) || !segments.length || segments.some(({ condition, path }) =>
+    !['intact', 'damaged'].includes(condition) || !isStreetPath(path))) {
+    throw new Error(`Invalid street geometry: ${id}`);
+  }
+  if (!Array.isArray(labels) || !labels.length || labels.some(({ path, size }) =>
+    !isStreetPath(path) || !Number.isFinite(size) || size <= 0)) {
+    throw new Error(`Invalid street label placement: ${id}`);
+  }
+}
+if (Object.keys(englishStreets).some((id) => !streetIds.has(id))) {
+  throw new Error('English street names must reference the street catalog.');
+}
+validateRoadNetwork(await readJson('data/road-network.json'), { mapId, isPosition: isRoutePosition, streetIds });
 const bridgeUsage = new Map();
 for (const [id, path] of Object.entries(transit.bridges)) {
   if (!transitIdPattern.test(id) || !Array.isArray(path) || path.length < 2 || !path.every(isRoutePosition)) {

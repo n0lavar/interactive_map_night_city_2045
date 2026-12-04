@@ -11,6 +11,7 @@ type Dictionary<Ui> = {
   sources: Record<string, string>;
   locations: LocationDictionary;
   districts?: DistrictDictionary;
+  streets?: Record<string, string>;
   tags: Record<string, { label: string }>;
 };
 
@@ -46,6 +47,9 @@ export async function loadLocale(locale: Locale) {
     messages: { ...en.ui, ...translation?.ui },
     publicationTitle,
     formatNumber: numberFormat.format,
+    streetName(id: string) {
+      return translation?.streets?.[id] ?? en.streets?.[id] ?? '';
+    },
     districtText(id: string) {
       const localized = translation?.districts?.[id];
       const fallback = en.districts?.[id];

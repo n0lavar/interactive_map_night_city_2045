@@ -263,7 +263,7 @@
   {
     "code": "LE18",
     "tags": [
-      "transport.road.taxi"
+      "transport.road"
     ],
     "security": [
       {
@@ -3120,7 +3120,7 @@
   {
     "code": "SN2",
     "tags": [
-      "transport.road.taxi"
+      "transport.road"
     ],
     "security": [
       {
@@ -6536,7 +6536,7 @@
   {
     "code": "EZ8",
     "tags": [
-      "transport.rail.monorail.station"
+      "transport.rail.monorail"
     ],
     "security": [
       {
@@ -8412,7 +8412,7 @@
   {
     "code": "OU6",
     "tags": [
-      "transport.space.spaceport"
+      "transport.space"
     ],
     "security": [
       {
@@ -8814,73 +8814,73 @@
   {
     "code": "TR39",
     "tags": [
-      "transport.rail.monorail.station"
+      "transport.rail.monorail"
     ]
   },
   {
     "code": "TR40",
     "tags": [
-      "transport.rail.monorail.station"
+      "transport.rail.monorail"
     ]
   },
   {
     "code": "TR41",
     "tags": [
-      "transport.rail.monorail.station"
+      "transport.rail.monorail"
     ]
   },
   {
     "code": "TR42",
     "tags": [
-      "transport.rail.monorail.station"
+      "transport.rail.monorail"
     ]
   },
   {
     "code": "TR43",
     "tags": [
-      "transport.rail.monorail.station"
+      "transport.rail.monorail"
     ]
   },
   {
     "code": "TR44",
     "tags": [
-      "transport.rail.monorail.station"
+      "transport.rail.monorail"
     ]
   },
   {
     "code": "TR45",
     "tags": [
-      "transport.rail.monorail.station"
+      "transport.rail.monorail"
     ]
   },
   {
     "code": "TR46",
     "tags": [
-      "transport.rail.monorail.station"
+      "transport.rail.monorail"
     ]
   },
   {
     "code": "TR47",
     "tags": [
-      "transport.rail.monorail.station"
+      "transport.rail.monorail"
     ]
   },
   {
     "code": "TR48",
     "tags": [
-      "transport.rail.monorail.station"
+      "transport.rail.monorail"
     ]
   },
   {
     "code": "TR49",
     "tags": [
-      "transport.rail.monorail.station"
+      "transport.rail.monorail"
     ]
   },
   {
     "code": "TR50",
     "tags": [
-      "transport.rail.monorail.station"
+      "transport.rail.monorail"
     ]
   },
   {

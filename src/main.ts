@@ -3,6 +3,8 @@ import './styles.css';
 import Feature, { type FeatureLike } from 'ol/Feature.js';
 import OpenLayersMap from 'ol/Map.js';
 import View from 'ol/View.js';
+import ViewHint from 'ol/ViewHint.js';
+import type { Coordinate } from 'ol/coordinate.js';
 import Point from 'ol/geom/Point.js';
 import { defaults as defaultInteractions } from 'ol/interaction/defaults.js';
 import TileLayer from 'ol/layer/Tile.js';
@@ -17,9 +19,11 @@ import { points, sources } from '../data/locations.json';
 import { imageToMap } from './coordinates.js';
 import { createDistrictLayer, districtDetails, type DistrictId } from './districts.js';
 import { createFilterPanel } from './filter-panel.js';
+import { labelOverlapsBounds, overlaps, type Bounds } from './label-collisions.js';
 import { loadLocale, type Locale, type Localization } from './locale.js';
-import { rememberControls, saveControlPreference } from './preferences.js';
+import { readPreference, rememberControls, saveControlPreference, writePreference } from './preferences.js';
 import { securityDetails, type SecurityFields } from './security-details.js';
+import { createStreetLayers } from './streets.js';
 import { resolveTagIcons } from './tag-icons.js';
 import { createTransitLayer } from './transit.js';
 
@@ -69,18 +73,12 @@ function markerLayout(tags: string[]) {
   return { styles, halfWidth: (rowSpan + iconSize) / 2, halfHeight: iconSize / 2 };
 }
 
-type Bounds = { left: number; top: number; right: number; bottom: number };
-
 const labelFont = '600 16px system-ui, sans-serif';
 const labelFill = new Fill({ color: '#fff9e7' });
 const labelOutline = new Stroke({ color: '#101219', width: 3 });
 const labelGap = 6;
 const labelMeasure = document.createElement('canvas').getContext('2d')!;
 labelMeasure.font = labelFont;
-
-function overlaps(a: Bounds, b: Bounds) {
-  return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
-}
 
 function labelLayout(text: string, halfWidth: number, halfHeight: number) {
   const lines = text.split('\n');
@@ -108,12 +106,16 @@ function labelLayout(text: string, halfWidth: number, halfHeight: number) {
 }
 
 type PublicationLocation = { code: string; tags?: string[]; security?: SecurityFields[] };
-const publications = import.meta.glob<PublicationLocation[]>('../data/*.json', {
+const publications = import.meta.glob<PublicationLocation[]>(['../data/*.json', '!../data/road-network.json'], {
   eager: true,
   import: 'default',
 });
-const locationsByReference = new Map<string, PublicationLocation>(sources.flatMap((source) =>
-  publications[`../data/${source}.json`].map((location) => [`${source}:${location.code}`, location] as const),
+const locationsByReference = new Map<string, PublicationLocation & { filterTags: string[] }>(sources.flatMap((source) =>
+  publications[`../data/${source}.json`].map((location) => {
+    const tags = location.tags ?? [];
+    const filterTags = tags.filter((tag) => !tags.some((child) => child.startsWith(`${tag}.`)));
+    return [`${source}:${location.code}`, { ...location, filterTags }] as const;
+  }),
 ));
 const features = points.map(({ x, y, locations }) =>
   new Feature({
@@ -122,22 +124,22 @@ const features = points.map(({ x, y, locations }) =>
   }),
 );
 const filterTags = [...new Set(points.flatMap(({ locations }) =>
-  locations.flatMap((reference) => locationsByReference.get(reference)?.tags ?? []),
+  locations.flatMap((reference) => locationsByReference.get(reference)?.filterTags ?? []),
 ))];
 const visibleLocations = new Map<Feature<Point>, string[]>();
 const source = new VectorSource<Feature<Point>>();
 const markerLayer = new VectorLayer({ source, style: (feature) => feature.get('marker').styles });
 const labelCandidates = new Map<FeatureLike, ReturnType<typeof labelLayout>>();
-let placedLabels = new Map<FeatureLike, { bounds: Bounds; style: Style }>();
+type PlacedLabel = { coordinate: Coordinate; bounds: Bounds; style: Style };
+let placedLabels = new Map<FeatureLike, PlacedLabel>();
 let lastLabelView = '';
 const labelLayer = new VectorLayer({
   source,
   style: (feature) => placedLabels.get(feature)?.style,
-  updateWhileAnimating: true,
-  updateWhileInteracting: true,
 });
 const districts = createDistrictLayer();
 const transitLayer = createTransitLayer();
+const streets = createStreetLayers();
 const view = new View({
   projection,
   extent,
@@ -149,37 +151,45 @@ const map = new OpenLayersMap({
   target: 'map',
   controls: [],
   interactions: defaultInteractions({ onFocusOnly: false }),
-  layers: [new TileLayer({ source: tiles }), districtArtworkLayer, districts.layer, transitLayer, markerLayer, labelLayer],
+  layers: [
+    new TileLayer({ source: tiles }), districtArtworkLayer, districts.layer, transitLayer,
+    streets.geometry, streets.selection, streets.names, markerLayer, labelLayer,
+  ],
   view,
 });
 
 map.on('precompose', ({ frameState }) => {
-  if (!frameState || !labelCandidates.size) return;
+  if (!frameState) return;
+  // Keep the current label batches until the pan or zoom has settled.
+  if (frameState.viewHints[ViewHint.ANIMATING] || frameState.viewHints[ViewHint.INTERACTING]) return;
 
-  const { coordinateToPixelTransform, size: [width, height] } = frameState;
-  const viewKey = [width, height, ...coordinateToPixelTransform].join(',');
+  const { coordinateToPixelTransform, size: [width, height], viewState } = frameState;
+  const viewKey = [width, height, streets.names.getVisible(), ...coordinateToPixelTransform].join(',');
   if (viewKey === lastLabelView) return;
   lastLabelView = viewKey;
 
   const viewport = { left: 0, top: 0, right: width, bottom: height };
+  const streetLabels = streets.placeNames(coordinateToPixelTransform, viewState.resolution, viewport);
   const markers = [];
   for (const feature of visibleLocations.keys()) {
-    const [x, y] = apply(coordinateToPixelTransform, feature.getGeometry()!.getCoordinates());
+    const coordinate = feature.getGeometry()!.getCoordinates();
+    const [x, y] = apply(coordinateToPixelTransform, coordinate.slice());
     const { halfWidth, halfHeight } = feature.get('marker');
     const bounds = { left: x - halfWidth, top: y - halfHeight, right: x + halfWidth, bottom: y + halfHeight };
-    if (overlaps(viewport, bounds)) markers.push({ feature, x, y, bounds });
+    if (overlaps(viewport, bounds)) markers.push({ feature, coordinate, x, y, bounds });
   }
 
   const occupied = markers.map(({ bounds }) => bounds);
-  const next = new Map<FeatureLike, { bounds: Bounds; style: Style }>();
-  for (const { feature, x, y } of markers) {
+  const next = new Map<FeatureLike, PlacedLabel>();
+  for (const { feature, coordinate, x, y } of markers) {
     for (const { bounds, style } of labelCandidates.get(feature) ?? []) {
       const candidate = { left: x + bounds.left, top: y + bounds.top, right: x + bounds.right, bottom: y + bounds.bottom };
       if (candidate.left < 0 || candidate.top < 0 || candidate.right > width || candidate.bottom > height) continue;
       if (occupied.some((bounds) => overlaps(bounds, candidate))) continue;
+      if (streetLabels.some((streetLabel) => labelOverlapsBounds(streetLabel, candidate))) continue;
 
       occupied.push(candidate);
-      next.set(feature, { bounds: candidate, style });
+      next.set(feature, { coordinate, bounds, style });
       break;
     }
   }
@@ -205,6 +215,7 @@ const closeButton = document.querySelector<HTMLButtonElement>('#close-details')!
 const mapView = document.querySelector<HTMLDetailsElement>('#map-view')!;
 const showLocations = document.querySelector<HTMLInputElement>('#show-locations')!;
 const showDistricts = document.querySelector<HTMLInputElement>('#show-districts')!;
+const showStreetNames = document.querySelector<HTMLInputElement>('#show-street-names')!;
 const showTransit = document.querySelector<HTMLInputElement>('#show-transit')!;
 const showTransitStops = document.querySelector<HTMLButtonElement>('#show-transit-stops')!;
 const showGmInformation = document.querySelector<HTMLInputElement>('#show-gm-information')!;
@@ -215,13 +226,13 @@ let localization: Localization | undefined;
 let selected: Feature<Point> | undefined;
 let selectedReference: string | undefined;
 let selectedDistrict: DistrictId | undefined;
-const filterPanel = createFilterPanel(sources, filterTags, iconUrls, applyFilters);
+let selectedStreet: string | undefined;
+const searchStreets = streets.streetIds.map((id) => ({ id, select: () => focusStreet(id) }));
+const filterPanel = createFilterPanel(sources, filterTags, iconUrls, searchStreets, applyFilters);
 
 function applyFilters() {
   if (!localization) return;
-  const { enabledSources, selectedTags, matchAnyTag } = filterPanel;
-  const requiredTags = [...selectedTags];
-  const matchTags = matchAnyTag ? 'some' : 'every';
+  const { enabledSources, matchesTags } = filterPanel;
   const searchLocations = [];
   const { locationText, locationCount } = localization;
 
@@ -235,7 +246,7 @@ function applyFilters() {
     const locations: string[] = feature.get('locations');
     const visible = locations.filter((reference) =>
       enabledSources.has(reference.split(':')[0]) &&
-      (requiredTags.length === 0 || requiredTags[matchTags]((tag) => locationsByReference.get(reference)?.tags?.includes(tag))),
+      matchesTags(locationsByReference.get(reference)?.filterTags ?? []),
     );
     if (!visible.length) continue;
 
@@ -246,12 +257,7 @@ function applyFilters() {
     labelCandidates.set(feature, labelLayout([...names].join('\n'), layout.halfWidth, layout.halfHeight));
     for (const reference of visible) {
       searchLocations.push({ reference, select: () => {
-        selected = feature;
-        selectedReference = reference;
-        selectedDistrict = undefined;
-        view.animate({ center: feature.getGeometry()!.getCoordinates(), duration: 250 });
-        showSelection();
-        detailsPanel.scrollTop = 0;
+        focusLocation(feature, reference);
         closeButton.focus();
       } });
     }
@@ -326,7 +332,43 @@ function closeDetails() {
   selected = undefined;
   selectedReference = undefined;
   selectedDistrict = undefined;
+  clearStreetSelection();
   showSelection();
+}
+
+function clearStreetSelection() {
+  if (!selectedStreet) return;
+  selectedStreet = undefined;
+  streets.select();
+}
+
+function selectLocation(feature: Feature<Point>, reference?: string) {
+  clearStreetSelection();
+  selected = feature;
+  selectedReference = reference;
+  selectedDistrict = undefined;
+  showSelection();
+  detailsPanel.scrollTop = 0;
+}
+
+function focusLocation(feature: Feature<Point>, reference?: string) {
+  selectLocation(feature, reference);
+  const locationResolution = 1;
+  view.cancelAnimations();
+  view.animate({
+    center: feature.getGeometry()!.getCoordinates(),
+    resolution: Math.min(view.getResolution() ?? locationResolution, locationResolution),
+    duration: 250,
+  });
+}
+
+function focusStreet(id: string) {
+  closeDetails();
+  const streetExtent = streets.select(id);
+  if (!streetExtent) return;
+
+  selectedStreet = id;
+  view.fit(streetExtent, { padding: [64, 64, 64, 64], minResolution: 1, duration: 250 });
 }
 
 async function setLanguage(locale: Locale) {
@@ -350,6 +392,8 @@ async function setLanguage(locale: Locale) {
   document.querySelector('#view-heading')!.textContent = text.viewMenu;
   document.querySelector('#show-locations-label')!.textContent = text.viewLocations;
   document.querySelector('#show-districts-label')!.textContent = text.viewDistricts;
+  document.querySelector('#show-street-names-label')!.textContent = text.viewStreetNames;
+  streets.setNames(next.streetName);
   document.querySelector('#show-transit-label')!.textContent = text.viewTransit;
   showTransitStops.textContent = text.viewTransitStops;
   document.querySelector('#show-gm-information-label')!.textContent = text.viewGmInformation;
@@ -374,8 +418,24 @@ closeButton.addEventListener('click', () => {
   closeDetails();
   mapRegion.focus();
 });
-document.addEventListener('keydown', ({ key, target }) => {
-  if (key === 'Escape' && (selected || selectedDistrict) &&
+const streetGeometryPreference = 'night-city-control:show-street-geometry';
+streets.setGeometryVisible(readPreference(streetGeometryPreference) === 'true');
+document.addEventListener('keydown', (event) => {
+  const { key, target } = event;
+  if (key === '0') {
+    if (event.defaultPrevented || event.repeat || event.isComposing ||
+        event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (target instanceof HTMLElement && (target.isContentEditable || target.closest('input, textarea, select'))) return;
+
+    const visible = !streets.geometry.getVisible();
+    streets.setGeometryVisible(visible);
+    writePreference(streetGeometryPreference, String(visible));
+    event.preventDefault();
+    return;
+  }
+  if (key !== 'Escape') return;
+  clearStreetSelection();
+  if ((selected || selectedDistrict) &&
       !(target instanceof Element && target.closest('.map-menus'))) {
     closeDetails();
     mapRegion.focus();
@@ -384,6 +444,8 @@ document.addEventListener('keydown', ({ key, target }) => {
 language.addEventListener('change', updateLanguage);
 showLocations.addEventListener('change', applyFilters);
 showGmInformation.addEventListener('change', showSelection);
+streets.names.setVisible(showStreetNames.checked);
+showStreetNames.addEventListener('change', () => streets.names.setVisible(showStreetNames.checked));
 transitLayer.setVisible(showTransit.checked);
 showTransit.addEventListener('change', () => transitLayer.setVisible(showTransit.checked));
 showTransitStops.addEventListener('click', () => {
@@ -399,19 +461,28 @@ showDistricts.addEventListener('change', () => {
   if (!showDistricts.checked && selectedDistrict) closeDetails();
 });
 map.on('click', ({ pixel }) => {
-  const [x, y] = pixel;
   // Offset labels can extend beyond OpenLayers' hit buffer around their point geometry.
-  const label = [...placedLabels].find(([, { bounds }]) =>
-    x >= bounds.left && x <= bounds.right && y >= bounds.top && y <= bounds.bottom,
-  );
+  const label = [...placedLabels].find(([, { coordinate, bounds }]) => {
+    const [anchorX, anchorY] = map.getPixelFromCoordinate(coordinate);
+    const x = pixel[0] - anchorX;
+    const y = pixel[1] - anchorY;
+    return x >= bounds.left && x <= bounds.right && y >= bounds.top && y <= bounds.bottom;
+  });
   // Both the label placements and the marker layer use the same point features.
   const hit = (label?.[0] ?? map.forEachFeatureAtPixel(pixel, (feature) => feature, {
     layerFilter: (layer) => layer === markerLayer,
     hitTolerance: 6,
   })) as Feature<Point> | undefined;
-  selected = hit && visibleLocations.has(hit) ? hit : undefined;
+  if (hit && visibleLocations.has(hit)) {
+    if (label) focusLocation(hit);
+    else selectLocation(hit);
+    return;
+  }
+
+  clearStreetSelection();
+  selected = undefined;
   selectedReference = undefined;
-  selectedDistrict = !selected && showDistricts.checked
+  selectedDistrict = showDistricts.checked
     ? map.forEachFeatureAtPixel<DistrictId>(pixel, (feature) => feature.get('districtId'), {
       layerFilter: (layer) => layer === districts.layer,
     })

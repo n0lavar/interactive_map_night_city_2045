@@ -40,21 +40,18 @@
                 <ul id="search-list" class="search-list"></ul>
               </div>
             </div>
-            <div class="map-menu-group">
-              <details id="tag-filters" class="filter-options">
-                <summary id="tag-filter-heading"></summary>
-                <div class="filter-options-body">
-                  <fieldset id="tag-match" class="tag-match">
-                    <legend id="tag-match-label"></legend>
-                    <label><input id="tag-match-any" type="radio" name="tag-match" checked /> <span id="tag-match-any-label"></span></label>
-                    <label><input id="tag-match-all" type="radio" name="tag-match" /> <span id="tag-match-all-label"></span></label>
-                  </fieldset>
-                  <input id="tag-search" type="search" autocomplete="off" />
-                  <div id="tag-options" class="filter-choices"></div>
-                </div>
-              </details>
-              <div id="selected-tags" class="selected-tags" hidden></div>
-            </div>
+            <details id="tag-filters" class="filter-options map-menu-group">
+              <summary id="tag-filter-heading"></summary>
+              <div class="filter-options-body">
+                <fieldset id="tag-match" class="tag-match">
+                  <legend id="tag-match-label"></legend>
+                  <label><input id="tag-match-any" type="radio" name="tag-match" checked /> <span id="tag-match-any-label"></span></label>
+                  <label><input id="tag-match-all" type="radio" name="tag-match" /> <span id="tag-match-all-label"></span></label>
+                </fieldset>
+                <input id="tag-search" type="search" autocomplete="off" />
+                <ul id="tag-options" class="filter-choices tag-tree" aria-labelledby="tag-filter-heading"></ul>
+              </div>
+            </details>
             <details id="source-filters" class="filter-options map-menu-group">
               <summary id="source-filter-heading"></summary>
               <div id="source-options" class="filter-choices filter-options-body"></div>
@@ -70,6 +67,7 @@
             <div class="map-menu-group">
               <label><input id="show-locations" type="checkbox" checked /> <span id="show-locations-label"></span></label>
               <label><input id="show-districts" type="checkbox" /> <span id="show-districts-label"></span></label>
+              <label><input id="show-street-names" type="checkbox" checked /> <span id="show-street-names-label"></span></label>
               <div class="transit-controls">
                 <label><input id="show-transit" type="checkbox" /> <span id="show-transit-label"></span></label>
                 <button id="show-transit-stops" type="button"></button>
