@@ -70,6 +70,8 @@ export type TransitConnection = {
   path: Position[];
 };
 
+export const executiveMonorail = 'executive-monorail';
+
 function buildTransitGeometry() {
   const stations = new Map<string, Position>();
   for (const { x, y, locations } of points) {
@@ -97,7 +99,7 @@ function buildTransitGeometry() {
           : crossing;
       });
       const geometry = interpolate(anchors);
-      if (id.startsWith('ncart-')) {
+      if (id.startsWith('ncart-') || id === executiveMonorail) {
         let previous: { reference: string; index: number } | undefined;
         for (const vertex of path) {
           if (typeof vertex !== 'string') continue;

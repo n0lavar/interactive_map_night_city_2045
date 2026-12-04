@@ -12,6 +12,7 @@ import { imageToMap } from './coordinates.js';
 import type { Localization } from './locale.js';
 import { readPreference, writePreference } from './preferences.js';
 import type { RouteStop, TaxiService, TravelMode, Trip } from './routing.js';
+import { executiveMonorail } from './transit.js';
 
 type Endpoint = { position: number[]; reference?: string };
 const travelModes: TravelMode[] = ['walk', 'car', 'taxi', 'transit'];
@@ -87,6 +88,9 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
   const menu = document.querySelector<HTMLDetailsElement>('#gps')!;
   const status = get('status');
   const modes = get<HTMLSelectElement>('mode');
+  const monorail = get<HTMLInputElement>('monorail');
+  const monorailOption = monorail.closest('label')!;
+  monorail.checked = false;
   const taxis = get<HTMLSelectElement>('taxi');
   const options = menu.querySelector<HTMLElement>('.gps-options')!;
   const taxiOptions = menu.querySelector<HTMLElement>('.gps-taxis')!;
@@ -188,19 +192,20 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
     const lineNames: Record<string, string> = {
       'ncart-red': messages.gpsRedLine, 'ncart-green': messages.gpsGreenLine,
       'ncart-blue': messages.gpsBlueLine, 'ncart-orange': messages.gpsOrangeLine,
+      [executiveMonorail]: messages.gpsExecutiveMonorail,
     };
     reset.hidden = !fields.some(({ input }) => input.value);
     fields.forEach(({ clear, input }) => { clear.disabled = !input.value; });
     status.textContent = picking !== undefined ? messages.gpsPickHint :
       state === 'loading' ? messages.gpsLoading : state === 'error' ? messages.gpsError :
         state === 'same' ? messages.gpsSame : state === 'ready' && !trips.length ? messages.gpsUnavailable : '';
-    status.hidden = !status.textContent;
 
     const availableModes = travelModes.filter((mode) => trips.some((trip) => trip.mode === mode));
     options.hidden = availableModes.length === 0;
     if (availableModes.length && (!chosenMode || !availableModes.includes(chosenMode))) chosenMode = availableModes[0];
     modes.replaceChildren(...availableModes.map((mode) => new Option(modeNames[mode], mode)));
     if (chosenMode) modes.value = chosenMode;
+    monorailOption.hidden = chosenMode !== 'transit';
     const availableTaxis = chosenMode === 'taxi'
       ? trips.filter((trip) => trip.taxi).sort((a, b) => a.fare! - b.fare! || a.minutes - b.minutes)
       : [];
@@ -210,7 +215,16 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
     if (!availableTaxis.some((trip) => trip.taxi === chosenTaxi)) chosenTaxi = availableTaxis[0]?.taxi;
     if (chosenTaxi && availableTaxis.length) taxis.value = chosenTaxi;
 
-    const trip = trips.find((trip) => trip.mode === chosenMode && (trip.mode !== 'taxi' || trip.taxi === chosenTaxi));
+    const monorailTrip = chosenMode === 'transit' && monorail.checked && trips.find((trip) => trip.requiresMonorail);
+    const trip = monorailTrip || trips.find((trip) => !trip.requiresMonorail &&
+      trip.mode === chosenMode && (trip.mode !== 'taxi' || trip.taxi === chosenTaxi));
+    if (!status.textContent && chosenMode === 'transit' && !trip && availableModes.includes('transit')) {
+      status.textContent = messages.gpsMonorailRequired;
+    }
+    status.hidden = !status.textContent;
+    get('total').hidden = !trip;
+    get('legs').hidden = !trip;
+    transitStops.hidden = trip?.mode !== 'transit';
     if (trip) {
       get('total').textContent = `${interpolate(messages.gpsEstimate, formatDuration(trip.minutes))}${trip.fare !== undefined ? ` · ${fare(trip.fare)}` : ''}`;
       const legs = trip.legs.map((leg) => {
@@ -227,7 +241,6 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
         legs.splice(pickup, 0, wait);
       }
       get('legs').replaceChildren(...legs);
-      transitStops.hidden = trip.mode !== 'transit';
       get('stop-list').replaceChildren(...trip.stops.filter((stop) => stop.reference).map((stop) => {
         const item = document.createElement('li');
         const name = routeStopName(stop);
@@ -263,7 +276,7 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
     }
     state = 'loading';
     render();
-    void import('./routing.js').then(({ planTrip }) => planTrip(from.position, to.position)).then((result) => {
+    void import('./routing.js').then(({ planTrip }) => planTrip(from.position, to.position, true)).then((result) => {
       if (turn !== request) return;
       trips = result;
       state = 'ready';
@@ -354,6 +367,7 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
     chosenMode = modes.value as TravelMode;
     render(true);
   });
+  monorail.addEventListener('change', () => render(true));
   taxis.addEventListener('change', () => {
     chosenTaxi = taxis.value as TaxiService;
     render(true);
@@ -399,6 +413,7 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
       get('from-label').textContent = messages.gpsFrom;
       get('to-label').textContent = messages.gpsTo;
       get('mode-label').textContent = messages.gpsMode;
+      get('monorail-label').textContent = messages.gpsMonorailAccess;
       get('taxi-label').textContent = messages.gpsTaxiService;
       get('stops-label').textContent = messages.gpsStops;
       reset.textContent = messages.gpsReset;

@@ -22,6 +22,7 @@ import { createFilterPanel } from './filter-panel.js';
 import { createGpsPanel } from './gps-panel.js';
 import { labelOverlapsBounds, overlaps, type Bounds } from './label-collisions.js';
 import { loadLocale, type Locale, type Localization } from './locale.js';
+import { fitMapMenus } from './map-menu-layout.js';
 import { readPreference, rememberControls, saveControlPreference, writePreference } from './preferences.js';
 import { securityDetails, type SecurityFields } from './security-details.js';
 import { createStreetLayers } from './streets.js';
@@ -226,6 +227,7 @@ let showRoadGeometry = readPreference(streetGeometryPreference) === 'true';
 let gpsActive = false;
 
 rememberControls(document.body);
+fitMapMenus(document.querySelector<HTMLElement>('.map-menus')!);
 startup.hidden = true;
 let localization: Localization | undefined;
 let selected: Feature<Point> | undefined;
@@ -255,11 +257,11 @@ function showGpsRoute(active: boolean, fit: boolean) {
   if (!active || !fit) return;
   const route = gps.layer.getSource()!.getExtent();
   if (!route) return;
-  const menus = gps.menu.parentElement!.getBoundingClientRect();
+  const menuBounds = gps.menu.getBoundingClientRect();
   const mapBounds = mapRegion.getBoundingClientRect();
   const padding = mapBounds.width >= 760
-    ? [35, 38, 48, menus.right - mapBounds.left + 24]
-    : [Math.min(mapBounds.height * 0.58, menus.bottom - mapBounds.top + 18), 22, 45, 22];
+    ? [35, 38, 48, menuBounds.right - mapBounds.left + 24]
+    : [Math.min(mapBounds.height * 0.58, menuBounds.bottom - mapBounds.top + 18), 22, 45, 22];
   view.cancelAnimations();
   view.fit(route, { padding, minResolution: 1, duration: 250 });
 }

@@ -118,17 +118,17 @@ button:hover, select:hover { border-color: var(--accent); }
 .map-menus {
   position: absolute;
   top: 12px;
+  bottom: calc(var(--map-bottom) + var(--badge-space) + 48px);
   left: clamp(12px, 3vw, 36px);
   display: flex;
   flex-direction: column;
   gap: 6px;
   width: min(21rem, calc(100% - 24px));
-  max-height: calc(100% - 72px - var(--badge-space));
   pointer-events: none;
 }
 
 .map-menu {
-  min-height: 44px;
+  flex: none;
   overflow-y: auto;
   overscroll-behavior: contain;
   pointer-events: auto;
@@ -138,6 +138,10 @@ button:hover, select:hover { border-color: var(--accent); }
   box-shadow: 0 6px 22px #0006;
 }
 
+.map-menu[open] {
+  max-height: var(--menu-height, none);
+}
+
 .map-menu summary {
   padding: 12px;
   font-size: 0.875rem;
@@ -145,13 +149,32 @@ button:hover, select:hover { border-color: var(--accent); }
   cursor: pointer;
 }
 
+.map-menu > summary {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--control-surface);
+}
+
+@supports selector(details::details-content) {
+  .map-menu[open] {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .map-menu[open] > summary { flex: none; }
+
+  .map-menu[open]::details-content {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
 .map-menu summary::marker { color: var(--accent); }
 #active-filter-count { margin-inline-start: 8px; color: var(--accent); }
 
-#map-view { flex-shrink: 0; }
-#map-view .filter-choices { max-height: min(22rem, 55dvh); }
-
-#gps[open] { max-height: min(37rem, 54dvh); }
 .gps-body { gap: 10px; }
 .gps-body [hidden] { display: none; }
 .gps-endpoint, .gps-options, .gps-taxis { display: grid; gap: 5px; min-width: 0; }
@@ -163,6 +186,8 @@ button:hover, select:hover { border-color: var(--accent); }
 .gps-input-row button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
 .gps-picking { cursor: crosshair; }
 .gps-options select { width: 100%; }
+.gps-monorail { display: flex; align-items: center; gap: 8px; min-height: 36px; cursor: pointer; }
+.gps-monorail input { margin: 0; accent-color: var(--accent); }
 #gps-total { margin: 5px 0 0; color: var(--accent); font-weight: 650; }
 #gps-legs, #gps-stop-list { margin: 4px 0; padding-inline-start: 22px; }
 #gps-legs li, #gps-stop-list li { padding-block: 2px; }
@@ -204,6 +229,7 @@ button:hover, select:hover { border-color: var(--accent); }
 
 #reset-filters {
   position: absolute;
+  z-index: 2;
   inset-block-start: 6px;
   inset-inline-end: 12px;
 }
@@ -246,13 +272,6 @@ button:hover, select:hover { border-color: var(--accent); }
 .tag-match label { display: flex; align-items: center; gap: 8px; min-height: 32px; cursor: pointer; }
 .tag-match input { margin: 0; accent-color: var(--accent); }
 
-.filter-choices, .search-list {
-  max-height: 12rem;
-  max-height: min(12rem, 28dvh);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
 .filter-options-body > input { margin-bottom: 6px; }
 
 .filter-choices label {
@@ -269,11 +288,7 @@ button:hover, select:hover { border-color: var(--accent); }
 
 .tag-tree, .tag-tree ul { margin: 0; padding: 0; list-style: none; }
 
-.tag-tree {
-  max-height: 24rem;
-  max-height: min(24rem, 56dvh);
-  overflow-wrap: anywhere;
-}
+.tag-tree { overflow-wrap: anywhere; }
 
 .tag-tree ul {
   margin-inline-start: 8px;

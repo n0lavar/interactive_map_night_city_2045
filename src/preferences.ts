@@ -14,8 +14,8 @@ export function writePreference(key: string, value: string) {
   }
 }
 
-const searchControl = 'input[type="search"][id]:not([data-no-preference])';
-const controls = `details[id], select[id], input[type="checkbox"][id], input[type="radio"][id][name], ${searchControl}`;
+const searchControl = 'input[type="search"][id]';
+const controls = `:is(details[id], select[id], input[type="checkbox"][id], input[type="radio"][id][name], ${searchControl}):not([data-no-preference])`;
 type Control = HTMLDetailsElement | HTMLSelectElement | HTMLInputElement;
 
 function controlKey(control: Control) {
@@ -54,8 +54,8 @@ export function rememberControls(container: HTMLElement) {
     if (target instanceof HTMLElement && target.matches(controls)) saveControlPreference(target as Control);
   };
   container.addEventListener('change', save);
-  container.addEventListener('input', ({ target }) => {
-    if (target instanceof HTMLInputElement && target.matches(searchControl)) saveControlPreference(target);
+  container.addEventListener('input', (event) => {
+    if (event.target instanceof HTMLInputElement && event.target.matches(searchControl)) save(event);
   });
   container.addEventListener('toggle', save, true);
 }
