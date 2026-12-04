@@ -213,7 +213,6 @@ function makeTrip(mode: TravelMode, legs: RouteLeg[], stops: RouteStop[], option
 
 const tygerDistricts = new Set(['Kabuki', 'Watson Development', 'Old Japantown']);
 const airport = 'night_city_2045:OU3';
-const aerocabPads = ['night_city_2045:KB13', 'night_city_2045:NW1'];
 
 function addTaxis(trips: Trip[], road: RouteLeg, legs: RouteLeg[], stops: RouteStop[], from: Position, to: Position) {
   const start = districtAt(road.path[0]) ?? districtAt(from);
@@ -232,24 +231,21 @@ function addTaxis(trips: Trip[], road: RouteLeg, legs: RouteLeg[], stops: RouteS
 }
 
 function addAirTaxis(trips: Trip[], from: Position, to: Position, stops: RouteStop[]) {
-  const at = (position: Position, ref: string) => {
-    const point = references.get(ref);
-    return point && samePosition(position, point);
-  };
-  const airportTrip = at(from, airport) || at(to, airport);
+  const airportPosition = references.get(airport);
+  const atAirport = (position: Position) => airportPosition && samePosition(position, airportPosition);
   const path = [from, to];
-  const count = Math.max(1, [...districtDistances(path).keys()].filter(Boolean).length);
+  const airportTrip = path.some(atAirport);
+  const serves = (minimumSecurity: number) => path.every((position) =>
+    atAirport(position) || (districtAt(position)?.security ?? 0) >= minimumSecurity);
+  const billedDistricts = [...districtDistances(path)].filter(([district]) => district);
   const air: RouteLeg = { mode: 'air', path, minutes: estimate(path, 'air') };
-  const aerocabPickup = at(from, airport) || (districtAt(from)?.security ?? 0) >= 5;
-  const aerocabDropoff = at(to, airport) ||
-    ((districtAt(to)?.security ?? 0) >= 5 && aerocabPads.some((ref) => at(to, ref)));
-  if (aerocabPickup && aerocabDropoff) {
-    const fare = airportTrip ? 100 : Math.max(100, 50 * count);
+  if (serves(5)) {
+    const districtPixels = billedDistricts.reduce((total, [, pixels]) => total + pixels, 0);
+    const fare = airportTrip ? 100 : Math.max(100, Math.ceil(50 * districtPixels / referenceDistrictSpan));
     trips.push(makeTrip('taxi', [air], stops, { taxi: 'aerocab', fare, wait: 5 }));
   }
-  const servesRedCab = (position: Position) => at(position, airport) || (districtAt(position)?.security ?? 0) >= 6;
-  if (servesRedCab(from) && servesRedCab(to)) {
-    const fare = airportTrip ? 50 : Math.max(50, 20 * count);
+  if (serves(6)) {
+    const fare = airportTrip ? 50 : Math.max(50, 20 * billedDistricts.length);
     trips.push(makeTrip('taxi', [air], stops, { taxi: 'redCabAir', fare, wait: 5 }));
   }
 }

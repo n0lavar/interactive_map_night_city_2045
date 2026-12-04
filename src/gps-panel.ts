@@ -1,20 +1,87 @@
 import Feature from 'ol/Feature.js';
 import LineString from 'ol/geom/LineString.js';
+import MultiPoint from 'ol/geom/MultiPoint.js';
 import Point from 'ol/geom/Point.js';
 import VectorLayer from 'ol/layer/Vector.js';
 import VectorSource from 'ol/source/Vector.js';
-import { Circle, Fill, Stroke, Style, Text } from 'ol/style.js';
+import { Circle, Fill, RegularShape, Stroke, Style, Text } from 'ol/style.js';
+import type { StyleFunction } from 'ol/style/Style.js';
 import { points } from '../data/locations.json';
+import { height, id as mapId, width } from '../data/map.json';
 import { imageToMap } from './coordinates.js';
 import type { Localization } from './locale.js';
+import { readPreference, writePreference } from './preferences.js';
 import type { RouteStop, TaxiService, TravelMode, Trip } from './routing.js';
 
 type Endpoint = { position: number[]; reference?: string };
 const travelModes: TravelMode[] = ['walk', 'car', 'taxi', 'transit'];
 const references = points.flatMap(({ x, y, locations }) =>
   locations.map((reference): Endpoint & { reference: string } => ({ reference, position: [x, y] })));
+const endpointPreference = `night-city-gps-endpoints:${mapId}`;
 const get = <T extends HTMLElement>(id: string) => document.querySelector<T>(`#gps-${id}`)!;
 const interpolate = (template: string, value: string) => template.replace('{value}', () => value);
+const routeOutline = '#111319';
+const taxiColors: Record<TaxiService, string> = {
+  combatCab: '#ff8c00',
+  pedicab: '#adff2f',
+  tygerCab: '#ff1493',
+  tygerShuttle: '#ff1493',
+  redCab: '#ff0000',
+  redCabAir: '#ff0000',
+  aerocab: '#00ffff',
+};
+
+function airRouteStyle(line: LineString, styles: Style[], color: string): StyleFunction {
+  const [startX, startY] = line.getFirstCoordinate();
+  const [endX, endY] = line.getLastCoordinate();
+  const distance = line.getLength();
+  const positions = new MultiPoint([]);
+  const withArrows = [...styles, new Style({
+    geometry: positions,
+    image: new RegularShape({
+      points: 3,
+      radius: 7,
+      rotation: Math.atan2(endX - startX, endY - startY),
+      fill: new Fill({ color }),
+      stroke: new Stroke({ color: routeOutline, width: 2 }),
+    }),
+    zIndex: 2,
+  })];
+  let previousCount = 0;
+
+  return (_feature, resolution) => {
+    const screenLength = distance / resolution;
+    if (screenLength < 28) return styles;
+    const count = Math.max(1, Math.floor(screenLength / 64));
+    if (count !== previousCount) {
+      positions.setCoordinates(Array.from({ length: count }, (_, index) => line.getCoordinateAt((index + 0.5) / count)));
+      previousCount = count;
+    }
+    return withArrows;
+  };
+}
+
+function readEndpoints(): (Endpoint | undefined)[] {
+  const saved = readPreference(endpointPreference);
+  if (saved === null) return [];
+  try {
+    const values: unknown = JSON.parse(saved);
+    if (!Array.isArray(values)) return [];
+    return values.slice(0, 2).map((value: unknown) => {
+      if (!value || typeof value !== 'object') return;
+      const { reference, position } = value as Partial<Endpoint>;
+      const location = references.find((endpoint) => endpoint.reference === reference);
+      if (location) return location;
+      if (!Array.isArray(position) || position.length !== 2) return;
+      const [x, y] = position;
+      if (Number.isFinite(x) && Number.isFinite(y) && x >= 0 && x < width && y >= 0 && y < height) {
+        return { position: [x, y] };
+      }
+    });
+  } catch {
+    return [];
+  }
+}
 
 export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) => void) {
   const menu = document.querySelector<HTMLDetailsElement>('#gps')!;
@@ -28,12 +95,13 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
   const map = document.querySelector<HTMLElement>('#map')!;
   const source = new VectorSource<Feature<LineString | Point>>();
   const layer = new VectorLayer({ source });
-  const fields = ['from', 'to'].map((key) => ({
+  const saved = readEndpoints();
+  const fields = ['from', 'to'].map((key, index) => ({
     input: get<HTMLInputElement>(key),
     pick: get<HTMLButtonElement>(`pick-${key}`),
     clear: get<HTMLButtonElement>(`clear-${key}`),
     results: get<HTMLUListElement>(`${key}-results`),
-    endpoint: undefined as Endpoint | undefined,
+    endpoint: saved[index],
   }));
 
   let localization: Localization | undefined;
@@ -65,14 +133,18 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
   function draw(trip: Trip | undefined) {
     source.clear(true);
     if (!trip) return;
+    const taxiColor = trip.taxi && taxiColors[trip.taxi];
     for (const leg of trip.legs) {
-      const feature = new Feature(new LineString(leg.path.map(([x, y]) => imageToMap(x, y))));
-      const color = leg.color ?? (leg.mode === 'walk' ? '#ff66c4' : leg.mode === 'air' ? '#edb3ff' : '#48e1ff');
-      const lineDash = leg.mode === 'walk' ? [5, 5] : leg.mode === 'air' ? [12, 5] : undefined;
-      feature.setStyle([
-        new Style({ stroke: new Stroke({ color: '#111319', width: 8 }), zIndex: 0 }),
+      const line = new LineString(leg.path.map(([x, y]) => imageToMap(x, y)));
+      const feature = new Feature(line);
+      const air = leg.mode === 'air';
+      const color = leg.color ?? (leg.mode === 'walk' ? '#00ff7f' : taxiColor ?? (air ? '#00bfff' : '#6a5acd'));
+      const lineDash = leg.mode === 'walk' ? [5, 5] : air ? [12, 5] : undefined;
+      const styles = [
+        new Style({ stroke: new Stroke({ color: routeOutline, width: 8, lineDash: air ? lineDash : undefined }), zIndex: 0 }),
         new Style({ stroke: new Stroke({ color, width: 5, lineDash }), zIndex: 1 }),
-      ]);
+      ];
+      feature.setStyle(air ? airRouteStyle(line, styles, color) : styles);
       source.addFeature(feature);
     }
 
@@ -174,10 +246,11 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
     map.classList.toggle('gps-picking', index !== undefined);
   }
 
-  function update() {
+  function update(save = true) {
     const turn = ++request;
     trips = [];
     const [from, to] = fields.map(({ endpoint }) => endpoint);
+    if (save) writePreference(endpointPreference, JSON.stringify([from, to]));
     if (!from || !to) {
       state = 'idle';
       render();
@@ -319,6 +392,7 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
       return true;
     },
     setLanguage(next: Localization) {
+      const initial = !localization;
       localization = next;
       const { messages, locationText } = next;
       get('heading').textContent = messages.gpsHeading;
@@ -346,7 +420,8 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
         clear.title = clearLabel;
       });
       closeResults();
-      render();
+      if (initial) update(false);
+      else render();
     },
   };
 }
