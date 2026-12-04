@@ -351,7 +351,7 @@ function selectLocation(feature: Feature<Point>, reference?: string) {
   detailsPanel.scrollTop = 0;
 }
 
-function focusLocation(feature: Feature<Point>, reference?: string) {
+function focusLocation(feature: Feature<Point>, reference: string) {
   selectLocation(feature, reference);
   const locationResolution = 1;
   view.cancelAnimations();
@@ -474,8 +474,7 @@ map.on('click', ({ pixel }) => {
     hitTolerance: 6,
   })) as Feature<Point> | undefined;
   if (hit && visibleLocations.has(hit)) {
-    if (label) focusLocation(hit);
-    else selectLocation(hit);
+    selectLocation(hit);
     return;
   }
 
