@@ -3610,7 +3610,8 @@
   {
     "code": "RZ2",
     "tags": [
-      "commerce.vehicles"
+      "commerce.vehicles",
+      "housing.cargo-community"
     ],
     "security": [
       {
@@ -4854,7 +4855,8 @@
   {
     "code": "WD29",
     "tags": [
-      "entertainment.restaurant.street-food"
+      "entertainment.restaurant.street-food",
+      "housing.cargo-community"
     ],
     "security": [
       {
@@ -6624,7 +6626,8 @@
   {
     "code": "HD4",
     "tags": [
-      "services.storage"
+      "services.storage",
+      "housing.cube-hotel"
     ],
     "security": [
       {
@@ -7866,7 +7869,8 @@
   {
     "code": "PP4",
     "tags": [
-      "industry.construction"
+      "industry.construction",
+      "housing.apartments"
     ],
     "security": [
       {

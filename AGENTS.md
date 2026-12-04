@@ -41,6 +41,7 @@ Store catalog metadata and source records in JSON. Render localized catalog text
 
 ## Localization
 
+- Copy book-sourced location names and descriptions verbatim from the original publication. Preserve wording, spelling, punctuation, and paragraph breaks. Do not paraphrase, rewrite, summarize, or add text. Remove only line wrapping and word breaks introduced by the page layout. Verify each transcription against the book before saving it.
 - Provide English source text for new translatable content. Add or update translations in other languages only when the user explicitly requests translation work. Use the existing English fallback for untranslated fields.
 - Use English (`en`) by default and ship Russian (`ru`) as the first translation. Provide a language selector, remember the explicit selection for later visits, and update the document's `lang` attribute when the language changes.
 - Store all translatable text in `public/locales/<language>.json` and serve those dictionaries as separate static files. Use `ui` for interface strings keyed by stable message IDs, including page titles, status and error messages, and accessible labels. Use `tags[tagId].label` for tag labels and `locations[sourceId][locationCode]` for imported point names and descriptions, for example `locations.night_city_atlas.M1.name`. Store source data, coordinates, tag assignments, and icons in the catalog files.

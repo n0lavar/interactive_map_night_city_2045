@@ -628,24 +628,23 @@
     "black_chrome": {
       "BC1": {
         "name": "3-Piece’s Joint",
-        "description": "On the third floor of Short Circuit in Little Europe, the Fixer 3-Piece opens his invitation-only market about once a month. He specializes in refurbished tech, cyberdecks, and software."
+        "description": "An invitation gets you upstairs at Short Circuit for home cooking and glam rock. Intruders face drones and sleeping gas."
       },
       "BC2": {
         "name": "Woodchipper’s Block Party",
-        "description": "Woodchipper brings Nomad traders to a cul-de-sac near her Santo Domingo garage roughly every other month. The open-air market doubles as a block party, with stalls, music, and street food."
+        "description": "Woodchipper hosts the largest nomad market in town. Crews who usually haul goods sell directly to the community."
       },
       "BC3": {
         "name": "Molly Anderson’s Market",
-        "description": "Molly Anderson and their gang hold a monthly market in a fortified underground parking garage beneath a collapsed tower in the Old Combat Zone. They sell salvaged goods, including secondhand cyberware.",
-        "notes": "Black Chrome gives no exact address, only the zone."
+        "description": "Molly grew up looking after Combat Zone orphans. Now the Andersons run an underground Night Market under her leadership."
       },
       "BC4": {
         "name": "Mister K’s Midnight Market",
-        "description": "Mister Kernaghan hosts a quarterly, invitation-only luxury market and auction on two floors above Club Atlantis in The Glen."
+        "description": "Kernaghan invites select guests to bid on rarities for one night. Security quietly removes unwelcome visitors."
       },
       "BC5": {
         "name": "Ms. Mynah’s Night Market",
-        "description": "On the fifth of each month, Ms. Mynah hosts an invitation-only night market in the former Minimallism mall in Rancho Coronado. It is known for custom tailoring and ready-to-wear fashion."
+        "description": "Trusted customers give guards a passcode to enter. Inside, Mynah’s market has the bustle of an old bazaar."
       }
     },
     "cargo_containers_and_cube_hotels": {
@@ -736,11 +735,11 @@
         "description": "Biotechnica staff live under a greenhouse dome. A tunnel connects their housing to work."
       },
       "CO2": {
-        "name": "Continental Brands Vertical Neighborhood",
+        "name": "Continental Brands Vertical Neighborhood Concept: “Flavors of the World”",
         "description": "Continental Brands disguises employee apartments as market stalls. Winding streets between them make it easy to get lost."
       },
       "CO3": {
-        "name": "Danger Gal Housing Facility",
+        "name": "Danger Gal Housing Facility AKA “The Danger Zone”",
         "description": "Danger Gal houses staff opposite its offices in a pink Art Deco complex. Piranhas often stay over."
       },
       "CO4": {
@@ -764,7 +763,7 @@
         "description": "A tunnel links these comfortable apartments to Trauma Team Tower. Tenants wonder what data management collects."
       },
       "CO9": {
-        "name": "Ziggurat Corporate Terrace",
+        "name": "Ziggurat Corporate Terrace “The Hanging Garden”",
         "description": "Apartments hang beneath Ziggurat headquarters overlooking the water. Keeping up with neighbors means staying online."
       },
       "CO10": {
@@ -935,7 +934,7 @@
       },
       "C5": {
         "name": "Night City Firestation #2",
-        "description": "The most well-funded firestation in Night City. It is well fortified, well equipped, and employs a number of FBC firefighters."
+        "description": "The most wellfunded firestation in Night City. It is well fortified, well equipped, and employs a number of FBC firefighters."
       },
       "D1": {
         "name": "The Ashcroft Hotel",
@@ -963,8 +962,7 @@
       },
       "E3": {
         "name": "Forlorn Hope",
-        "description": "The home of The Forlorn Hope, a venerable edgerunner bar and Night City institution (before the events of Tales of the RED: Hope Reborn).",
-        "notes": "The original Little China bar burned down, and its owners reopened in North Heywood. If you’re running Tales of the RED: Hope Reborn, the bar is still open at this Little China address and the North Heywood building is vacant (Night City 2045, pp. 98 and 249)."
+        "description": "The home of The Forlorn Hope, a venerable edgerunner bar and Night City institution (before the events of Tales of the RED: Hope Reborn)."
       },
       "E4": {
         "name": "Guăngbō Tower",
@@ -1320,8 +1318,7 @@
       },
       "T6": {
         "name": "Forlorn Hope",
-        "description": "The home of The Forlorn Hope, a venerable edgerunner bar and Night City institution (after the events of Tales of the RED: Hope Reborn).",
-        "notes": "John “The Professor” Freeman and Marianne reopened the bar here after the original in Little China burned down. If you’re running Tales of the RED: Hope Reborn, the bar is still open in Little China and this building is vacant (Night City 2045, pp. 98 and 249)."
+        "description": "The home of The Forlorn Hope, a venerable edgerunner bar and Night City institution (after the events of Tales of the RED: Hope Reborn)."
       },
       "T7": {
         "name": "Nana Meow’s Nursery",
@@ -1385,7 +1382,7 @@
       },
       "V7": {
         "name": "Woodchipper’s Garage",
-        "description": "The home base of Woodchipper, the most influential nomad Fixer in Night City. She throws her famous Night Markets/ block parties in the cul-de-sac to the southwest."
+        "description": "The home base of Woodchipper, the most influential nomad Fixer in Night City. She throws her famous Night Markets/block parties in the cul-de-sac to the southwest."
       },
       "W1": {
         "name": "Bits’n’Bolts",
@@ -1451,7 +1448,7 @@
       },
       "LE3": {
         "name": "Bristol Business Park",
-        "description": "Known locally as the Bristol, this eight-story business park took shape when local property owners acquired the former Fax-Press building. Its tenants include a public bathhouse, an indoor park and a cyberware clinic."
+        "description": "Fax-Press sold its eight-story building to cover debts. Tenants now range from a public bathhouse to a law firm."
       },
       "LE4": {
         "name": "Camden Court",
@@ -1467,7 +1464,7 @@
       },
       "LE7": {
         "name": "Cube-A-Rama",
-        "description": "That said, if you have to live in a box with a bed for a floor, Cube-A-Rama isn’t a bad option. The owners repurposed an old brick apartment building and sliced the units into uneven cubes."
+        "description": "An old brick façade hides a warren of sleeping cubes. Uneven partitions give lucky tenants extra legroom."
       },
       "LE8": {
         "name": "Danger Gal Housing Facility",
@@ -1475,7 +1472,7 @@
       },
       "LE9": {
         "name": "Danger Gal Offices",
-        "description": "Only the first floor is open to the public, with offices for client meetings and an upscale maid café that serves drinks and snacks. Just be careful what you say while visiting."
+        "description": "A clock tower hides thirteen pink floors of heavily armed detectives. Visitors get as far as the ground-floor offices and maid café, where the staff may be gathering intel."
       },
       "LE10": {
         "name": "Everything and More",
@@ -1487,19 +1484,19 @@
       },
       "LE12": {
         "name": "Greta’s",
-        "description": "Greta’s is a dive bar, but it’s a special kind of dive bar. About a million years ago, it catered exclusively to lesbians, but after the 4CW, every small business had to evolve or die, so it transformed into a pool hall."
+        "description": "This former lesbian bar reinvented itself as a pool hall after the war. It now draws players from across Night City."
       },
       "LE13": {
         "name": "Holy Angels Church",
-        "description": "A three-story church built in a faux-Gothic style. Catholics and other locals come here for sanctuary and spiritual guidance."
+        "description": "Three stories of Gothic stonework shelter a Catholic congregation. Anyone seeking sanctuary can come inside."
       },
       "LE14": {
         "name": "Kaito Market",
-        "description": "Kaito Market is a great open-air day market that most people don’t know exists. That’s because it’s set up on Thursdays and torn down on Sundays, using an empty lot that no one cares about."
+        "description": "This little-known outdoor market springs up on Thursdays. Adventurous eaters can try the tacos."
       },
       "LE15": {
         "name": "Night Corp HQ",
-        "description": "The self-styled legacy of city founder Richard Night, Night Corp has had a few names over the decades but has settled on its current one in recent years. It’s the glue that holds the city together."
+        "description": "This developer claims Richard Night’s legacy. It brokered the deal that created the current City Council."
       },
       "LE16": {
         "name": "Old Saint Christopher Center",
@@ -1531,15 +1528,15 @@
       },
       "LE23": {
         "name": "Torrell and Chiang’s",
-        "description": "Torrell and Chiang’s is a company that understands Little Europe and knows how to cater to it. On the surface, they’re a high-end tailor shop offering the very best in bespoke fashion."
+        "description": "Bespoke suits conceal discreet armor. Solos also appreciate the stain resistance."
       },
       "UM1": {
         "name": "The Afterlife",
-        "description": "Notorious Solo, Fixer, and Afterlife owner Rogue Amendiares (Solo 7/Fixer 7) hangs out in Hades, the deepest layer of the club, with the baddest of the badasses. Screens broadcast listings for available combat jobs."
+        "description": "This edgerunner haunt recreates its original mortuary setting. Patrons settle scores outside."
       },
       "UM2": {
         "name": "Bay Bridge Residences",
-        "description": "A former residential hotel converted in part to long-term housing. Some tenants get a rent reduction in exchange for labor and security work, an especially demanding job this close to the Hot Zone."
+        "description": "A former residential hotel now offers longer leases alongside short stays. A pint of mushroom beer costs 20eb."
       },
       "UM3": {
         "name": "Bless Your Heart",
@@ -1551,7 +1548,7 @@
       },
       "UM5": {
         "name": "Brownstone Waterfront",
-        "description": "This stylish new office high-rise is a poster child for the Upper Marina’s success. Its classic looks and modern amenities create a great space for small businesses, and many local firms have leased space."
+        "description": "Small firms rent modern offices behind a traditional façade. The tower has become a symbol of Upper Marina’s recovery."
       },
       "UM6": {
         "name": "Buffalo’s",
@@ -1563,7 +1560,7 @@
       },
       "UM8": {
         "name": "CMax",
-        "description": "The CMax has themed food booths you can visit in the lobby, but unless having your Kibble fries served by the Man in Black is worth risking a shakedown by a Vault Dweller, I’d avoid the whole block."
+        "description": "The Prime-Time Players made this shuttered cinema their headquarters. They screen reruns and argue about them."
       },
       "UM9": {
         "name": "Court Towers",
@@ -1591,7 +1588,7 @@
       },
       "UM15": {
         "name": "GraffitiX",
-        "description": "This gallery is home to some of the best up-and-coming artistic talent in Night City, and housed in two floors of resolutely white space. Entrance to the ground floor exhibition hall is free."
+        "description": "Emerging artists fill two floors of stark white gallery space. Collectors come hunting for bargains."
       },
       "UM16": {
         "name": "The Grand Illusion",
@@ -1599,7 +1596,7 @@
       },
       "UM17": {
         "name": "Great River Storehouse",
-        "description": "Night City’s newest shopping experience, Great River is a pilot program allowing Ziggurat customers to order and pay for items via The Garden. Items purchased via the Great River are delivered by drone within an hour."
+        "description": "Ziggurat is testing remote shopping and payment here. Lazarus guards the stock."
       },
       "UM18": {
         "name": "Hydrosubsidium R&D",
@@ -1627,11 +1624,11 @@
       },
       "UM24": {
         "name": "McCartney Cubes",
-        "description": "The only selling point for this low-rent cube hotel is the stadium next door. The sports-themed posters covering the walls feel like something from a teenager’s gaudy Garden Patch."
+        "description": "Cheap cubes sit right beside the stadium. Tenants know the score by the roar outside."
       },
       "UM25": {
         "name": "McCartney Field Stadium",
-        "description": "In the aftermath of the 4th Corporate War, Night City’s 75,000-seat stadium transformed from a sports and entertainment complex into an emergency shelter and medical center. The cheering crowds vanished."
+        "description": "The stadium sheltered refugees and treated casualties after the war. Repairs took nearly a decade."
       },
       "UM26": {
         "name": "Megabuilding H8 Construction Site",
@@ -1639,7 +1636,7 @@
       },
       "UM27": {
         "name": "Metal Heaven",
-        "description": "For those who make or love music, the store truly is heaven. If a music track or bootleg exists, they’ll find it for you."
+        "description": "The music shop moved to a cheaper warehouse near the Hot Zone. Staff track down rare recordings and bootlegs."
       },
       "UM28": {
         "name": "Midnight Arms Regional Office",
@@ -1655,7 +1652,7 @@
       },
       "UM31": {
         "name": "Night City Bubbles",
-        "description": "This title isn’t entirely for show, as Bubbles trains its employees in everything from skincare to deep tissue massage. Everything is geared toward relaxing and revitalizing the tired Exec."
+        "description": "This spa offers private appointments and outcall escorts. Businesses can open accounts."
       },
       "UM32": {
         "name": "Night City Convention Center",
@@ -1667,11 +1664,11 @@
       },
       "UM34": {
         "name": "Otter Docks Transfer Station",
-        "description": "This station sorts, packs, and exports material gathered from various demolition projects in Night City. Scavvers dodge security to pick over the piles and even stow away in trailers to get at \"choice\" materials."
+        "description": "Crews sort and ship demolition salvage here. Scavvers sneak into trailers for the best finds, sometimes falling into the machinery."
       },
       "UM35": {
         "name": "Quarantine",
-        "description": "A neighborhood bar and burger joint in the marina’s former animal quarantine pens. The old kennels now serve as quiet booths."
+        "description": "A neighborhood pub now occupies the old animal pens. Locals come for cheap burgers and drinks."
       },
       "UM36": {
         "name": "REO Meatwagon",
@@ -1679,7 +1676,7 @@
       },
       "UM37": {
         "name": "TravlStay CityCenter",
-        "description": "This cube hotel opened in 2018, only a few blocks from Totentanz. It annexed the neighboring glass high-rise when the tower’s owners fled the chaos of the 4th Corporate War."
+        "description": "This cube hotel near Totentanz expanded into a deserted glass tower during the war. Pay Maelstrom’s rent collector and the lights and water usually stay on."
       },
       "UM38": {
         "name": "Upper Marina Substation 2",
@@ -1695,15 +1692,15 @@
       },
       "DT1": {
         "name": "Acacia Way",
-        "description": "Acacia Way is all that’s left of the old West Hill Gardens. It’s a single street, walled off like a fortress, with bungalows that look like they would belong in some Exec’s daydream of beaverville bliss."
+        "description": "One fortified street survives from West Hill Gardens. Walls separate residents from the surrounding district."
       },
       "DT2": {
         "name": "Bella Vista Market",
-        "description": "While the sun’s up, this little slice of old-world charm is a day market tucked away inside what used to be a parking garage."
+        "description": "Vendors fill a converted garage by day. Shoppers haggle over crafts between street food stalls."
       },
       "DT3": {
         "name": "Café Bouchon",
-        "description": "A Downtown café that serves real food, including croissants and cappuccinos."
+        "description": "An influential admirer spared this café from redevelopment. Artists and tourists share pastries and potent espresso."
       },
       "DT4": {
         "name": "Clocktower Residences",
@@ -1711,27 +1708,27 @@
       },
       "DT5": {
         "name": "Continental Brands Office",
-        "description": "That’s Continental Brands’ local HQ. The building’s split into three layers. The lower floors are all about show."
+        "description": "Continental Brands runs local operations from this tower. Visitors can shop at the Oasis Megamart or take a tour."
       },
       "DT6": {
         "name": "Continental Plaza",
-        "description": "A concrete plaza in front of the Continental Brands Office. A grand three-tiered fountain stands at its center, while spikes and other hostile design make the benches difficult to sleep on."
+        "description": "Continental Brands promised a welcoming public square. That changed when people began sleeping on the benches."
       },
       "DT7": {
         "name": "Cortex Complex",
-        "description": "A multi-use office building shaped like a human brain. Its tenants include a gym, legal offices and companies that make everything from synthetic biopolymers to industrial designs."
+        "description": "The architects supposedly modeled this office block on a brain. Locals have little praise for the result."
       },
       "DT8": {
         "name": "Delirium",
-        "description": "A three-story Downtown nightclub popular with punks and goths. Guests get virtuality goggles and can switch between different environments during the night."
+        "description": "Downtown clubs come and go. This one has earned a loyal punk following."
       },
       "DT9": {
         "name": "The Eldritch Mirage",
-        "description": "The Eldritch Mirage is a members-only club wedged into a nearly forgotten alley. It’s invisible unless you know where to look."
+        "description": "A forgotten alley conceals this private club. Even finding the entrance takes insider knowledge."
       },
       "DT10": {
         "name": "Europa Meatworks",
-        "description": "Europa Meatworks used to be an old industrial site, but they’ve turned it into an artisanal butcher shop that’s unlike anything else in Downtown."
+        "description": "Artisan butchers occupy a former industrial site. The origins of some cuts remain a mystery."
       },
       "DT11": {
         "name": "Folio",
@@ -1739,15 +1736,15 @@
       },
       "DT12": {
         "name": "Gilded Phoenix Arcade",
-        "description": "The Gilded Phoenix Arcade is where old-school gaming meets the future. Two floors of flashing neon, chipwave blasting through overhead speakers, and walls lined with classic arcade machines."
+        "description": "Two neon floors mix classic games with newer technology. Counterfeiters also do business here."
       },
       "DT13": {
         "name": "Goosetopia",
-        "description": "There’s this new upmarket joint called Goosetopia (a subsidiary of Petrochem). It sells vinyl models of geese – not your average bath toys, though."
+        "description": "Petrochem sells collectible vinyl geese through this upscale subsidiary. They barely float."
       },
       "DT14": {
         "name": "Guns & Dolls",
-        "description": "This joint straddles the line between kink and combat. It’s been around since before the 4th Corporate War. Back then, it was all about selling weapons."
+        "description": "This establishment mixes weaponry with kink. It predates the Fourth Corporate War."
       },
       "DT15": {
         "name": "Jade Blossom Spa",
@@ -1755,15 +1752,15 @@
       },
       "DT16": {
         "name": "Moleharty’s Books & Antiques",
-        "description": "In a city that’s gone fully digital, entering Moleharty’s is like traveling back through time. You walk in, and the smell of old paper hits your sinuses hard."
+        "description": "Old books and antiques offer a break from digital life. Some finds elude even museum collections."
       },
       "DT17": {
         "name": "Munch Munch Munch",
-        "description": "Munch Munch Munch is a private membership club decorated in the style of a Victorian London social club. Membership is 500eb (Expensive) per year, and open only to exotics."
+        "description": "Only exotics can join this Victorian-style social club. Annual dues run 500eb."
       },
       "DT18": {
         "name": "New Libertine Tower",
-        "description": "That’s the New Libertine. Bankrolled by the Chamber of Commerce, the New Libertine is where the Chamber stows its pet businesses and politicians."
+        "description": "Teal paint distinguishes an otherwise ordinary tower. A private clinic operates upstairs on the fifth floor."
       },
       "DT19": {
         "name": "Night City Firestation #2",
@@ -1775,7 +1772,7 @@
       },
       "DT21": {
         "name": "Studio Blocks A thru D",
-        "description": "The development consists of four buildings, known as blocks. Blocks A and D are run-down and falling apart. Hardly anyone lives there."
+        "description": "Downtown recruited artists and designers for redevelopment. Cheap studio housing helped seal the deal."
       },
       "DT22": {
         "name": "West Hill Church of God",
@@ -1783,19 +1780,19 @@
       },
       "DT23": {
         "name": "West Hill Park",
-        "description": "West Hill Park was a real gem back in the day. It was where families would gather."
+        "description": "Families once gathered here while their children played. Little survives of that neighborhood refuge."
       },
       "HZ1": {
         "name": "Ashcroft Hotel",
-        "description": "An abandoned hotel near the center of the Zone. It’s literally split down the middle, but the Ashcroft’s two wings lean into one another, keep the whole mess upright, and it still has most of its roof."
+        "description": "The hotel split in two but kept most of its roof. Maelstrom’s chief scavenger claims the ruins."
       },
       "HZ2": {
         "name": "The Crater",
-        "description": "What’s left of Arasaka’s former Night City headquarters isn’t recognizable as a building, or even the remains of one. The rubble heap is 50 meters deep, but rumors persist that there’s treasure somewhere beneath it."
+        "description": "Arasaka’s headquarters vanished in the blast. Armed scavengers still brave the crater."
       },
       "HZ3": {
         "name": "Crisis Center",
-        "description": "Back in the day, Trauma Team and Crisis Medical were Old Medical Center neighbors. Unfortunately, being outside the initial blast radius didn’t save them."
+        "description": "Crisis Medical once operated beside Trauma Team. Scavengers now comb the ruined medical district."
       },
       "HZ4": {
         "name": "Dark Zone One",
@@ -1811,7 +1808,7 @@
       },
       "HZ7": {
         "name": "Graceland Medical",
-        "description": "He regularly visits scavver camps throughout the Hot Zone to offer medical treatment. He doesn’t charge for care – just shares weird religious videos about the glory of the King."
+        "description": "Father Grace runs an armored mobile clinic. He parks in the Lightning Cats’ garage."
       },
       "HZ8": {
         "name": "The N54",
@@ -1823,15 +1820,15 @@
       },
       "HZ10": {
         "name": "Toggle’s Temple",
-        "description": "Somewhere on the Zone’s western edge, there’s a hidden underground paradise for gun nuts run by a guy with faulty firmware named Toggle (Tech 5)."
+        "description": "Toggle reportedly keeps a specimen of every gun ever made in his underground hideout. Invited guests can try them on ranges and obstacle courses for 20eb."
       },
       "HZ11": {
         "name": "Totentanz",
-        "description": "A long-running club in the Hot Zone. It survived the nuclear blast and had already weathered repeated attacks by boostergangs before the war."
+        "description": "Maelstrom shored up Burleson Tower to save this notorious bar. The gang still guards it against looters."
       },
       "LC1": {
         "name": "Bridgetown",
-        "description": "An overcrowded Little China housing settlement with one of the worst reputations in the district."
+        "description": "Even Little China’s poorest tenants dread this waterfront settlement. Bodies regularly surface nearby."
       },
       "LC2": {
         "name": "Chrome Cross",
@@ -1839,8 +1836,8 @@
       },
       "LC3": {
         "name": "The Forlorn Hope Wreckage",
-        "description": "The Forlorn Hope, a venerable edgerunning bar, used to be here. Now it’s just a pile of rubble, and the bar’s owners moved out and reopened in North Heywood.",
-        "notes": "If you’re running Tales of the RED: Hope Reborn, the bar is still open here. Use the bar description on p. 249 of Night City 2045 and omit the final paragraph, as directed on p. 98."
+        "description": "Rubble marks the former home of a legendary edgerunner bar. Scavengers still pick through the wreckage.",
+        "notes": "If you are going to play Tales of the RED: Hope Reborn, replace this entry with the one for The Hope on page 249, minus the final paragraph."
       },
       "LC4": {
         "name": "Guăngbō Tower",
@@ -1880,7 +1877,7 @@
       },
       "LC13": {
         "name": "Prosperity Garden Tenements",
-        "description": "A severely overcrowded block of apartments. Some residents share a bathroom, while others rely on a standpipe downstairs for bathing and drinking water."
+        "description": "Shops and apartments share this crowded block. Residents far outnumber its legal capacity."
       },
       "LC14": {
         "name": "Richard Night Aquarium",
@@ -1888,7 +1885,7 @@
       },
       "LC15": {
         "name": "The Seep",
-        "description": "The Seep used to be a temple to Mazu, a tutelary goddess of the sea. Unfortunately, the historic temple fell into a sinkhole after the nuke and runoff from the Hot Zone has filled the crater to create a flooded pit."
+        "description": "A pit marks the former temple of sea goddess Mazu. Visitors are warned away from the edge."
       },
       "UD1": {
         "name": "94.4 NCU Radio",
@@ -1904,7 +1901,7 @@
       },
       "UD4": {
         "name": "Biotechnica Habitation Sphere Alpha",
-        "description": "Roughly half of Biotechnica’s labor force lives on campus in Habitation Sphere Alpha. Tunnels connect it to other domes and offices, allowing workers to travel through decontamination stations rapidly and easily."
+        "description": "Half the local workforce lives in this campus dome. Tunnels link their homes to Biotechnica facilities."
       },
       "UD5": {
         "name": "Campus Chapel",
@@ -1928,14 +1925,14 @@
       },
       "UD10": {
         "name": "Night City Symphony Hall",
-        "description": "That’s the Night City Symphony Hall. It was abandoned during the 4th Corporate War, and the building stood empty until seven years ago, when the Philharmonic Vampyres moved in."
+        "description": "Marble stairs lead to a grand concert venue. The program extends to rock opera and dance."
       },
       "UD11": {
         "name": "Night City University",
         "description": "The district grew around this university. Its campus brings together teaching, research and student clubs."
       },
       "UD11a": {
-        "name": "Administrative Building",
+        "name": "Administration Building",
         "description": "Marble and classical architecture greet visitors to campus administration. The Faculty Club meets downstairs."
       },
       "UD11b": {
@@ -1948,7 +1945,7 @@
       },
       "UD11d": {
         "name": "The Cells",
-        "description": "On-campus dorms and housing units, ranging from cube singles to studio apartment doubles. There aren’t enough rooms for the entire student body, so some students live off campus."
+        "description": "Campus housing ranges from single cubes to studios for two. Every other floor has a communal kitchen and lounge, but rooms are scarce."
       },
       "UD11e": {
         "name": "Howard Wong Building",
@@ -1956,7 +1953,7 @@
       },
       "UD11f": {
         "name": "Michaels Hall",
-        "description": "The main humanities building at Night City University. It houses programs in language arts, journalism, history, philosophy, anthropology and religious studies."
+        "description": "NCU named this hall for Dr. Michaels despite his objections. Most humanities departments teach downstairs and keep their offices upstairs."
       },
       "UD11g": {
         "name": "Knute Hall",
@@ -1976,11 +1973,11 @@
       },
       "UD11k": {
         "name": "Schumacher Hall",
-        "description": "Home to both the Performing Arts and Fine Arts departments, Schumacher Hall desperately needs an expansion. Each semester, the two departments battle over space … sometimes literally."
+        "description": "Fine Arts shares cramped quarters with Performing Arts. Three multimedia studios compete for space."
       },
       "UD11l": {
         "name": "Science Tower",
-        "description": "The tallest building on campus, the Science Tower is home to the Night City University Engineering School. The Tower holds classrooms for various flavors of engineering, physics, astronomy, and astrophysics."
+        "description": "Engineering occupies the tallest building on campus. Faculty offices fill the upper third."
       },
       "UD11m": {
         "name": "Thompson Hall",
@@ -1996,7 +1993,7 @@
       },
       "UD14": {
         "name": "Retail Resale",
-        "description": "Retail Resale is a consignment shop where patrons can drop off gently used clothing. The shop sells the clothing, and the patron receives a percentage."
+        "description": "Locals sell used clothes on consignment. Scrap fabric finds new life in quilts and coats."
       },
       "UD15": {
         "name": "Stems & Seeds",
@@ -2004,7 +2001,7 @@
       },
       "UD16": {
         "name": "Tumble and Dry",
-        "description": "A laundromat run by Night City University. Students get a laundry allowance each semester, after which they pay per machine use."
+        "description": "Tuition includes limited use of NCU’s 24-hour laundry. The Princesses of Justice often clash here with Voodoo Boys selling drugs."
       },
       "UD17": {
         "name": "University Crèche",
@@ -2016,7 +2013,7 @@
       },
       "UD19": {
         "name": "Yewtree",
-        "description": "Yewtree, a neo-hipster bar, is a popular spot for NCU students to unwind. The building is designed to be flashy, lined with neon lights, and emits just enough sound to attract the attention of passersby."
+        "description": "Students unwind at this fashionable bar. The bartenders pick up excellent gossip."
       },
       "GL1": {
         "name": "1st Night City Bank",
@@ -2032,11 +2029,11 @@
       },
       "GL4": {
         "name": "Archer & Li",
-        "description": "Jamal Archer (Exec 6) and Zhao Li (Fixer 6) are a classic Night City success story. A pair of street kids who made good."
+        "description": "Two street kids seized on the Glen’s shortage of architects. Their firm has stayed busy ever since."
       },
       "GL5": {
         "name": "Bear’s",
-        "description": "Bear’s is a famous microbrewery named after its (literally) giant hairy owner and an ancient, moth-eaten bear’s head that hangs above the bar. Rumor has it that the owner’s great-grandfather shot it in Canada."
+        "description": "This local microbrewery has earned a citywide following. A mug costs just 10eb."
       },
       "GL6": {
         "name": "Beth El Congregation",
@@ -2052,7 +2049,7 @@
       },
       "GL9": {
         "name": "Consulate Causeway",
-        "description": "The Consulate Causeway is only accessible via an AV or by traversing through one of two Lazarus-guarded gates."
+        "description": "Most foreign consulates cluster here in the Glen. Diplomats work within easy reach of one another."
       },
       "GL9a": {
         "name": "EEC Consulate",
@@ -2060,7 +2057,7 @@
       },
       "GL9b": {
         "name": "Japanese Consulate",
-        "description": "Japanese Consulate Masaru Hayanami (Exec 6) leads Japan's consulate. The consulate is protected by a detachment of the Japanese Defense Force and is staffed by over twenty government officials."
+        "description": "Masaru Hayanami heads this mission under Japanese military guard. Despite rumors of Arasaka activity, most staff work with Co-Prosperity Sphere companies."
       },
       "GL9c": {
         "name": "Mexican Consulate",
@@ -2072,11 +2069,11 @@
       },
       "GL9e": {
         "name": "Organization of American States Mission",
-        "description": "Organization of American States Mission Francisco Andrés Pineda (Exec 5) leads the Offices for the Organization of American States Mission and represents the interests of Central and South American member countries."
+        "description": "Francisco Andrés Pineda represents Central and South American members here. Each country sends an official, and troops from several nations guard the mission."
       },
       "GL9f": {
         "name": "United States Consulate",
-        "description": "United States Consulate Kris Kane (Fixer 8) leads the USA Consulate. The consulate is protected by a detachment of Militech soldiers and staffed by four government officials of varying levels, all of whom live on-site."
+        "description": "Kris Kane heads the American mission. Militech troops guard the consulate."
       },
       "GL10": {
         "name": "Diplomatic Immunity",
@@ -2084,11 +2081,11 @@
       },
       "GL11": {
         "name": "DMV",
-        "description": "Everyone hates the fucking DMV (Department of Motor Vehicles)! It handles all the paperwork, processing, and whatever for the vehicles and traffic around Night City."
+        "description": "Drivers file paperwork deep beneath the AV traffic control tower. The line stalls when everyone takes a break at once."
       },
       "GL12": {
         "name": "EuroBank",
-        "description": "The regional EuroBank branch is also Night City’s mint. This is where the city’s eurobucks are produced."
+        "description": "This branch doubles as a mint. Everyone must surrender weapons before entering."
       },
       "GL13": {
         "name": "First Baptist Church of Night City",
@@ -2096,7 +2093,7 @@
       },
       "GL14": {
         "name": "Glenlife Perfected",
-        "description": "It's not until you step further into Glenlife Perfected that reality sets in. The elevator barely works. The power flickers never cease."
+        "description": "Glamorous reception areas lure prospective renters. Inside, neglected apartments pose serious fire risks."
       },
       "GL15": {
         "name": "Hall of Justice",
@@ -2104,7 +2101,7 @@
       },
       "GL16": {
         "name": "Kasim’s",
-        "description": "This coffee shop, owned by Kasymbek (Fixer 4), is stellar! The first thing you need to know is that it doesn’t serve booze, as that’s against his beliefs as a devout Muslim."
+        "description": "Fixer Kasymbek runs this coffeehouse. Customers can buy nargile supplies for 20eb a packet."
       },
       "GL17": {
         "name": "Lazarus Regional HQ",
@@ -2120,7 +2117,7 @@
       },
       "GL20": {
         "name": "The Molly May",
-        "description": "The Molly May is a sprawling locale owned by the DeadWoods. I say sprawling because, while it's only three stories high, it takes up a fair amount of horizontal real estate."
+        "description": "The DeadWoods run a sprawling Western casino. Player pianos accompany poker and faro downstairs."
       },
       "GL21": {
         "name": "NCPD Precinct #1",
@@ -2148,11 +2145,11 @@
       },
       "GL27": {
         "name": "World Stock Exchange",
-        "description": "The local branch of the World Stock Exchange contains major securities, stocks, commodities, and trading floors. Multiple brokerage offices are located in the four-story building, which is active 24/7."
+        "description": "The DataKrash drove traders back onto physical trading floors. The local exchange handles stocks and commodities."
       },
       "GL28": {
         "name": "Worthy Housing",
-        "description": "That’s what Worthy Housing is for. Each unit is constructed from a high cube cargo container and fitted with oversized doors, reinforced floors, and sturdy furniture."
+        "description": "Full-body converts can find inexpensive lodging here. The accommodations cater to tenants on tight budgets."
       },
       "OJ1": {
         "name": "The Basement",
@@ -2168,7 +2165,7 @@
       },
       "OJ4": {
         "name": "The Cutting Edge",
-        "description": "While the Cutting Edge serves corporate clients from Segotari and Sanroo, Comme il Faut’s most important customer is Hornet, a high-profile Fixer who sponsors the Iron Sights."
+        "description": "Comme il Faut revived a defunct fashion shop. The premises now house a designer boutique."
       },
       "OJ5": {
         "name": "Dine ‘n Dash",
@@ -2180,11 +2177,11 @@
       },
       "OJ7": {
         "name": "The Grateful Crane",
-        "description": "Ugly and damaged crops are dumped into a row of beat-up old crane machines, where Old Japantown residents, desperate for non-Kibble food, pay one eurobuck a go in an effort to hook a dodgy carrot or onion."
+        "description": "Kanezou Tsuruta grows vegetables in a ruined bank and sells the best to restaurants. Locals pay 1eb a try to fish damaged produce out of claw machines."
       },
       "OJ8": {
         "name": "Highcourt Plaza Hotel",
-        "description": "The Highcourt should not be in Old Japantown. It is the sort of upscale, expensive hotel you would expect to find Downtown or in The Glen."
+        "description": "The Highcourt brings Art Deco luxury to Old Japantown. Its Combat Zone address hardly dents demand for rooms."
       },
       "OJ9": {
         "name": "Honest Hiro’s Used Cars",
@@ -2196,11 +2193,11 @@
       },
       "OJ11": {
         "name": "Kaifū Corner",
-        "description": "Once a haven for small businesses, Kaifū Corner is now the perfect vision of combat zone urban decay … at first glance. Observe more sharply, and you might spot the armed drones circling the structure, day and night."
+        "description": "The strip mall looks deserted at first glance. Circling armed drones give away a hidden presence."
       },
       "OJ12": {
         "name": "Kid Kamp",
-        "description": "That is why residents without other family to provide support might be willing to turn to Kid Kamp. The premise is simple: children are fed and protected during the day for a surprisingly modest fee."
+        "description": "Children earn their meals and protection by working during daycare. Parents’ fees may also fund a hate gang."
       },
       "OJ13": {
         "name": "Kakoi-chō",
@@ -2216,7 +2213,7 @@
       },
       "OJ16": {
         "name": "Mrs. Suzuki’s Bodega",
-        "description": "Considering how often bodegas close due to low profits, a place like Mrs. Suzuki’s is an absolute gem. It is the flagship store of a small chain of bodegas run by Mrs. Suzuki (Exec 6/Fixer 5) and her family."
+        "description": "This bodega has outlasted many competitors. Loyal shoppers sometimes receive special invitations."
       },
       "OJ17": {
         "name": "Neo Galaxy Cards and Comics",
@@ -2224,11 +2221,11 @@
       },
       "OJ18": {
         "name": "Oni-Yama Jail",
-        "description": "Today, Hotel Yamagami is the Oni-Yama Jail, a space where those detained by the Kimen-Gumi are given a choice. They can pay a \"fine,\" be handed over to the NCPD for full prosecution, or undertake \"community service.\""
+        "description": "Hotel Yamagami sheltered survivors after the war. Today it holds prisoners under sentences that can stretch indefinitely."
       },
       "OJ19": {
         "name": "The Precipice",
-        "description": "A rather standard cargo container community. If you are injury-prone, its proximity to Crisis Medical Center might be a bonus."
+        "description": "This container settlement sits near Crisis Medical Center. Many residents earn extra cash as subjects in the hospital’s experiments."
       },
       "OJ20": {
         "name": "Sanroo Complex",
@@ -2236,7 +2233,7 @@
       },
       "OJ21": {
         "name": "Segotari Factory",
-        "description": "My investigation suggests the factory hides a bigger prize than the latest plush mascot toy, however. According to a reliable source, the main Night City servers for Elflines Online are located in the basement."
+        "description": "Workers make cheap crane-game prizes here. An investigation suggests the factory conceals something more valuable."
       },
       "OJ22": {
         "name": "Segotari Station Japantown",
@@ -2244,19 +2241,19 @@
       },
       "OJ23": {
         "name": "Tartarus",
-        "description": "Nichiban Mall was in trouble even before the nuke transformed Japantown into a combat zone. When it was abandoned altogether, the gangs moved in, leading to a long and bloody war for control."
+        "description": "Gangs fought over salvage in Nichiban Mall. The fighting left little standing above ground."
       },
       "OJ24": {
         "name": "Tsukuyomi",
-        "description": "Tsukuyomi is one of the only employee-owned brothels in Night City. It isn’t fancy, but it offers clean services and treats both customers and workers with respect."
+        "description": "Workers own this modest brothel. Manager Kotone Shiomi is negotiating protection from the Piranhas before the Tyger Claws or another group moves in."
       },
       "OJ25": {
         "name": "Unnamed Cube Hotel",
-        "description": "No one seems to know who owns this cube hotel, or if it has an official name. What I do know is that it is one of the least secure cube hotels on the Island."
+        "description": "Nobody knows who owns these cubes. Tenants still face eviction for missing rent."
       },
       "OJ26": {
         "name": "White Side",
-        "description": "This trading post near the edge of the Hot Zone is a popular gathering spot for scavvers. It has changed ownership a dozen times, but most recently fallen into the hands of the Red Chrome Legion."
+        "description": "The Red Chrome Legion now controls this trading post near the Hot Zone. Scavvers overlook the fascist graffiti for a chance to buy uncontaminated water and Kibble."
       },
       "SN1": {
         "name": "The Boneyard",
@@ -2264,7 +2261,7 @@
       },
       "SN2": {
         "name": "Combat Cabb Headquarters",
-        "description": "Combat Cabb operates out of four armored bunkers in South Night City. They house the fleet, repair bays, dispatch offices and crew quarters for a taxi company willing to serve even the combat zones."
+        "description": "These legendary cabbies take fares anywhere in town. Even Combat Zones are on the route."
       },
       "SN3": {
         "name": "Container Mart",
@@ -2276,7 +2273,7 @@
       },
       "SN5": {
         "name": "GunMart",
-        "description": "Still, I guess quantity can trump quality in a combat zone, and GunMart is practically flooding the streets with cheap firearms. GunMart’s headquarters is located in what used to be a giant megamart."
+        "description": "GunMart sells budget weapons of dubious quality. Buyers gamble on reliability."
       },
       "SN6": {
         "name": "Haakensen Tower",
@@ -2300,11 +2297,11 @@
       },
       "SN11": {
         "name": "Savage Docs",
-        "description": "Savage Docs is the ripperdoc in South Night City. There may be some back-alley quacks making claims, but this is the place anyone in the know goes for treatment and upgrades."
+        "description": "South Night City relies on this ripperdoc shop. It stays open around the clock."
       },
       "SN12": {
         "name": "Silverhand Studios",
-        "description": "An apartment building for artists in South Night City. Murals on the building change constantly as residents paint over older work and put up new pieces."
+        "description": "Artists live and work in these apartments. Fresh murals often last just days before someone paints over them."
       },
       "SN13": {
         "name": "The Slammer",
@@ -2328,11 +2325,11 @@
       },
       "PN1": {
         "name": "The Amber Room",
-        "description": "The meticulously carved \"amber\" is a polyresin sold by Petrochem to facilitate building repairs, though."
+        "description": "This port bar imitates the amber panels of Russia’s Catherine Palace. Petrochem repair resin stands in for the gemstone."
       },
       "PN2": {
         "name": "Dock 13",
-        "description": "Dock 13 is the storefront and occasional Night Market of a Fixer named William \"Mr. AMAAAZE!\""
+        "description": "Fixer William Maze sells from this dock. He occasionally hosts a Night Market here."
       },
       "PN3": {
         "name": "Dock 14 Studio Apartments",
@@ -2340,19 +2337,19 @@
       },
       "PN4": {
         "name": "Dock Cargo Community",
-        "description": "A small cargo container community nestled between Docks 16 and 17. Some residents complain about the noise caused by the dock workers, but I think they’re probably just hearing Maze down at Dock 13."
+        "description": "Residents live in containers between Docks 16 and 17. Port noise is a regular complaint."
       },
       "PN5": {
         "name": "Flotsam",
-        "description": "A floating Thelas settlement built around three permanent wrecks in Del Coronado Bay. Smaller boats, docks and floats shift around those anchors as vessels come and go."
+        "description": "Ships and docks form a floating settlement south of Morro Rock. Its defenses include antiaircraft weapons."
       },
       "PN6": {
         "name": "Harbor Patrol HQ",
-        "description": "The Thelas Maine fleet consists of six Tríaina Patrol Boats. Unless there’s an emergency, only three are on the water at any one time."
+        "description": "Thelas Marines coordinate harbor security here. Patrols cover both port grounds and city waters."
       },
       "PN7": {
         "name": "Main Port",
-        "description": "The operating loading quays of the Port of Night City took the Thelas’ amphibious construction teams years to build. One is still under construction."
+        "description": "Thelas construction crews spent years rebuilding the quays. Cargo ships now unload here."
       },
       "PN8": {
         "name": "Maritime Supply",
@@ -2364,7 +2361,7 @@
       },
       "PN10": {
         "name": "Mestnyy Bank",
-        "description": "The Consortium runs this bank, and they don’t make a secret of it. Instead, they promote it as \"a way to give back to the community.\""
+        "description": "The Consortium offers reasonable loans here. Rumor has it the bank loses payment records when it wants to recruit a borrower for a heist."
       },
       "PN11": {
         "name": "Naiad’s Embrace",
@@ -2372,7 +2369,7 @@
       },
       "PN12": {
         "name": "Reclaimed Studios",
-        "description": "Due to its proximity to Medical Technologies, Reclaimed Studios is mostly populated by gangers with a cyberware addiction. The tall apartment building is remarkably sturdy, if ugly."
+        "description": "Gangers hooked on cyberware rent these studios near Medical Technologies. Each unit comes furnished if the last tenant left anything intact."
       },
       "PN13": {
         "name": "The Reclamation Plant",
@@ -2384,7 +2381,7 @@
       },
       "PN15": {
         "name": "The Yard",
-        "description": "In addition to rails and trains, the Yard has warehouse storage, maintenance stations, and open areas for stacking cargo containers. Netrunners operate rail-mounted gantry cranes to move the larger pieces of cargo."
+        "description": "The port needed a way to move freight inland. This yard handles the transfer."
       },
       "RZ1": {
         "name": "Booster Bistro",
@@ -2392,7 +2389,7 @@
       },
       "RZ2": {
         "name": "Country Cars",
-        "description": "Country Cars was one of the first places to get fixed up in the Reclamation Zone. People needed housing, so worn-out NCART cars were hauled together and divided to create cargo container-sized bunks."
+        "description": "Converted transit cars house newcomers on a budget. Residents gather in the courtyard at night."
       },
       "RZ3": {
         "name": "Earl’s Second Hand Shop",
@@ -2400,7 +2397,7 @@
       },
       "RZ4": {
         "name": "Flashback",
-        "description": "Turbo serves Smash in full cans at Flashback, so the suits that visit here end up good and plastered before they leave. Makes it easy to charm a little information out of them if you know what to ask about."
+        "description": "Turbo Overdrive recreated the 1980s in this restaurant. Even corporate diners make the trip from the Glen."
       },
       "RZ5": {
         "name": "Foundry Tech School",
@@ -2408,7 +2405,7 @@
       },
       "RZ6": {
         "name": "Freddie Douglas School",
-        "description": "The Freddie Douglas School started as an all-ages school in an old RV. A few years later, we moved it into a large bomb shelter the Ziggurat tech crews found when they installed new cable for the CitiNet."
+        "description": "The Dorados kept education a priority after settling down. Their school boasts exceptionally sturdy construction."
       },
       "RZ7": {
         "name": "Gordon’s Garage",
@@ -2416,19 +2413,19 @@
       },
       "RZ8": {
         "name": "McGee Speedway",
-        "description": "The Speedway began life as just a racetrack, but has grown into a park where people come to picnic, party, and play soccer. We held my little sister’s quinceañera there last year."
+        "description": "Local drivers compete on this dirt track. Bragging about driving skills can earn an immediate challenge."
       },
       "RZ9": {
         "name": "Herschel’s Crematorium",
-        "description": "The Crematorium was here back when this land was still part of South Night City, but I’ll be damned if Herschel (Medtech 4) and his kin don’t fit right in with us."
+        "description": "This crematorium predates the district boundary change. Herschel takes protecting the dead seriously."
       },
       "RZ10": {
         "name": "La Perrera",
-        "description": "La Perrera has one full-time resident: Chapel \"Titan\" Suluku (Solo 4/Tech 2). He’s one of the district’s elders and a specialist in dog breeding and training."
+        "description": "Los Perros Guardianes share their brick headquarters with the district jail. Keep away from the dogs."
       },
       "RZ11": {
         "name": "Metal Mountain",
-        "description": "That \"somewhere\" in the Reclamation Zone is a heap we call Metal Mountain. The junkyard is run by Mason (Tech 2), Santos’ grandkid, but … well … let’s say his apple fell pretty far from the tree."
+        "description": "Construction waste piles up here from across the district. Patient scavengers can uncover valuable finds."
       },
       "RZ12": {
         "name": "Mobile Mosque Prayer Center",
@@ -2444,7 +2441,7 @@
       },
       "RZ15": {
         "name": "Second City Solos Firing Range",
-        "description": "A shooting range in the Reclamation Zone with apartments above it. Owner Phoebe “Deadeye” Baro hosts a weekly sharpshooting competition."
+        "description": "Locals come here for target practice. Apartments sit directly above the firing line."
       },
       "OC1": {
         "name": "Alice’s",
@@ -2456,7 +2453,7 @@
       },
       "OC3": {
         "name": "The Arena",
-        "description": "This warehouse has recently been refurbished and repainted in a gaudy copper-and-red theme. It is home to the Combat Zone Cannons, a roller derby squad sponsored by Edgerunners Inc."
+        "description": "Brick founded the Cannons to steer kids away from gangs. The roller derby team plays in a refurbished warehouse."
       },
       "OC4": {
         "name": "Bladeware",
@@ -2480,11 +2477,11 @@
       },
       "OC9": {
         "name": "Jesse James’ Kosher Deli",
-        "description": "This building is the heart of Edgerunners Inc., but it is neither a true deli nor actually kosher. It is more like a cross between a traditional English pub and a mixed martial arts studio."
+        "description": "Edgerunners Inc. operates from behind a deli sign. Don’t expect kosher sandwiches."
       },
       "OC10": {
         "name": "Kibble Kirkle",
-        "description": "A bodega selling cheap but serviceable supplies. Every employee uses a handle starting with K, giving rise to local rumors about a cult."
+        "description": "This bodega stocks cheap but serviceable goods. Locals pronounce the second word like “circle.”"
       },
       "OC11": {
         "name": "The Laydown",
@@ -2492,7 +2489,7 @@
       },
       "OC12": {
         "name": "The Lodge",
-        "description": "Typically well-dressed and always masked, the members of the Lodge travel into the OCZ guarded by a security force and obviously value privacy. Everything about the Lodge is a mystery."
+        "description": "Strange symbols mark this building near the Glen. Masked outsiders arrive under guard for private gatherings."
       },
       "OC13": {
         "name": "Substation 12",
@@ -2500,7 +2497,7 @@
       },
       "OC14": {
         "name": "The Terrace",
-        "description": "The Terrace is what passes as a park in the Old Combat Zone. Children do come here to play during the day under the watchful eyes of an ERI patrol."
+        "description": "Brick envisioned a waterfront park here. Small boats now use the terraced bank as a landing."
       },
       "OC15": {
         "name": "The Underground",
@@ -2512,7 +2509,7 @@
       },
       "OC16a": {
         "name": "Angel Radio",
-        "description": "My little corner of the world. From this repurposed penthouse suite I broadcast news, information, and the occasional joke to the people of the Old Combat Zone."
+        "description": "A converted penthouse serves as a radio studio. Structural damage leaves the broadcaster working at an angle."
       },
       "OC16b": {
         "name": "Baskin Books",
@@ -2540,11 +2537,11 @@
       },
       "NM2": {
         "name": "COG Treatment Facility (CTF)",
-        "description": "The CTF provides free cyberware to troops, so long as a commanding officer has signed off on the procedure. All base personnel are regularly evaluated for cyberpsychosis."
+        "description": "Base medics specialize in combat wounds. Their burn ward rivals the best civilian facilities."
       },
       "NM3": {
         "name": "Estero Bay Military COG Academy",
-        "description": "The Academy is a combined educational facility that provides training and care for every child on base. Elementary students attend classes on the first and second floors."
+        "description": "The academy educates children across the base. It also provides childcare for military families."
       },
       "NM4": {
         "name": "Fire & Emergency Response Center",
@@ -2552,31 +2549,31 @@
       },
       "NM5": {
         "name": "Main Gate",
-        "description": "The base’s main gate is located on Sir Frances Drake Avenue. It consists of a fortified gatehouse and a small lot where visitors can park while credentials are checked by the MPs stationed there."
+        "description": "A fortified gatehouse controls access from Sir Frances Drake Avenue. Militech facilities stand nearby."
       },
       "NM6": {
         "name": "Mess Hall",
-        "description": "The NorCal Military Base Mess Hall is the single largest purveyor of prepared food in Night City. Each day, it provides thousands of meals to hungry soldiers, sailors, airmen, and reservists."
+        "description": "No other city kitchen prepares as many meals. Some diners qualify for reduced prices."
       },
       "NM7": {
         "name": "Military Police Headquarters",
-        "description": "This is the headquarters of the NorCal Military Base Military Police, a mixed unit drawn from all four COG forces. The building is a massive concrete block, designed for functionality and not aesthetics."
+        "description": "All four military branches contribute police personnel. Detainees rarely stay here long."
       },
       "NM8": {
         "name": "Militech Corporate Housing",
-        "description": "Militech houses roughly half of its workforce at a facility located near the base’s main gate. The rooms are spartan, but what furnishings they do contain are made with high-quality, damage resistant materials."
+        "description": "Militech houses half its workforce near the gate. Military police guard the area."
       },
       "NM9": {
         "name": "Militech Offices",
-        "description": "I have only been inside once, while working with Militech on promotional material for the base. I was escorted to my counterpart’s office when I arrived, then escorted out when we finished our tasks."
+        "description": "Seven modest stories house Militech’s regional command. Military police protect the compound."
       },
       "NM10": {
         "name": "Motor Pool",
-        "description": "Calling the base’s Motor Pool a garage would be like calling War and Peace a light summer read. This is where the 223rd Battalion’s tanks, armored vehicles, and ACPAs are stored and maintained."
+        "description": "Crews service tanks, armored vehicles and powered armor here. Supply shortages left them with a mismatched fleet."
       },
       "NM11": {
         "name": "The Oaks",
-        "description": "A district within a district, the Oaks is a neighborhood and home to the majority of base residents. Exactly where you live depends on your status as a member of the COG."
+        "description": "Most base families live in this residential enclave. House sizes vary considerably."
       },
       "NM12": {
         "name": "Parade Ground",
@@ -2600,7 +2597,7 @@
       },
       "NM17": {
         "name": "USO Hall",
-        "description": "The Estero Bay Military COG doesn’t have a USO (United Service Organization), but for some reason, the name stuck when it came time to christen the base’s entertainment center. USO Hall is divided into two sections."
+        "description": "The base entertainment center separates officers and enlisted personnel. Enlisted troops call their club the Relief Valve."
       },
       "WD1": {
         "name": "Akagi-ryu Karate",
@@ -2612,15 +2609,15 @@
       },
       "WD3": {
         "name": "City Tot Daycare",
-        "description": "City Tot Daycare specializes in caring for children ages six weeks to six years old. The rates are reasonable and the staff is reliable, but City Tot is actually a front for the Arzin Tynon."
+        "description": "Affordable childcare starts at six weeks. The center accepts children up to age six."
       },
       "WD4": {
         "name": "Ebunike Docks",
-        "description": "Technically the Docks are just outside of Watson, but I’m including them because most of the workers live in the district. No one is sure about the origin of the dock’s name."
+        "description": "The docks lie just beyond Watson. Many workers live nearby and spend their wages on gambling and drugs."
       },
       "WD5": {
         "name": "Faisal’s Customs",
-        "description": "Here’s the secret: there are actually two Faisal’s Customs. One is a workshop run by Faisal (Tech 8), a genius who designs unique weapon solutions to solve unique problems."
+        "description": "Faisal produces elaborate weapons to order. Mass-market guns go to vending machines and bodegas."
       },
       "WD6": {
         "name": "The Fork",
@@ -2628,11 +2625,11 @@
       },
       "WD7": {
         "name": "FūdHouse",
-        "description": "The company went all in on FūdHouse, a new chain of fast food restaurants. The Watson location is one of thirty-seven new locations opened across North America."
+        "description": "Customers eat cheap prepackaged meals in bright plastic seats. Corporate pop plays alongside the Triti-Fizz fountain."
       },
       "WD8": {
         "name": "Gibson Battlegear Outlet",
-        "description": "Edgerunners who prize substance over style know there’s only one place to shop for armor in Watson, and that’s the Gibson Battlegear Outlet. The Outlet carries Gibson Battlegear’s full affordable fashion line."
+        "description": "Practical armor draws Watson’s edgerunners here. Protection takes priority over fashion."
       },
       "WD9": {
         "name": "Hammered Up Liquor",
@@ -2644,7 +2641,7 @@
       },
       "WD11": {
         "name": "Hundred Under Haven",
-        "description": "The Watson branch is the largest Hundred Under Haven in Night City. The inventory is ever-changing and reeks of cheap plastic."
+        "description": "Petrochem runs this discount chain. Shoppers know it as the Euro Shop."
       },
       "WD12": {
         "name": "Joint Temporary Housing Solution",
@@ -2652,7 +2649,7 @@
       },
       "WD13": {
         "name": "Megabuilding H10",
-        "description": "The first finished megabuilding in Night City, H10, is a functional arcology and a much-promoted symbol of the city’s recovery. Residing there means you’ve made it."
+        "description": "H10 was the city’s first completed megabuilding. Its self-contained community showcases the arcology concept."
       },
       "WD14": {
         "name": "Megabuilding H11",
@@ -2660,11 +2657,11 @@
       },
       "WD15": {
         "name": "Morgan’s",
-        "description": "Think food truck, but for weapons and armor. Morgan (Fixer 3) usually parks his truck on Jankel Street. He’ll sell pistols and basic armor to anyone, but the serious firepower is reserved for regular customers."
+        "description": "Morgan sells armor and weapons from a truck on Jankel Street. He can usually source missing items."
       },
       "WD16": {
         "name": "NCPD Precinct #3",
-        "description": "Precinct #3 is the central hub of policing in the Watson Development. The personnel roster here is top-heavy with combat-hardened veterans."
+        "description": "Watson police coordinate operations here. Buyers can bid on seized goods."
       },
       "WD17": {
         "name": "NeoSoviet Consulate",
@@ -2688,7 +2685,7 @@
       },
       "WD22": {
         "name": "Petrochem Oil Refinery",
-        "description": "Petrochem’s Night City refinery transforms crude oil pumped from fields north of the city into petroleum products used to produce various oils and plastics. The space between this refinery and SovOil’s is no man’s land."
+        "description": "Petrochem refines northern crude into ingredients for oils and plastics. Anyone crossing the gap to SovOil’s refinery risks fire from both companies’ guards."
       },
       "WD23": {
         "name": "The Pochinko Carnival",
@@ -2696,19 +2693,19 @@
       },
       "WD24": {
         "name": "Red Oktober",
-        "description": "Red Oktober is a Soviet-themed bar and restaurant based on an old novel about a nuclear sub gone rogue. At least, that’s what the back of the menu says."
+        "description": "A submarine novel inspired this Soviet-themed restaurant. Vodka runs 20eb a shot."
       },
       "WD25": {
         "name": "Redline",
-        "description": "Nothing entertains like a fight, and Redline has the best unscripted bloodsport in Night City. A bar built around a fighting pit, it features nightly bouts between the Wild Things and challengers from all walks of life."
+        "description": "Drinkers watch unscripted fights at close range. The combat can get bloody."
       },
       "WD26": {
         "name": "Sakura’s",
-        "description": "Sakura’s is Night City’s interpretation of an izakaya, an informal bar where customers partake of beer, saké, and a variety of Japanese drinking snacks. Distinctive red paper lanterns flank its door."
+        "description": "This local take on a Japanese pub serves beer and sake. Its clientele includes Tyger Claws and Kanzaki associates."
       },
       "WD27": {
         "name": "SkidRow Limited",
-        "description": "SkidRow Limited is the trendiest new design firm on the West Coast fashion scene. It made a name for itself by combining edgerunner chic with high fashion and is now considered the brand for streetmercs in the know."
+        "description": "This rising design firm sets trends across the West Coast. Edgerunners can find work here too."
       },
       "WD28": {
         "name": "Smash/Cut",
@@ -2716,7 +2713,7 @@
       },
       "WD29": {
         "name": "Snack & Shack",
-        "description": "The Snack & Shack is a collection of cargo containers. The front two are welded together and house a decent bodega. The middle containers are rented out for pay-by-the-month housing."
+        "description": "Converted containers offer snacks and monthly lodging. Tyger Claw crews record illegal braindances in back."
       },
       "WD30": {
         "name": "SovOil Offices",
@@ -2724,7 +2721,7 @@
       },
       "WD31": {
         "name": "SovOil Oil Refinery",
-        "description": "SovOil’s Night City refinery transforms crude oil pumped from fields north of the city into petroleum products used to produce various oils and plastics. The space between this refinery and Petrochem’s is no man’s land."
+        "description": "SovOil processes crude from the northern fields for oil and plastics production. Guards on both sides shoot at intruders between here and Petrochem’s refinery."
       },
       "WD32": {
         "name": "Trauma Team Tower",
@@ -2736,15 +2733,15 @@
       },
       "WD34": {
         "name": "Turbo Neon Motors",
-        "description": "Getting a custom ride from Turbo Neon Motors means you’re riding the best of the best. Even nomads respect these wheels."
+        "description": "Six service bays occupy two floors. The shop’s work earns respect even among nomads."
       },
       "WD35": {
         "name": "UnoMas Mexican Bar & Grill",
-        "description": "This is the place to go for cold cerveza, warm tequila, loud music, and passable SCOP-based Mexican food. UnoMas is a favorite with the construction teams working on megabuilding H11 and the workers from the Fork."
+        "description": "Cold beer and warm tequila accompany Mexican-style SCOP dishes. Expect loud music."
       },
       "WD36": {
         "name": "Vargtimmen",
-        "description": "Vargtimmen is famous for its solstice and equinox rituals and parties, as well as for its mead, which Freki makes herself. She’s tight-lipped about where she sources her honey."
+        "description": "Freki and fellow pagans run a Viking mead hall. A printed drinking horn costs 50eb."
       },
       "WD37": {
         "name": "Watson Central Cubelife",
@@ -2756,31 +2753,31 @@
       },
       "WD6a": {
         "name": "Bodyweight Life Preservation Systems",
-        "description": "A dis tribution center for medical and fitness equipment. Goods are sent here from Bodyweight’s Seattle factory and stored before being shipped out to SoCal."
+        "description": "A distribution center for medical and fitness equipment. Goods are sent here from Bodyweight’s Seattle factory and stored before being shipped out to SoCal."
       },
       "WD6b": {
         "name": "Cactus Water",
-        "description": "A bottling plant for a company offer ing \"homeopathic water,\" recently shut down."
+        "description": "A bottling plant for a company offering \"homeopathic water,\" recently shut down."
       },
       "WD6c": {
         "name": "Gibson Battlegear",
-        "description": "Gibson is looking to expand, but Towa owns the most viable nearby space."
+        "description": "A small facility for armor and clothing manufacturing. Gibson is looking to expand, but Towa owns the most viable nearby space."
       },
       "WD6d": {
         "name": "Hammered Industries",
-        "description": "A Hammered Industries warehouse in the Fork stores chemicals used in drink-mixing machines."
+        "description": "A regional warehouse for storing the chemicals used in drink mixing machines."
       },
       "WD6e": {
         "name": "Kendachi",
-        "description": "Kendachi’s main distribution hub in the Pacific Confederation, located in the Fork."
+        "description": "The melee weapon and orbital crystal manufacturer’s primary distribution hub in the Pacific Confederation."
       },
       "WD6f": {
         "name": "Kiroshi",
-        "description": "Kiroshi’s main North American cyberoptics plant, located in the Fork."
+        "description": "The company’s primary North American cyberoptics manufacturing plant."
       },
       "WD6g": {
         "name": "Makigai Automotive",
-        "description": "A newly-constructed auto motive factory. The facility is scheduled to open as soon as the next shipment of parts arrives from Japan."
+        "description": "A newly-constructed automotive factory. The facility is scheduled to open as soon as the next shipment of parts arrives from Japan."
       },
       "WD6h": {
         "name": "Segotari",
@@ -2788,7 +2785,7 @@
       },
       "WD6i": {
         "name": "Towa Manufacturing",
-        "description": "Towa’s first North American manufacturing facility is under construction in the Fork."
+        "description": "Currently under construction. This will be the first manufacturing facility in North America for the Japanese weapon maker. Towa just broke ground for the factory."
       },
       "KB1": {
         "name": "100.0 G3 Gun-Gal Station",
@@ -2800,11 +2797,11 @@
       },
       "KB3": {
         "name": "Animelocaris",
-        "description": "In addition to anime-themed merchandise, Animelocaris sells materials for cosplay crafters. Every Friday, the Kabuki Antique Anime Society meets here to screen classic shows and movies."
+        "description": "A cartoon sea creature marks this specialty shop. G3 members are regular buyers of anime goods."
       },
       "KB4": {
         "name": "Cyborg Station",
-        "description": "Edgerunners from across Night City visit Cyborg Station to enhance their implants. Recognizing Android Ace’s value – and wanting to keep him in Kabuki – the Tyger Claws keep a constant guard on the workshop."
+        "description": "Android Ace tunes implants far beyond factory specifications. Guards watch his workshop around the clock."
       },
       "KB5": {
         "name": "Delphi X",
@@ -2812,7 +2809,7 @@
       },
       "KB6": {
         "name": "Hiroto Miyamoto Memorial Clinic",
-        "description": "In addition to providing medical care for the residents of Kabuki, the clinic trains promising young locals in the art of medicine. It also maintains a fleet of three ambulances."
+        "description": "Nakagawa Foundation donations support this memorial hospital. It treats Kabuki residents and trains new medical staff."
       },
       "KB7": {
         "name": "Houou",
@@ -2820,11 +2817,11 @@
       },
       "KB8": {
         "name": "Kabuki Ceremonial Hall",
-        "description": "To outsiders, our Ceremonial Hall probably seems like the strangest location in Kabuki. The outside of this large, cylindrical building is designed to resemble the Roman Colosseum."
+        "description": "A replica Colosseum houses three faiths under one roof. Visitors can also dine and stay overnight."
       },
       "KB9": {
         "name": "Kabuki Market",
-        "description": "The Kabuki Market is an open-air bazaar located in the roundabout where Nakagawa Avenue and Charter Street meet. It is the domain of Hamada (Fixer 4), a Tyger Claws Fixer who governs the food stalls in the district."
+        "description": "Stalls fill the roundabout at Nakagawa and Charter. Only one market building stays up permanently."
       },
       "KB10": {
         "name": "Matsura Food Products",
@@ -2832,47 +2829,47 @@
       },
       "KB11": {
         "name": "Murakami Suiun Imports",
-        "description": "Owned by City Manager Yoshiki Murakami, Murakami Suiun is one of the largest importers of goods from Japan in the Pacifica Confederation. Yoshiki’s daughter Hikaru (Fixer 5) currently runs the business."
+        "description": "City Manager Yoshiki Murakami owns this major import firm. It brings Japanese goods into Night City."
       },
       "KB12": {
         "name": "Nakagawa Academy",
-        "description": "The Academy, funded by the Nakagawa Foundation, educates children from kindergarten through high school. It even offers daycare for kids under the age of five!"
+        "description": "The Nakagawa Foundation funds schooling from kindergarten onward. Recruiters pursue students before graduation."
       },
       "KB13": {
         "name": "Nakagawa Garage Tower",
-        "description": "Nakagawa Garage Tower is absolutely the best place to store your ride in Kabuki."
+        "description": "Automated parking spans ten levels, half underground. Drones guard the garage and its rooftop landing pad."
       },
       "KB14": {
         "name": "Nakagawa Kabuki Theater",
-        "description": "Nakagawa Kabuki Theater is, without a doubt, the most magnificent building in the district. It is a point of pride for Kabuki residents, who always point it out to visiting tourists."
+        "description": "Five floors house a theater modeled on a famous Tokyo stage. Kabuki residents proudly show the building to visitors."
       },
       "KB15": {
         "name": "No-Tell Motel",
-        "description": "A five-story, automated motel obviously built to accommodate illicit meetings and illegal transactions. No one enters this building for innocent reasons."
+        "description": "Five automated floors offer privacy for illicit deals. Security systems can flood rooms with sedative."
       },
       "KB16": {
         "name": "Oasis (Kabuki)",
-        "description": "No one but the store’s owner wants this (in)convenience store in Kabuki."
+        "description": "Continental Brands keeps rebuilding this unpopular convenience store. Tyger Claws, G3 and even a local mahjong club have taken turns wrecking it."
       },
       "KB17": {
         "name": "Rokumei-kan",
-        "description": "The manager, YouYou (Rockerboy 4), is a bishōjo maid FBC equipped with titanium deer-antlers as weapons. Afternoon tea, complete with a tasty pastry treat, is served with love for 50eb per visit."
+        "description": "A costumed staff serves drinks and pastries in peaceful surroundings. A visit costs 50eb."
       },
       "KB18": {
         "name": "Sanroo Neuro-land",
-        "description": "The anime-themed gang adores Sanroo weapons and will throw down without hesitation if anyone threatens – or mocks – the store or its wares."
+        "description": "Sanroo keeps its offices in Old Japantown. Customers visit Kabuki to browse the showroom."
       },
       "KB19": {
         "name": "Segotari HQ/EXCEL-1",
-        "description": "Segotari’s offices occupy the upper levels, but they aren’t important, because the bottom nine floors are the home of Segotari Station EXCEL-1!!! Forget Playland by the Sea."
+        "description": "The world’s largest game publisher runs regional operations here. The complex includes a hotel."
       },
       "KB20": {
         "name": "Tengen Towers",
-        "description": "The first three floors of the building are shared by the two towers. They house retail stores and showrooms, as well as a clinic for cyberware implantation and maintenance."
+        "description": "Kiroshi and Kendachi share this twin-tower complex. Both maintain regional headquarters here."
       },
       "KB21": {
         "name": "Toranoko Gakuen",
-        "description": "Toranoko Gakuen is an orphanage run by the Tyger Claws. Children who live here receive vocational training with an eye towards graduating to factory work for NCCS member companies in Watson."
+        "description": "The Tyger Claws train orphans for factory jobs in Watson. The children’s fierce loyalty fuels rumors of brainwashing through braindance."
       },
       "KB22": {
         "name": "Tyger Dojo/Tora-no-Ana",
@@ -2884,7 +2881,7 @@
       },
       "KB24": {
         "name": "Yum Seng",
-        "description": "Yum Seng is an upscale restaurant and karaoke bar famous for its gorgeous, bodysculpted hosts and hostesses. The seafood is the absolute best in Night City, and the karaoke boxes are soundproofed."
+        "description": "Sculpted hosts entertain diners at this upscale restaurant. Karaoke rounds out the evening."
       },
       "NW1": {
         "name": "Aerocab",
@@ -2896,7 +2893,7 @@
       },
       "NW3": {
         "name": "Canalside Plaza",
-        "description": "The plaza also features Rick Shaw’s Taxi Service, a Capitán Caliente restaurant, Hardware Value, The Mane Event hair and nail salon, an Oasis, Takayuki Law, and the Armory Pawn Shop."
+        "description": "Sizzle Jams scouts talent from this southern strip mall. Lawyers and pawnbrokers work nearby."
       },
       "NW4": {
         "name": "Chatelaine’s",
@@ -2936,7 +2933,7 @@
       },
       "NW13": {
         "name": "Megabuilding H6 Construction Site",
-        "description": "When I write \"construction site,\" what I really mean is a \"gigantic, fenced-in empty lot.\" Space has been cleared for H6, but work on the building hasn't begun."
+        "description": "A fence surrounds a vast empty plot. Builders cleared the site but have yet to deliver H6."
       },
       "NW14": {
         "name": "Net54 88.2",
@@ -2952,7 +2949,7 @@
       },
       "NW17": {
         "name": "Night City Firestation #1",
-        "description": "Night City Firestation #1 is the most functional and active public facility in New Westbrook. Fires are an ongoing danger for the district, since people here burn pretty much anything they can for heat and cooking."
+        "description": "Residents burn whatever they can find to cook and stay warm. Firefighters work constantly to keep blazes from spreading."
       },
       "NW18": {
         "name": "North Cargo Village",
@@ -2984,7 +2981,7 @@
       },
       "NW25": {
         "name": "WorldSat Communications Offices",
-        "description": "WorldSat’s Night City offices occupy a ridge at the northeast edge of New Westbrook. The cliffs were once popular with rock climbers and now offer another approach to the complex."
+        "description": "WorldSat occupies a ridge once popular with climbers. Steep cliffs guard the approach."
       },
       "CH1": {
         "name": "92.9 Night FM",
@@ -3000,7 +2997,7 @@
       },
       "CH4": {
         "name": "Charter Hill Museum of All Art",
-        "description": "If your ego is swollen, a visit to this upmarket art museum will show you your true place in the universe. Everyone, without exception, gets thoroughly scanned by attendants in white, second-skin bodysuits."
+        "description": "This prestigious museum caters to wealthy art lovers. Admission costs 100eb."
       },
       "CH5": {
         "name": "Checkpoint Lincoln",
@@ -3020,22 +3017,22 @@
       },
       "CH9": {
         "name": "Eye of the Tiger",
-        "description": "The Eye of the Tiger laser tag arena is the perfect spot for team building, dueling with rivals, and birthday parties."
+        "description": "Looking to experience the thrill of combat without risking life, limb, or your manicure? The Eye of the Tiger laser tag arena is the perfect spot for team building, dueling with rivals, and birthday parties."
       },
       "CH10": {
         "name": "The Flow Megachurch",
-        "description": "The Flow’s message – the more successful the Church, the more successful its members – is laser-targeted at low-level executives desperate to both climb the corporate ladder and fill the cavernous void in their souls."
+        "description": "Pastor Roger Joel Chandler promises junior executives a path to prosperity. He asks for tithes, sells coaching courses and broadcasts sermons day and night."
       },
       "CH11": {
         "name": "Hillside Country Club",
-        "description": "The residents of Charter Hill wish they could belong to the Executive Zone Country Club. Instead, they have to content themselves with membership in the Hillside Country Club."
+        "description": "Charter Hill residents gather here outside the executive social circuit. Weekend meals feature fresh meat."
       },
       "CH12": {
-        "name": "Hotel Muy Caros",
+        "name": "Hotel Muy Caro",
         "description": "Former actress Carolina Albaz owns this hotel. Guests can arrange entertainment through the house."
       },
       "CH13": {
-        "name": "L’Ermitage",
+        "name": "L'Ermitage",
         "description": "Staff keep these luxury apartments ready on an hour’s notice. Visitors can sublet them between tenants’ stays."
       },
       "CH14": {
@@ -3044,7 +3041,7 @@
       },
       "CH15": {
         "name": "Seral Grove",
-        "description": "Seral Grove is illegal in every way. City law prohibits burying the dead, and Netwatch probably wants to speak to whoever is in charge of the personality modeling."
+        "description": "An underground artwork became an exclusive cemetery. Only insiders know how to reach it."
       },
       "CH16": {
         "name": "Ward Security",
@@ -3052,7 +3049,7 @@
       },
       "CH17": {
         "name": "Your Neighborhood",
-        "description": "A Charter Hill suburb of look-alike houses and closely watched lawns. It attracts upper middle managers who aspire to an estate in the Executive Zone."
+        "description": "Rows of near-identical homes preserve suburban life. Residents often aspire to the Executive Zone."
       },
       "CH18": {
         "name": "Your Next Big Crèche",
@@ -3063,52 +3060,52 @@
         "description": "About twenty private estates occupy the zone. Lazarus drones and automated turrets guard homes ranging from compact mansions to sprawling compounds."
       },
       "EZ1a": {
-        "name": "Artyom Sokolov Residence",
-        "description": "One of several estates around the world belonging to Zhirafa CEO Artyom Sokolov. He rarely, if ever, stays here."
+        "name": "Artyom Sokolov",
+        "description": "One of many estates owned by the CEO of Zhirafa throughout the world as a sign of wealth. I have no evidence he’s ever actually slept here."
       },
       "EZ1b": {
-        "name": "Denny Residence",
-        "description": "The Executive Zone home of former Samurai and Mastermind drummer Denny."
+        "name": "Denny",
+        "description": "Ex-drummer for both Samurai and Mastermind. Denny occasionally allows her ex-mainline, Henry, to sleep off benders here."
       },
       "EZ1c": {
-        "name": "Eran Malour Residence",
-        "description": "Eran Malour’s mansion includes a workshop where the retired designer still experiments with new ideas. He shares the house with his granddaughter."
+        "name": "Eran Malour",
+        "description": "The famed firearms designer is mostly retired these days, but his mansion contains a workshop where he fiddles with new design ideas. He lives there with his granddaughter, MarieLouise (Netrunner 4)."
       },
       "EZ1d": {
-        "name": "Kerry Eurodyne Residence",
-        "description": "Kerry Eurodyne owns this mansion, though he spends little time here or in Night City."
+        "name": "Kerry Eurodyne",
+        "description": "The chromatic rock legend has a mansion here, but doesn’t spend much time there — or in Night City in general."
       },
       "EZ1e": {
-        "name": "Franklin M’bolu Residence",
-        "description": "The estate of the Orbital Air executive overseeing the spaceport project. Its outer walls were once painted with “Save Morro Rock.”"
+        "name": "Franklin M’bolu",
+        "description": "The Orbital Air engineer and executive in charge of the Night City Spaceport project. Last year, someone painted \"Save Morro Rock\" all over his estate’s outer walls."
       },
       "EZ1f": {
-        "name": "Heather Stein Residence",
-        "description": "The home of Heather Stein, inventor of Biotechnica Realgrass and a former president of the local homeowners’ association."
+        "name": "Heather Stein",
+        "description": "The inventor of Realgrass is Biotechnica’s highest-paid employee in Night City. She wants to reclaim the HOA presidency at the next election."
       },
       "EZ1g": {
-        "name": "Jami \"Sharkeater\" Tealov Residence",
-        "description": "The Executive Zone estate of SovOil’s local chief. It shares a border with the estate of Petrochem executive Billy Joe Brentwood."
+        "name": "Jami \"Sharkeater\" Tealov",
+        "description": "Exec in charge of SovOil’s Night City branch. His estate borders Billy Joe Brentwood’s."
       },
       "EZ1h": {
-        "name": "Karen Davies Residence",
-        "description": "The home of Pol-Bud’s regional director and president of the local homeowners’ association. The property is kept in strict compliance with HOA rules."
+        "name": "Karen Davies",
+        "description": "Davies directs regional operations for Pol-Bud, which owns a factory, mine and town outside the city. As HOA president, she keeps her estate strictly up to code."
       },
       "EZ1i": {
-        "name": "Michiko Sanderson Residence",
-        "description": "The mansion where Michiko Sanderson lives with her husband. Danger Gal provides security here."
+        "name": "Michiko Sanderson",
+        "description": "The mansion she and her husband reside in is the exception to the rule as it is notably guarded by Danger Gal and not Lazarus."
       },
       "EZ1j": {
-        "name": "Mister Kernaghan Residence",
-        "description": "An Executive Zone estate belonging to Mister Kernaghan, the Fixer who sources everything from party supplies to luxury installations for the district’s residents."
+        "name": "Mister Kernaghan",
+        "description": "Executive Zone residents call this high-end Fixer for anything from a lavish party to an infinity pool. He can even track down a missing heir in a Combat Zone."
       },
       "EZ1k": {
-        "name": "William Joseph \"Billy Joe\" Brentwood Residence",
-        "description": "The estate of Petrochem’s Night City chief. It borders the property of his SovOil counterpart, Jami Tealov."
+        "name": "William Joseph \"Billy Joe\" Brentwood",
+        "description": "Exec in charge of Petrochem’s Night City branch. His estate borders Jami Tealov’s."
       },
       "EZ1l": {
-        "name": "UR Residence",
-        "description": "Ziggurat CEO UR keeps an estate here. Drones run by an elaborate NET Architecture do the household work."
+        "name": "UR",
+        "description": "The CEO of Ziggurat keeps an estate here. He uses drones instead of servants, all operated by what might be Night City’s most complex and elaborate NET Architecture."
       },
       "EZ2": {
         "name": "Executive Zone Casino/Country Club",
@@ -3116,11 +3113,11 @@
       },
       "EZ3": {
         "name": "Firebird Tearoom & Steam Baths",
-        "description": "A Slavic-style tearoom with attached steam baths. Another favored meeting place, the tearoom is where residents bring potential business partners to engage in shadier dealings."
+        "description": "Residents meet over tea in Slavic surroundings. Cold pools await bathers after a steam."
       },
       "EZ4": {
         "name": "Groundskeeper Shed",
-        "description": "Keeping up the grounds of the Executive Zone is mostly done remotely by heliophobic Netrunners from comfortable chairs in the Shed."
+        "description": "Netrunners control the Executive Zone’s sprinklers and fertilizer systems from this shed. Drones mow the lawns and prune the gardens."
       },
       "EZ5": {
         "name": "Growing Shoots Daycare",
@@ -3136,7 +3133,7 @@
       },
       "EZ8": {
         "name": "Monorail Station",
-        "description": "The Executive Monorail begins here. The private, members-only service stops at Charter Hill before continuing to corporate facilities around Night City."
+        "description": "Executives travel by private monorail. Security checks for stowaways and hidden microphones."
       },
       "EZ9": {
         "name": "Oasis (Exec Zone)",
@@ -3160,7 +3157,7 @@
       },
       "HD4": {
         "name": "Greenbox Storage Units",
-        "description": "These storage units are armored and climate-controlled. Renters should only be using these cubes for storage, but we all know how hard it can be to find affordable housing in Night City."
+        "description": "Some renters sleep in armored storage units with climate control. They make do without kitchens, showers or toilets."
       },
       "HD5": {
         "name": "HF&S Construction",
@@ -3168,7 +3165,7 @@
       },
       "HD6": {
         "name": "LoadStar Continental Shipping",
-        "description": "Three years ago, Continental Brands’ CEO Olivia Forsythe got sick of paying nomads to transport the company’s goods and founded LoadStar Continental Shipping."
+        "description": "Olivia Forsythe wanted to stop paying nomads for freight. Continental Brands started its own shipping operation."
       },
       "HD7": {
         "name": "Rail Yard",
@@ -3180,7 +3177,7 @@
       },
       "HD9": {
         "name": "SK Securities",
-        "description": "The headquarters of SK Securities: a nondescript pair of buildings where Andrea Lee carries out the totally legitimate business of operating the district."
+        "description": "Andrea Lee runs district affairs from twin bunkers. The Skiv Family also calls them headquarters."
       },
       "HD10": {
         "name": "Warehouse 13",
@@ -3196,7 +3193,7 @@
       },
       "NH3": {
         "name": "The Armory",
-        "description": "This nine-story, retrofitted National Guard armory has been standing strong since the 1950s, and it’s still packing plenty of heat."
+        "description": "Sixth Street occupies a nine-story National Guard armory. The gang modernized the 1950s fortifications."
       },
       "NH4": {
         "name": "Blue Air Studio Apartments",
@@ -3216,12 +3213,12 @@
       },
       "NH8": {
         "name": "The Forlorn Hope",
-        "description": "The Forlorn Hope began life as a bar catering to veterans of the Central American conflicts. Over time, it evolved into an edgerunner hangout bar.",
-        "notes": "John “The Professor” Freeman and Marianne reopened the bar here after the original in Little China burned down. If you’re running Tales of the RED: Hope Reborn, the bar is still open at site #3 in Little China and this building is vacant (Night City 2045, pp. 98 and 249)."
+        "description": "Veterans of Central American conflicts founded this bar. Edgerunners now come here to plan jobs in peace.",
+        "notes": "(If you are going to play Tales of the RED: Hope Reborn, use this entry, minus the last paragraph, but place it in Little China at position #3. This location is an empty husk.)"
       },
       "NH9": {
         "name": "Haven Spa & Recovery",
-        "description": "Haven Spa & Recovery promises an escape from the chaos of North Heywood, for those who can afford it. The spa offers trendy wellness and recovery treatments."
+        "description": "Affluent clients unwind in detox baths and neural recalibration pods. Massage chairs promise to balance their energy."
       },
       "NH10": {
         "name": "Haywire Circuit Gym",
@@ -3237,7 +3234,7 @@
       },
       "NH13": {
         "name": "The Night City Animal Shelter",
-        "description": "The Animal Shelter specializes in bodysculpting and medical treatment for exotics and bioexotics, but the clinic’s chief ripperdoc, Bee Eye NGO (Medtech 6), will help anyone who walks through the door with enough money."
+        "description": "The clinic specializes in medical care and bodysculpting for exotics and bioexotics. Chief ripperdoc Bee Eye NGO treats anyone who can pay."
       },
       "NH14": {
         "name": "North Heywood Civic Nexus",
@@ -3264,8 +3261,8 @@
         "description": "External monitors track the health of genetically engineered palms. Locals claim one tree eats rodents and the occasional drunk."
       },
       "NH18b": {
-        "name": "Breeze/Burning Bright Bodega",
-        "description": "Breeze sells locally made recreational drugs. It shares a building with Burning Bright Bodega, a corner shop run by local Fixer Ella Corella."
+        "name": "Breeze",
+        "description": "Nana and Pop Pop sell homemade recreational drugs. Customers trust the couple to keep secrets."
       },
       "NH18c": {
         "name": "The Palms",
@@ -3277,7 +3274,7 @@
       },
       "NH18e": {
         "name": "Xanadu",
-        "description": "Whether you’re looking for a night of skating or a place to dance your troubles away, Xanadu delivers. The Muses are part of the Wonderland Roller Derby League and regularly host bouts here."
+        "description": "The Woodland Park Muses run a disco roller rink. The club also hosts derby bouts."
       },
       "NH18f": {
         "name": "Zolletta",
@@ -3289,7 +3286,7 @@
       },
       "HI2": {
         "name": "Agron’s Boxed Lunches",
-        "description": "For many, that somewhere is Agron’s Boxed Lunches. Located in a concrete bunker by the water’s edge, Agron’s offers no seating and no choice."
+        "description": "Factory workers pay 10eb for a boxed meal at this waterfront bunker. There’s no seating and no choice of menu."
       },
       "HI3": {
         "name": "Arroyo Concern Offices",
@@ -3297,15 +3294,15 @@
       },
       "HI4": {
         "name": "Continental Brands Manufacturing",
-        "description": "Whatever it was, chances are it came out of the Continental Brands Manufacturing Complex. Try not to think about that too much if you ever visit the plant."
+        "description": "Continental Brands supplies much of the city’s food. Local production includes SCOP and Kibble."
       },
       "HI5": {
         "name": "D.V. Rambling Rose",
-        "description": "The D.V. Rambling Rose was in dry dock when the nuke struck, and she never left. Now the rusted hull of the ship sits amid the warehouses, factories, and facilities that make up the surrounding neighborhood."
+        "description": "The blast stranded this ship in dry dock. Families live in containers above a courier business."
       },
       "HI6": {
         "name": "GunMart Manufacturing",
-        "description": "Inside GunMart’s manufacturing plant, industrial robots dump machined components onto conveyor belts, then humans do the rest. Each worker has one specific task in the assembly process."
+        "description": "Industrial robots feed gun parts onto conveyors. Human workers keep the production line moving."
       },
       "HI7": {
         "name": "The Interchange",
@@ -3325,7 +3322,7 @@
       },
       "HI11": {
         "name": "Raven Microcybernetics Factory",
-        "description": "Raven’s factory is everything you’d envision for the brand: high-tech, sleek, reliable, and consistent. Each floor of the multi-story building is dedicated to a different product line."
+        "description": "Raven dedicates each building to a separate product line. Automation leaves the assembly halls almost empty."
       },
       "HI12": {
         "name": "Rocklin Augmentics Manufacturing",
@@ -3333,7 +3330,7 @@
       },
       "HI13": {
         "name": "The Rodeo",
-        "description": "Officially, the Rodeo is an out-of-service warehouse. Off the books, the Industrial Zone Skidz, a local roller derby squad, has moved in and claimed the space."
+        "description": "Official records list a vacant warehouse. The Industrial Zone Skidz use it for roller derby."
       },
       "HI14": {
         "name": "SovOil Plastics Plant",
@@ -3341,7 +3338,7 @@
       },
       "HI15": {
         "name": "Trauma Team Pharmaceutical Plant",
-        "description": "When Trauma Team adopted a regional model for manufacturing the pharmaceuticals its squads use on the job, it chose not to build a new plant. Instead, it purchased and moved into an old public works facility."
+        "description": "Trauma Team manufactures drugs locally for emergency crews. The plant supplies squads across the region."
       },
       "HI16": {
         "name": "Yang’s Wheels",
@@ -3361,11 +3358,11 @@
       },
       "SD1": {
         "name": "88.9 Nomad Presents Radio (NoPR)",
-        "description": "It’s run by the Breaker 1-9s, a large cross-nation nomad pack dedicated to operating a network of radio stations across North America."
+        "description": "The Breaker 1-9s broadcast news and commentary. Their programming reflects the city’s many languages."
       },
       "SD2": {
         "name": "Aldecaldo Camp",
-        "description": "Located by the base of the Coronado Dam, the word \"camp\" is misleading. The nomads have built an entire town of semi-permanent structures on the edge of the district."
+        "description": "A town at the foot of Coronado Dam anchors the Aldecaldos’ trade network. Nomads coordinate freight and labor contracts here."
       },
       "SD2a": {
         "name": "AllNations Construction",
@@ -3373,14 +3370,14 @@
       },
       "SD2b": {
         "name": "Bazaar El Saber",
-        "description": "Bazaar El Saber is a day market open to anyone. The items for sale change by the hour, but a keen bargain hunter can always find something interesting here."
+        "description": "Visiting nomads sell surplus goods here. Permanent merchants trade alongside traveling crews."
       },
       "SD2c": {
         "name": "Caitlin Market",
         "description": "Locals and visitors crowd the stalls near the camp entrance to buy groceries and guns. A towering Peacekeeper called Golem patrols the market."
       },
       "SD2d": {
-        "name": "Dr. Pedro Maria Gutierrez School",
+        "name": "Dr. Pedro María Gutierrez School",
         "description": "Nomad children attend classes here from kindergarten through high school. After eighth grade they choose general studies or trade training."
       },
       "SD2e": {
@@ -3393,11 +3390,11 @@
       },
       "SD2g": {
         "name": "Sol Canela Park",
-        "description": "This small recreational area is maintained by volunteers. Nomads with a green thumb plant and tend to the flowers and grass."
+        "description": "Volunteers maintain this small park. Nomad gardeners tend its flower beds."
       },
       "SD2h": {
         "name": "Tepui",
-        "description": "In the Camp, that \"somewhere\" is Tepui, a large parking lot powered by a chaotic tangle of cables and water hoses. No one is allowed to stay long term, but for up to a week, nomads in Night City can rest here."
+        "description": "Travelers park their customized kombis here overnight. Working sinks and toilets are available."
       },
       "SD3": {
         "name": "Aldecaldo Peacekeepers HQ",
@@ -3405,27 +3402,27 @@
       },
       "SD4": {
         "name": "Aldecaldo Warriors Track",
-        "description": "At least I got to try the fabled Warriors Nacho Thunderbowl (10eb). Maybe next time I’ll get to hear their squad chant blaring from the crowd."
+        "description": "The Warriors host roller derby bouts here. Fans greet the home team with a familiar chant."
       },
       "SD5": {
         "name": "Altar a Nuestra Señora de la Santa Muerte",
-        "description": "The altar is maintained by a man named Sebastian Ibarra (Rockerboy 4). He looks like a priest, counsels others like a priest, and the locals respect him like they’d respect a priest."
+        "description": "An abandoned Militech warehouse shelters a shrine to Holy Death. Nobody knows who placed it there."
       },
       "SD6": {
         "name": "Ciudad Techito",
-        "description": "This is Ciudad Techito (\"Lil’ Roof Town\"), and it’s a testament to the enduring spirit of Santo Domingo’s residents. In other districts, this might be a tent city."
+        "description": "Residents fit improvised homes into every available gap. The resulting neighborhood goes by Little Roof Town."
       },
       "SD7": {
         "name": "Coronado Dam",
-        "description": "This dam holds back Laguna Reservoir. Managed by Petrochem under contract, the dam provides Night City with drinking water."
+        "description": "Petrochem manages the dam under contract. It holds Laguna Reservoir back above Santo Domingo."
       },
       "SD8": {
         "name": "East Cargo Village",
-        "description": "Santo Domingo is no stranger to cargo container communities. One example is East Cargo Village, a space where many nomads bunk down for a month or two before hitting the road again."
+        "description": "Traveling nomads rent containers here for a month or two. The short commute to Aldecaldo Camp also attracts local workers."
       },
       "SD9": {
         "name": "Heywood Suites",
-        "description": "Here’s what you need to know: Heywood Suites is a cube hotel and apartment building stuffed under the New Pacific Highway."
+        "description": "Apartments and sleeping cubes share space under the highway. Traffic noise penetrates the rooms."
       },
       "SD10": {
         "name": "Hunger Street",
@@ -3433,19 +3430,19 @@
       },
       "SD11": {
         "name": "Live Wire Barb House",
-        "description": "He thought he’d asked for \"Barb Wire Live House\" and was surprised when what he received read \"Live Wire Barb House.\" Since Purple couldn’t afford to change it, he hung the sign, and a Santo Domingo institution was born."
+        "description": "Purple Poison meant to call the club Barb Wire Live House. When the sign arrived scrambled, a replacement cost too much."
       },
       "SD12": {
         "name": "María’s",
-        "description": "María’s is a family-owned beer tent so close to the outskirts that it is only technically in Night City. The name comes from its original owner: María Cruz, aka \"Viejita,\" who passed away about five years ago."
+        "description": "María Cruz’s relatives took over her beer tent after she died. It stands just inside city limits."
       },
       "SD13": {
         "name": "Megabuilding H4",
-        "description": "A few years ago, at the insistence of the Arroyo Concern, construction began on Megabuilding H4. It’s about one-third complete as of this writing."
+        "description": "Workers already crowd H4’s lower floors while construction continues overhead. Many commute to the Heywood Industrial Zone."
       },
       "SD14": {
         "name": "MetalStorm",
-        "description": "Then welcome to MetalStorm, the spiritual and cultural center of the FBC community in Night City. Located under the Pacifica Bridge, this bar feels absolutely indestructible."
+        "description": "Full-body converts gather at this bar under Pacifica Bridge. Solid metal fixtures stand up to the clientele."
       },
       "SD15": {
         "name": "NCPD Precinct #2",
@@ -3453,7 +3450,7 @@
       },
       "SD16": {
         "name": "Northern Light Supplies",
-        "description": "Because before Theresa Valentino’s election, it didn’t exist. Now, Northern Light Supplies vendits are everywhere in Santo Domingo."
+        "description": "Three trucks supply vending machines across Santo Domingo. The company appeared after Valentino’s election."
       },
       "SD17": {
         "name": "Salón de Valentino",
@@ -3473,11 +3470,11 @@
       },
       "PP2": {
         "name": "Bits’n’Bolts",
-        "description": "Bits’n’Bolts is where district workers go when they need a replacement tool or a piece of technology fixed. Patchz (Tech 3), the Tech who runs the place, is simple and honest."
+        "description": "District workers buy tools and get equipment repaired here. The owner makes clear when a rush job is only a temporary fix."
       },
       "PP3": {
         "name": "Cubeland by the Sea",
-        "description": "Some Playland by the Sea staff live here, but most residents are park enthusiasts who moved in because it's near enough to qualify for a discount ticket. The cheap rent gives them more to spend at the park."
+        "description": "Construction workers once filled this aging cube hotel. Cheap rooms leave visitors more money for the park."
       },
       "PP4": {
         "name": "Dream Forest Development",
@@ -3493,23 +3490,23 @@
       },
       "PP7": {
         "name": "Mister Rice Guy",
-        "description": "Mister Rice Guy is the place to go when you’re jonesing for a real fish fix."
+        "description": "Diners come here for real fish. Takeout orders miss out on the fortune."
       },
       "PP8": {
         "name": "Obsidian Equinox Marina & Docks",
-        "description": "Obsidian Equinox is where the upper crust of the Exec Zone and Charter Hill park those oversized status symbols for a whopping 1,000eb per month."
+        "description": "Executives pay 1,000eb a month to berth yachts here. An illicit braindance trade thrives around the docks."
       },
       "PP9": {
         "name": "Pacifica Arcology Ruins",
-        "description": "That’s the old Pacifica Arcology. It isn’t in Pacifica proper, but a frequent topic of bored speculation among residents."
+        "description": "The old arcology still protrudes from the sea. Locals advise against exploring the wreck."
       },
       "PP10": {
         "name": "Playhouse",
-        "description": "Playhouse is an apartment complex with a history. Not the most fun history, but, yeah, a history nonetheless. Once upon a time, DMS filmed a reality show called Playhouse here."
+        "description": "A deadly reality show made these apartments famous. The landlord insists all the hidden cameras are gone."
       },
       "PP11": {
         "name": "Pleasant Valley Apartments",
-        "description": "Eight stories of minimalistic heaven, if you’re into retro, low-tech living. The building employs no NET Architecture, features analog locks, and uses manual controls for lighting, climate control, and water."
+        "description": "Eight floors offer deliberately low-tech apartments. The building operates without a NET Architecture."
       },
       "PP12": {
         "name": "Pursuit Security Inc Showroom",
@@ -3517,23 +3514,23 @@
       },
       "PP13": {
         "name": "Quaid Winston Memorial De-Salinization Plant",
-        "description": "A desalination plant backed by Hydrosubsidium. It now works as intended, though most of its water goes to Playland by the Sea."
+        "description": "Quaid Winston won the first glass of treated water. A malfunction gave him a mouthful of seawater."
       },
       "PP14": {
         "name": "ShellShock Central",
-        "description": "Our local roller derby track is top-of-the-line, and damn, are we proud of it! Home of the Pacifica Sea Shells, the track sits right on the outskirts of Playland by the Sea."
+        "description": "Pacifica’s roller derby team plays beside Playland. A ticket receipt from that week’s bout earns a five percent park discount."
       },
       "PP15": {
         "name": "Scenic Cubes",
-        "description": "The view of the ocean from the roof is spectacular, so enjoy it, since the cubes don’t have windows. If you’re visiting, take time to admire the graffiti on each floor."
+        "description": "Neighbors gather at this cube hotel for drinks. Street art covers much of the property."
       },
       "PP16": {
         "name": "Smile Another Day",
-        "description": "That’s the purpose behind Smile Another Day. Go there to buy retired merch, scraps of decommissioned rides, tattered old costumes, and even decorative memorabilia."
+        "description": "Collectors buy retired Playland costumes and pieces of dismantled rides. Sixth Street guards the shop."
       },
       "PP17": {
         "name": "Stop. Shop. Stitch.",
-        "description": "This is a classic enemies to lovers story. Ruth Blue opened a bodega in the same building as a small Ripperdoc clinic run by Rohit Patel (Medtech 3)."
+        "description": "Ruth Blue opened a bodega alongside a ripperdoc. A bitter rivalry turned into romance."
       },
       "PP18": {
         "name": "Tanson Group Headquarters",
@@ -3549,15 +3546,15 @@
       },
       "PP21": {
         "name": "WNS Offices",
-        "description": "In this city, if you aren’t watching N54, you’re probably tuned into World News Service (WNS). The media corporation’s Night City office is the gaudy blue-and-white building on Riverway."
+        "description": "World News Service competes with Network 54 for viewers. Aspiring performers should read its contracts carefully."
       },
       "PP22": {
         "name": "The XX (The Twenty)",
-        "description": "The XX is a classic dive bar – in the best sense of the term – owned by punk band Breakfist."
+        "description": "Punk band Breakfist owns this alcohol-free dive. The juice bar opens at three in the afternoon."
       },
       "RC1": {
         "name": "106.9 Sangre y arena",
-        "description": "I swear, 106.9 Sangre y arena stays on the air through sheer force of will. The concrete bunker has survived sieges by gangs, by scavvers, and by mobs angry that the DJs speak mostly Spanish on the air."
+        "description": "DJs broadcast mostly in Spanish from a concrete bunker. Their signal barely reaches beyond the district."
       },
       "RC2": {
         "name": "Albino Alligator Car Wash",
@@ -3565,7 +3562,7 @@
       },
       "RC3": {
         "name": "Bread and Roses",
-        "description": "Bread and Roses used to be a mini-golf course. Now, it's Dirty Hippies central. The holes have been torn up to make room for whatever weeds will grow with scarce water beneath the NorCal sunlight."
+        "description": "The Dirty Hippies grow drugs on a former miniature golf course. Old storage sheds serve as drying rooms."
       },
       "RC4": {
         "name": "Coronado Heights",
@@ -3592,12 +3589,12 @@
         "description": "The Voodoo Boys fortified an old multiplex. They use it as their Rancho Coronado headquarters."
       },
       "RC10": {
-        "name": "Jack ‘N’ the Green",
+        "name": "Jack 'N' the Green",
         "description": "Cheech’s crew reclaimed a derelict Petrochem subdivision. Its yards now form the city’s largest guerrilla garden."
       },
       "RC11": {
         "name": "Minimallism",
-        "description": "Before the 4th Corporate War, Minimallism was beaverville nirvana. A temple to the three Cs: commerce, consumption, and capital."
+        "description": "This mall once catered to prosperous suburban shoppers. A bodega now operates in the former food court."
       },
       "OU1": {
         "name": "107.3 Morro Rock Radio",
@@ -3605,7 +3602,7 @@
       },
       "OU2a": {
         "name": "Edgewood Farm",
-        "description": "A dairy farm owned by the Harris family. Despite extensive tinkering by Biotechnica, the cows are not thriving in the modern California environment."
+        "description": "A dairy farm owned by the Harris family. Despite extensive tinkering by Biotechnica, the cows are not thriving in the modern California environment. Multiple turrets protect the barn and house."
       },
       "OU2c": {
         "name": "Poppy Farm",
@@ -3613,7 +3610,7 @@
       },
       "OU3": {
         "name": "Jackson Plains Regional Airport",
-        "description": "Following the 4th Corporate War, the Scannelli-Odujinrin clan of Highriders descended to Earth, built a network of compact regional airports across North America, and recruited Folk Nation pilots to fly between them."
+        "description": "Highriders built this airport as part of a continental network. Folk Nation pilots fly between its hubs."
       },
       "OU4": {
         "name": "Laguna Bend",
@@ -3628,8 +3625,8 @@
         "description": "Richard Night dreamed of launching freight into orbit. Night Corp revived his spaceport plans in 2035."
       },
       "OU8": {
-        "name": "Militech Ballistics & Explosives Range",
-        "description": "Militech isn’t stupid enough to run large-scale live fire/ explosive exercises in the city. Instead, its employees travel north into the Outskirts and blow up shit there, instead!"
+        "name": "Militech Ballistics and Explosives Range",
+        "description": "Militech tests explosives and live ammunition outside the city. Other groups occasionally train here too."
       },
       "OU9": {
         "name": "Night Corp Solar Station",
@@ -3645,11 +3642,11 @@
       },
       "OU13": {
         "name": "Pol-Bud Miasto",
-        "description": "When Pol-Bud moved to the Outskirts, it didn’t just build industrial facilities. It also set up a town to house all of its workers."
+        "description": "Pol-Bud built a container town for its workers. The company owns everything from the homes to the bar and filling station."
       },
       "OU14": {
         "name": "Pol-Bud Mine",
-        "description": "Pol-Bud controls several mines across Northern and Southern California. The largest – currently – is a limestone mine located in the Outskirts outside Night City."
+        "description": "Two shifts keep Pol-Bud’s largest limestone mine running around the clock. Accidents are common and reporting is optional."
       },
       "OU15": {
         "name": "Sheriff’s Station",
@@ -3661,343 +3658,343 @@
       },
       "OU18": {
         "name": "Union Railroad Station",
-        "description": "Union Railroad Station serves as a major transfer point for trains carrying cargo in and out of Night City, making it a regular check-in spot for NorCal Marshals searching for smuggled goods or train robbers."
+        "description": "The Groundhog Gulpers run this freight hub on computers too old for Netrunners to hack. NorCal Marshals regularly check for smugglers and train robbers."
       },
       "PL1": {
         "name": "Playland by the Sea",
-        "description": "A 24-hour theme park and resort in Pacifica Playground, operated by Tower of Dark."
+        "description": "Six themed lands welcome visitors around the clock. Guests divide their time between rides and resort restaurants."
       },
       "TR1": {
         "name": "Muren Street",
-        "description": "Watson Development stop on the NCART Red Line at Muren Street."
+        "description": "NCART Red Line"
       },
       "TR2": {
         "name": "Ackerman Avenue",
-        "description": "Watson Development stop on the NCART Red Line at Ackerman Avenue."
+        "description": "NCART Red Line"
       },
       "TR3": {
         "name": "Eisenhower Street",
-        "description": "Watson Development stop on the NCART Red Line at Eisenhower Street."
+        "description": "NCART Red Line"
       },
       "TR4": {
         "name": "H10 Station",
-        "description": "An interchange next to Megabuilding H10 in Watson Development. It serves the Red and Green NCART lines."
+        "description": "NCART Red Line\nNCART Green Line"
       },
       "TR5": {
         "name": "Francis Drake Avenue",
-        "description": "Watson Development stop on the NCART Red Line at Francis Drake Avenue."
+        "description": "NCART Red Line"
       },
       "TR6": {
         "name": "Ferris Boulevard",
-        "description": "A Red and Blue NCART interchange on Ferris Boulevard in Little Europe."
+        "description": "NCART Red Line\nNCART Blue Line"
       },
       "TR7": {
         "name": "Stadium Station",
-        "description": "A Red Line NCART stop in Upper Marina, near McCartney Field Stadium."
+        "description": "NCART Red Line"
       },
       "TR8": {
         "name": "Pigeon Boulevard",
-        "description": "Little China stop on the NCART Red Line at Pigeon Boulevard."
+        "description": "NCART Red Line"
       },
       "TR9": {
         "name": "Kue Street",
-        "description": "Little China stop on the NCART Red Line at Kue Street."
+        "description": "NCART Red Line"
       },
       "TR10": {
         "name": "Heywood Docks Station",
-        "description": "Heywood Docks stop on the NCART Red Line at Heywood Docks Station."
+        "description": "NCART Red Line"
       },
       "TR11": {
         "name": "Industrial Zone Station",
-        "description": "A station in the Heywood Industrial Zone where the Red and Green NCART lines meet."
+        "description": "NCART Red Line\nNCART Green Line"
       },
       "TR12": {
         "name": "Kenson Street",
-        "description": "New Westbrook stop on the NCART Green Line at Kenson Street."
+        "description": "NCART Green Line"
       },
       "TR13": {
         "name": "Raymon Street",
-        "description": "New Westbrook stop on the NCART Green Line at Raymon Street."
+        "description": "NCART Green Line"
       },
       "TR14": {
         "name": "Charter Hill Station",
-        "description": "Charter Hill stop on the NCART Green Line at Charter Hill Station."
+        "description": "NCART Green Line"
       },
       "TR15": {
         "name": "Woodland Ave",
-        "description": "New Westbrook stop on the NCART Green Line at Woodland Ave."
+        "description": "NCART Green Line"
       },
       "TR16": {
         "name": "Pheasant Street",
-        "description": "North Heywood stop on the NCART Green Line at Pheasant Street."
+        "description": "NCART Green Line"
       },
       "TR17": {
         "name": "2nd Street",
-        "description": "Santo Domingo stop on the NCART Green Line at 2nd Street."
+        "description": "NCART Green Line"
       },
       "TR18": {
         "name": "Smith Street",
-        "description": "A Blue Line NCART stop on Smith Street in Little Europe."
+        "description": "NCART Blue Line"
       },
       "TR19": {
         "name": "Fisk Street",
-        "description": "A Blue Line NCART stop in Little Europe near the University District boundary."
+        "description": "NCART Blue Line"
       },
       "TR20": {
         "name": "Gold Beach Street",
-        "description": "Downtown stop on the NCART Blue Line at Gold Beach Street."
+        "description": "NCART Blue Line"
       },
       "TR21": {
         "name": "NCU Station",
-        "description": "A Blue Line NCART stop next to the Night City University campus."
+        "description": "NCART Blue Line"
       },
       "TR22": {
         "name": "Lake Park Station",
-        "description": "A Blue Line NCART stop near Lake Park Drive in the University District."
+        "description": "NCART Blue Line"
       },
       "TR23": {
         "name": "King Street",
-        "description": "A South Night City interchange between the Blue and Orange NCART lines."
+        "description": "NCART Blue Line\nNCART Orange Line"
       },
       "TR24": {
         "name": "Harlem Street",
-        "description": "The Glen stop on the NCART Blue Line at Harlem Street."
+        "description": "NCART Blue Line"
       },
       "TR25": {
         "name": "City Hall Station",
-        "description": "A Blue Line NCART station by City Hall in The Glen."
+        "description": "NCART Blue Line"
       },
       "TR26": {
         "name": "Spivey Street",
-        "description": "South Night City stop on the NCART Orange Line at Spivey Street."
+        "description": "NCART Orange Line"
       },
       "TR27": {
         "name": "Port Station",
-        "description": "An Orange Line NCART stop serving the Port of Night City."
+        "description": "NCART Orange Line"
       },
       "TR29": {
         "name": "McBride Street",
-        "description": "South Night City stop on the NCART Orange Line at McBride Street."
+        "description": "NCART Orange Line"
       },
       "TR30": {
         "name": "Kovaleski Street",
-        "description": "Pacifica Playground stop on the NCART Orange Line at Kovaleski Street."
+        "description": "NCART Orange Line"
       },
       "TR31": {
         "name": "Playland by the Sea Station",
-        "description": "An Orange Line NCART stop serving Playland by the Sea in Pacifica Playground."
+        "description": "NCART Orange Line"
       },
       "TR32": {
         "name": "Port of Night City Yard",
-        "description": "A freight rail yard in the Port of Night City, on the black cargo line."
+        "description": "Cargo Rail Line (Black)"
       },
       "TR33": {
         "name": "Heywood Docks Rail Yard",
-        "description": "The Heywood Docks cargo rail yard, close to the district’s Red Line passenger station."
+        "description": "Cargo Rail Line (Black)"
       },
       "TR37": {
-        "name": "Petrochem/SovOil Oil Refineries",
-        "description": "A freight rail stop serving the Petrochem and SovOil refineries north of Night City."
+        "name": "Petrochem/SoviOil Oil Refineries",
+        "description": "Cargo Rail Line (Black)"
       },
       "TR39": {
         "name": "Charter Hill Station",
-        "description": "A stop on the Executive Monorail in Charter Hill. The district also has an NCART station on the Green Line."
+        "description": "Executive Monorail (Purple)"
       },
       "TR40": {
         "name": "Ziggurat Station",
-        "description": "An Executive Monorail stop serving the Ziggurat headquarters in Upper Marina."
+        "description": "Executive Monorail (Purple)"
       },
       "TR41": {
         "name": "N54 Station",
-        "description": "Executive Monorail stop for N54 in New Westbrook."
+        "description": "Executive Monorail (Purple)"
       },
       "TR42": {
         "name": "Petrochem/SovOil Station",
-        "description": "Executive Monorail stop for Petrochem/SovOil in Watson Development."
+        "description": "Executive Monorail (Purple)"
       },
       "TR43": {
         "name": "Trauma Team Station",
-        "description": "Executive Monorail stop for Trauma Team in Watson Development."
+        "description": "Executive Monorail (Purple)"
       },
       "TR44": {
         "name": "Danger Gal Station",
-        "description": "An Executive Monorail stop serving Danger Gal’s facilities in Little Europe."
+        "description": "Executive Monorail (Purple)"
       },
       "TR45": {
         "name": "Continental Brands Station",
-        "description": "Executive Monorail stop for Continental Brands in Downtown."
+        "description": "Executive Monorail (Purple)"
       },
       "TR46": {
         "name": "Biotechnica Station",
-        "description": "An Executive Monorail stop next to the Biotechnica campus in the University District."
+        "description": "Executive Monorail (Purple)"
       },
       "TR47": {
         "name": "MA&F Station",
-        "description": "An Executive Monorail stop next to the Merrill, Asukaga & Finch offices in The Glen."
+        "description": "Executive Monorail (Purple)"
       },
       "TR48": {
         "name": "Sanroo Station",
-        "description": "Executive Monorail stop for Sanroo in Old Japantown."
+        "description": "Executive Monorail (Purple)"
       },
       "TR49": {
         "name": "Dynalar Station",
-        "description": "Executive Monorail stop for Dynalar in North Heywood."
+        "description": "Executive Monorail (Purple)"
       },
       "TR50": {
         "name": "Rocklin Augmentics Station",
-        "description": "Executive Monorail stop for Rocklin Augmentics in New Westbrook."
+        "description": "Executive Monorail (Purple)"
       },
       "BC6": {
         "name": "Bar of Gold",
-        "description": "A budget braindance den and dance club inside Megabuilding H4. It is a regular hangout for the Rat Kings."
+        "description": "A low-rent braindance den and dance club. Also a popular hangout for members of the Rat Kings."
       },
       "BC15": {
         "name": "Delta 777",
-        "description": "An upscale braindance parlor in Megabuilding H11. Its proprietor, Yumeko, is related to the head of the Kanzaki Family."
+        "description": "Boss Shin’s niece Yumeko runs this luxury braindance parlor. Rumors that the Kanzaki Family slips subliminal messages into recordings remain unproven."
       },
       "BC18": {
         "name": "Enervate",
-        "description": "An entertainment venue marked aboard the Ascension, a cruise liner moored in Pacifica Playground."
+        "description": "This lounge serves cocktails aboard the Ascension. The 20eb Tropical Elation mixes mango rum, banana and grenadine."
       },
       "BC21": {
         "name": "The Furnace",
-        "description": "A bar and bodega on the former factory floor of the Old Ironworks Building. Street food vendors rotate through the space."
+        "description": "Residents of the old ironworks share a bar and bodega. Street carts rotate through the same floor."
       },
       "BC24": {
         "name": "Hammer Me Nails",
-        "description": "A nail salon inside Megabuilding H10 and a spin-off of Hammered Up. Customers can get a drink with their manicure."
+        "description": "This is a spin-off of Hammered Up. Get smashed while you get your nails done."
       },
       "BC29": {
         "name": "Little Red Book",
-        "description": "A bar in the Hong Kong Market, set up in a tent to evoke a 1930s Shanghai speakeasy."
+        "description": "A tent bar recreates a 1930s Shanghai speakeasy. Patrons can order a shot of Maotai."
       },
       "BC36": {
         "name": "Night Owl Bar",
-        "description": "A top-floor bar in the Bay Bridge Residences. Independent Medias favor it as a place to talk and trade information."
+        "description": "Independent reporters frequent this top-floor bar around the clock. Mushroom beer runs 20eb a pint."
       },
       "BC38": {
         "name": "Randy Dandy",
-        "description": "A ferry that doubles as a bar in Flotsam. A retired sea captain known as the Skipper runs it and serves a house cocktail called the Blackbeard."
+        "description": "I’m personally fond of the Randy Dandy, a ferry/bar run by a retired ship’s captain known as the Skipper (Nomad 4). Try the Blackbeard: rum, ginger oil, and a squeeze of lime for 20eb."
       },
       "BC43": {
         "name": "Seacliff",
-        "description": "A poolside bar at the Executive Zone Casino and Country Club. Its signature cocktail is the Dragon’s Horn."
+        "description": "This popular poolside bar charges 100eb for a Dragon’s Horn. Rumor has it the cocktail contains blood from a cloned Komodo dragon."
       },
       "BC47": {
         "name": "The Crypt",
-        "description": "A neighborhood bar in the Boneyard. Its signature drink, the Monster Mash, mixes gin, club soda and berries grown nearby."
+        "description": "The Boneyard’s bar opens most nights. Its Monster Mash combines gin with local berries, lemon and soda."
       },
       "BC51": {
         "name": "Vodka Container",
-        "description": "A small bar on the first floor of Zhirafa MicroVillage, the conapt complex built for employees."
+        "description": "Zhirafa residents drink downstairs at this tiny bar. A shot of cheap vodka costs 5eb."
       },
       "BC24a": {
         "name": "Big H Casino",
-        "description": "A slot machine and pachinko parlor inside Megabuilding H10."
+        "description": "Despite its name, the Big H is actually a slot machine and pachinko parlor. It does host a monthly big-stakes poker game in the back for high rollers, though."
       },
       "MM1": {
         "name": "Ameku Clinic",
-        "description": "A clinic on the eighth floor of Tyger Works Tower in Kabuki, sharing the floor with the Yagami Law Offices. It serves the Tyger Claws exclusively."
+        "description": "Only Tyger Claws receive treatment here. The clinic shares a floor with the gang’s lawyers."
       },
       "MM2": {
         "name": "The Bonesetter",
-        "description": "A traditional osteopath with a stall in the Hong Kong Market. The Bonesetter treats people who would otherwise struggle to find affordable care in Little China."
+        "description": "Little China’s poorest residents rely on this traditional osteopath for fractures, sprains and basic dentistry. He turns away cases beyond his skills."
       },
       "MM4": {
-        "name": "Chopper’s Dental Office",
-        "description": "A dental clinic in Container Mart. Its ripperdocs provide routine dentistry and fit medical-grade cybernetic replacements."
+        "name": "Chopper's",
+        "description": "Not to be confused with the Little Europe bar of the same name, this Chopper’s is a dental office where ripperdocs can clean teeth, fill cavities, and install medical-grade cybernetic replacements."
       },
       "MM5": {
         "name": "Chrysalis Therapy",
-        "description": "A Brownstone Waterfront practice that combines drug treatment, talk therapy and braindance to treat technoshock and dissociative disorders."
+        "description": "An immersive drug, talk, and braindance therapy center specializing in treating technoshock and dissociative disorders."
       },
       "MM10": {
         "name": "Doc Miles",
-        "description": "A ripperdoc practice in a patched-up tent at Jodes Camp. Doc Miles and his apprentices install cyberware bought at the neighboring Nomad’s Market."
+        "description": "Doc Miles and his apprentices install chrome from the Nomad’s Market next door. Patients sit in an old dentist’s chair under patched canvas and share the doc’s tequila."
       },
       "MM11": {
         "name": "Doc Spindler",
-        "description": "A nomad-affiliated ripperdoc who works from a permanent stall at Bazaar El Saber in the Aldecaldo Camp."
+        "description": "Doc Spindler (Medtech 4) nomad-allied ripperdoc, works a permanent stall in the Bazaar."
       },
       "MM12": {
-        "name": "Doctor William Galen’s Medical Office",
-        "description": "The offices of a high-end surgeon in the Raven Microcybernetics building in The Glen."
+        "name": "Doctor William Galen",
+        "description": "The medical offices of Doctor William Galen (Medtech 7), a high-end surgeon."
       },
       "MM14": {
         "name": "DRGS 247 (The Glen)",
-        "description": "A DRGS 247 pharmacy next to Worthy Housing in The Glen. It stocks glucose-rich brain solution in bulk for full-body conversions."
+        "description": "On top of that, the containers are stacked next to a DRGS 247 that carries glucose-rich brain solution in bulk to satisfy those late night metal munchies."
       },
       "MM15": {
         "name": "E-Z Cyberware",
-        "description": "A ripperdoc practice on the sixth floor of Bristol Business Park. It offers custom cyberware installation and removal."
+        "description": "This sixth-floor ripperdoc installs and removes custom cyberware. Prices run high, but the work leaves few scars."
       },
       "MM16": {
         "name": "EverSmilE",
-        "description": "A bodysculpting clinic at the Dream Forest Development. It and its rival SykoStyles stage weekly contests in which the audience judges their work."
+        "description": "This clinic competes against SykoStyles each week. Spectators vote on the results of both teams’ bodysculpting."
       },
       "MM21": {
         "name": "H4 Clinic",
-        "description": "A busy ripperdoc clinic in Megabuilding H4. Staff can move paying patients up the appointment list."
+        "description": "A ripperdoc clinic. Always crowded, though the staff here are happy to \"find your reservation\" for a small fee. I haven’t confirmed it, but I have heard El Norte Cartel runs an identity-swap operation in the back."
       },
       "MM5a": {
         "name": "High T Medicine",
-        "description": "A sports medicine clinic in Brownstone Waterfront. Its clientele includes local athletes as well as golfers and yachters."
+        "description": "This sports clinic sees more middle-aged golfers and yacht owners than team athletes. Many come for testosterone shots or Mister Studd implants."
       },
       "MM4a": {
         "name": "Panik",
-        "description": "A salon in Container Mart that offers hand and foot care, from manicures and pedicures to fingertip fashionware."
+        "description": "A salon to take care of all your hand and footbased beauty needs, from traditional manicures and pedicures to fingertip fashionware."
       },
       "MM32": {
-        "name": "Rael Sanchez’s Clinic",
-        "description": "A private ripperdoc clinic on the fifth floor of New Libertine Tower. Rael provides care to clients of the Downtown Chamber of Commerce."
+        "name": "Rael Sanchez",
+        "description": "The Chamber’s pet ripperdoc, Rael Sanschez (Medtech 6), runs a private clinic on floor five."
       },
       "MM34": {
         "name": "The Samaritan",
-        "description": "Sara Snow’s clinic in Minimallism, operating out of a former bodysculpting salon."
+        "description": "Sara Snow treats patients in a converted beauty shop. Occasional discounts come with long waits and risky procedures."
       },
       "MM36": {
         "name": "Savage Docs North",
-        "description": "An experimental branch of Savage Docs inside Megabuilding H11. The branch has only two Medtechs on duty."
+        "description": "This experimental new branch location for South Night City’s most reliable ripperdoc clinic only has two Medtechs on duty, so be prepared for a wait."
       },
       "MM37": {
         "name": "Skinlight",
-        "description": "A cosmetic body shop in Crystal Park Market with a wide selection of fashionware."
+        "description": "\"When you want to light up the Dark Future!\" A cosmetic body shop. Most fashionware options are available."
       },
       "MM16a": {
         "name": "SykoStyles",
-        "description": "A bodysculpting clinic at the Dream Forest Development. The clinic competes with EverSmilE in weekly audience-judged face-offs."
+        "description": "SykoStyles enters a freshly sculpted client in a weekly contest. The crowd picks a winner against rival EverSmilE."
       },
       "MM40": {
         "name": "Truvy's Salon",
-        "description": "A salon at Sleepeasy Home Solutions offering hair care, nail upgrades, skin tightening and fashionware installation."
+        "description": "A one-stop shop for hair care, nail upgrades, and skin tightening. Truvy (Medtech 2) is a deft hand when it comes to installing fashionware."
       },
       "MM41": {
         "name": "Armory Pawn Shop",
-        "description": "A pawn shop among the businesses inside Canalside Plaza in New Westbrook."
+        "description": "The plaza also features Rick Shaw’s Taxi Service, a Capitán Caliente restaurant, Hardware Value, The Mane Event hair and nail salon, an Oasis, Takayuki Law, and the Armory Pawn Shop."
       },
       "MM45": {
         "name": "Combat Concierge",
-        "description": "A lobby bodega in the Bay Bridge Residences. It sells food, weapons and ammunition, repairs armor and can arrange an armed escort."
+        "description": "At the Combat Concierge bodega in the lobby, you can not only buy SCOP noodles, but also hire an armed escort to or from the building, buy weapons and ammunition, and get your armor repaired."
       },
       "MM10a": {
         "name": "The Nomad's Market",
-        "description": "A market housed in five adjacent containers in Jodes Camp. It sells goods brought in by the nomads, including cyberware customers can have installed next door."
+        "description": "The Jodes sell uncommitted stock from five containers. Shoppers can buy food or upgrade a vehicle."
       },
       "MM57": {
         "name": "Oasis Megamart",
-        "description": "A public-facing megamart at the Continental Brands Office complex. It sells inexpensive goods, Kibble, drinks and packaged SCOP."
+        "description": "Visitors buy cheap plastic goods and try new Kibble flavors. Tickets grant access to a factory tour."
       },
       "MM58": {
         "name": "Piccolo",
-        "description": "A bodega in a shed attached to one of the SK Securities buildings in Heywood Docks. Local laborers buy Kibble and Smash here."
+        "description": "A shed attached to the side of one of the buildings houses Piccolo, a small bodega where laborers can trade their paychecks for Kibble and Smash."
       },
       "MM16b": {
         "name": "Roots of the Forest",
-        "description": "The Dream Forest Development’s basement shopping hub, with restaurants, shops, spas and arcades."
+        "description": "Dream Forest’s basement recreates a prewar mall. Restaurants and galleries share space with spas and arcades."
       },
       "MM34a": {
         "name": "XOOX",
-        "description": "A bodega in Minimallism’s former food court. It stocks goods brought in by associates of the Steel Vaqueros."
+        "description": "Relatives of the Steel Vaqueros run a bodega in Minimallism’s abandoned food court. The nomads replenish its shelves whenever they visit Night City."
       }
     }
   }

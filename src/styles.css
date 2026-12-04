@@ -315,6 +315,8 @@ button:hover, select:hover { border-color: var(--accent); }
   line-height: 1.55;
 }
 
+.location-record > p:first-of-type { white-space: pre-line; }
+
 .location-source {
   display: block;
   margin-top: 2px;
