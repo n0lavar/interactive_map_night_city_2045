@@ -15,3 +15,7 @@ $RECYCLE.BIN/
 /.pnpm-store/
 /dist/
 /public/map/
+
+# Local environment and logs
+.env*
+*.log

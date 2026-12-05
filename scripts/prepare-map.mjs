@@ -1,5 +1,5 @@
-import { mkdir, readFile } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
+import { mkdir, readdir, readFile, rm } from 'node:fs/promises';
+import { basename, dirname, resolve } from 'node:path';
 import sharp from 'sharp';
 import { recolorDistricts } from './district-artwork.mjs';
 import { validateRoadNetwork } from './validate-road-network.mjs';
@@ -11,6 +11,9 @@ const sourceIdPattern = /^[a-z][a-z0-9_-]*$/;
 const codePattern = /^(?:[A-Z]|[A-Z]+\d+[a-z]?)$/;
 const tagPathPattern = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?:\.[a-z][a-z0-9]*(?:-[a-z0-9]+)*)*$/;
 
+if (![tileBaseUrl, districtTileBaseUrl].every((url) => /^map\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(url))) {
+  throw new Error('Tile base URLs must name a versioned directory such as map/night-city-2045-v1/.');
+}
 if (schemaVersion !== 5) {
   throw new Error(`Unsupported point catalog version: ${schemaVersion}`);
 }
@@ -319,4 +322,13 @@ async function writeZoomify(image, baseUrl) {
 await writeZoomify(artwork.clone(), tileBaseUrl);
 const districtArtwork = await recolorDistricts(artwork, districtOutlines, districtCodes, districtColors, districtTintExclusions);
 await writeZoomify(districtArtwork, districtTileBaseUrl);
+
+// public/map holds generated pyramids only. Remove superseded versions and libvips metadata
+// so that the static build ships just the tiles referenced by data/map.json.
+const tileDirectory = resolve('public/map');
+const currentPyramids = new Set([tileBaseUrl, districtTileBaseUrl].map((url) => basename(resolve('public', url))));
+for (const entry of await readdir(tileDirectory, { withFileTypes: true })) {
+  if (entry.isDirectory() && currentPyramids.has(entry.name)) continue;
+  await rm(resolve(tileDirectory, entry.name), { recursive: true, force: true });
+}
 console.log(`Prepared Zoomify tiles for ${points.length} map points and ${locationKeys.size} locations.`);

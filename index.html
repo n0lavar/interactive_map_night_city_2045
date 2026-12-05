@@ -4,7 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#111319" />
-    <title></title>
+    <meta name="description" content="Unofficial interactive map of Night City for Cyberpunk RED 2045: points of interest, districts, transit lines, and route planning." />
+    <title>Night City 2045</title>
   </head>
   <body>
     <header class="toolbar">
@@ -19,9 +20,8 @@
     </header>
     <main class="map-panel">
       <div id="map" class="map" tabindex="0" role="region"></div>
-      <p id="map-startup" class="map-startup" role="status">
-        <code>pnpm dev</code> · <a href="http://26.162.33.140:5174/">http://26.162.33.140:5174/</a>
-      </p>
+      <p id="map-startup" class="map-startup" role="status">Loading map…</p>
+      <noscript><p class="map-startup">This map requires JavaScript.</p></noscript>
       <div class="map-controls" role="group">
         <button id="zoom-in" type="button">+</button>
         <button id="zoom-out" type="button">−</button>

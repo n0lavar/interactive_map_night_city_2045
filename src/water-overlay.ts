@@ -2,9 +2,10 @@ import ImageLayer from 'ol/layer/Image.js';
 import type Projection from 'ol/proj/Projection.js';
 import ImageStatic from 'ol/source/ImageStatic.js';
 import { height, width } from '../data/map.json';
-import { cellSize, rows } from '../data/water-mask.json';
 
-function waterImage(projection: Projection) {
+async function waterImage(projection: Projection) {
+  // The mask is only needed for this diagnostic overlay, so keep it out of the startup bundle.
+  const { cellSize, rows } = (await import('../data/water-mask.json')).default;
   const canvas = document.createElement('canvas');
   canvas.width = Math.ceil(width / cellSize);
   canvas.height = rows.length;
@@ -28,11 +29,16 @@ export function createWaterOverlay(projection: Projection) {
     extent: [0, 0, width, height],
     visible: false,
   });
+  let source: Promise<void> | undefined;
   return {
     layer,
     setVisible(visible: boolean) {
-      if (visible && !layer.getSource()) layer.setSource(waterImage(projection));
       layer.setVisible(visible);
+      if (!visible) return;
+      source ??= waterImage(projection).then((image) => layer.setSource(image)).catch((error) => {
+        source = undefined;
+        console.error('Could not load the water mask', error);
+      });
     },
   };
 }

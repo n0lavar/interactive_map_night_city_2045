@@ -110,10 +110,13 @@ function labelLayout(text: string, halfWidth: number, halfHeight: number) {
 }
 
 type PublicationLocation = { code: string; tags?: string[]; security?: SecurityFields[] };
-const publications = import.meta.glob<PublicationLocation[]>(['../data/*.json', '!../data/road-network.json'], {
-  eager: true,
-  import: 'default',
-});
+// Publication files share data/ with the other catalogs. Exclude the large lazily loaded ones,
+// which would otherwise be bundled eagerly with the startup code.
+const publications = import.meta.glob<PublicationLocation[]>([
+  '../data/*.json',
+  '!../data/road-network.json',
+  '!../data/water-mask.json',
+], { eager: true, import: 'default' });
 const locationsByReference = new Map<string, PublicationLocation & { filterTags: string[] }>(sources.flatMap((source) =>
   publications[`../data/${source}.json`].map((location) => {
     const tags = location.tags ?? [];
@@ -233,7 +236,6 @@ let gpsActive = false;
 
 rememberControls(document.body);
 fitMapMenus(document.querySelector<HTMLElement>('.map-menus')!);
-startup.hidden = true;
 let localization: Localization | undefined;
 let selected: Feature<Point> | undefined;
 let selectedReference: string | undefined;
