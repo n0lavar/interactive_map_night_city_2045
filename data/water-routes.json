@@ -1,0 +1,53 @@
+{
+  "mapId": "night-city-2045-v1",
+  "terminals": {
+    "night_city_2045:BC38": [1704.8, 5749.8],
+    "cargo_containers_and_cube_hotels:CH1": [1580, 3810],
+    "night_city_2045:PN5": [1538.2, 5741.7],
+    "night_city_2045:PN7": [1853.3, 5380.5],
+    "night_city_2045:PP8": [2084.6, 6565.6],
+    "night_city_2045:UM20": [3386, 4016],
+    "night_city_2045:UM23": [3014.9, 4000.5],
+    "night_city_2045:UM33": [3594.7, 3631.3],
+    "night_city_2045:WD4": [2825.5, 1579.1]
+  },
+  "shoreAccess": {
+    "night_city_2045:PN7": [1877, 5405],
+    "night_city_2045:PP8": [2085, 6578],
+    "night_city_2045:WD4": [2894, 1631]
+  },
+  "junctions": {
+    "north-channel": [1440, 2570],
+    "morro-channel": [1805, 3925],
+    "port-channel": [1621, 5405],
+    "flotsam-channel": [1621, 5745],
+    "south-channel": [1580, 6230],
+    "marina-channel": [3014.9, 3925],
+    "upper-marina-channel": [3380, 3925]
+  },
+  "ferryServices": {
+    "ferry": ["cargo_containers_and_cube_hotels:CH1", "night_city_2045:PN7"],
+    "randyDandy": ["night_city_2045:PN5", "night_city_2045:BC38", "night_city_2045:PN7"]
+  },
+  "channels": [
+    { "from": "night_city_2045:WD4", "to": "north-channel", "via": [[1650, 2220]] },
+    { "from": "north-channel", "to": "morro-channel", "via": [[1230, 2920], [1780, 3670]] },
+    { "from": "morro-channel", "to": "cargo_containers_and_cube_hotels:CH1", "via": [] },
+    { "from": "morro-channel", "to": "port-channel", "via": [[1550, 4520]] },
+    { "from": "port-channel", "to": "night_city_2045:PN7", "via": [] },
+    { "from": "port-channel", "to": "flotsam-channel", "via": [] },
+    { "from": "flotsam-channel", "to": "night_city_2045:PN5", "via": [] },
+    { "from": "flotsam-channel", "to": "night_city_2045:BC38", "via": [] },
+    { "from": "flotsam-channel", "to": "south-channel", "via": [] },
+    { "from": "south-channel", "to": "night_city_2045:PP8", "via": [] },
+    { "from": "morro-channel", "to": "marina-channel", "via": [] },
+    { "from": "marina-channel", "to": "night_city_2045:UM23", "via": [] },
+    { "from": "marina-channel", "to": "upper-marina-channel", "via": [] },
+    { "from": "upper-marina-channel", "to": "night_city_2045:UM20", "via": [] },
+    { "from": "upper-marina-channel", "to": "night_city_2045:UM33", "via": [[3567, 3690]] }
+  ],
+  "continuations": [
+    { "from": "north-channel", "path": [[0, 1690]] },
+    { "from": "south-channel", "path": [[0, 7420]] }
+  ]
+}

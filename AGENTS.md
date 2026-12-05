@@ -3,7 +3,7 @@
 ## Working agreement
 
 - When the user asks a question, answer it directly. If the answer suggests a change, propose a plan and wait for the user to approve it before implementing. An explicit request to make a change authorizes that change.
-- Serve the local map at `http://127.0.0.1:5173/` in both development and preview. Pass `--port 5173 --strictPort` to Vite. Before starting, stop any existing server for this project. If a different service owns the port, report the conflict and wait for it to be resolved.
+- Serve the local map at `http://26.162.33.140:5174/` in both development and preview. Pass `--port 5174 --strictPort` to Vite. Before starting, stop any existing server for this project. If a different service owns the port, report the conflict and wait for it to be resolved.
 
 ## Project scope
 

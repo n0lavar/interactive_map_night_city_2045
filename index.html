@@ -20,7 +20,7 @@
     <main class="map-panel">
       <div id="map" class="map" tabindex="0" role="region"></div>
       <p id="map-startup" class="map-startup" role="status">
-        <code>pnpm dev</code> · <a href="http://127.0.0.1:5173/">http://127.0.0.1:5173/</a>
+        <code>pnpm dev</code> · <a href="http://26.162.33.140:5174/">http://26.162.33.140:5174/</a>
       </p>
       <div class="map-controls" role="group">
         <button id="zoom-in" type="button">+</button>
@@ -67,9 +67,9 @@
             <div class="map-menu-group">
               <label><input id="show-locations" type="checkbox" checked /> <span id="show-locations-label"></span></label>
               <label><input id="show-districts" type="checkbox" /> <span id="show-districts-label"></span></label>
-              <label><input id="show-street-names" type="checkbox" checked /> <span id="show-street-names-label"></span></label>
+              <label><input id="show-street-names" type="checkbox" /> <span id="show-street-names-label"></span></label>
               <div class="transit-controls">
-                <label><input id="show-transit" type="checkbox" /> <span id="show-transit-label"></span></label>
+                <label><input id="show-transit" type="checkbox" checked /> <span id="show-transit-label"></span></label>
                 <button id="show-transit-stops" type="button"></button>
               </div>
             </div>
@@ -100,6 +100,10 @@
             <div class="gps-options" hidden>
               <label for="gps-mode" id="gps-mode-label"></label>
               <select id="gps-mode"></select>
+              <div class="gps-local-routes" hidden>
+                <label for="gps-local-route" id="gps-local-route-label"></label>
+                <select id="gps-local-route" data-no-preference></select>
+              </div>
               <label class="gps-monorail">
                 <input id="gps-monorail" type="checkbox" autocomplete="off" data-no-preference />
                 <span id="gps-monorail-label"></span>

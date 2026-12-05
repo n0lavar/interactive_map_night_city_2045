@@ -24,10 +24,12 @@ import { labelOverlapsBounds, overlaps, type Bounds } from './label-collisions.j
 import { loadLocale, type Locale, type Localization } from './locale.js';
 import { fitMapMenus } from './map-menu-layout.js';
 import { readPreference, rememberControls, saveControlPreference, writePreference } from './preferences.js';
+import { recordNotes } from './record-notes.js';
 import { securityDetails, type SecurityFields } from './security-details.js';
 import { createStreetLayers } from './streets.js';
 import { resolveTagIcons } from './tag-icons.js';
 import { createTransitLayer } from './transit.js';
+import { createWaterOverlay } from './water-overlay.js';
 
 const extent = [0, 0, width, height];
 const projection = new Projection({ code: id, units: 'pixels', extent });
@@ -141,6 +143,7 @@ const labelLayer = new VectorLayer({
 });
 const districts = createDistrictLayer();
 const transitLayer = createTransitLayer();
+const waterOverlay = createWaterOverlay(projection);
 const streets = createStreetLayers();
 const gps = createGpsPanel(showGpsRoute);
 const view = new View({
@@ -156,7 +159,7 @@ const map = new OpenLayersMap({
   interactions: defaultInteractions({ onFocusOnly: false }),
   layers: [
     new TileLayer({ source: tiles }), districtArtworkLayer, districts.layer, transitLayer,
-    streets.geometry, streets.selection, streets.names, markerLayer, labelLayer, gps.layer,
+    waterOverlay.layer, streets.geometry, streets.selection, streets.names, markerLayer, labelLayer, gps.layer,
   ],
   view,
 });
@@ -223,7 +226,9 @@ const showTransit = document.querySelector<HTMLInputElement>('#show-transit')!;
 const showTransitStops = document.querySelector<HTMLButtonElement>('#show-transit-stops')!;
 const showGmInformation = document.querySelector<HTMLInputElement>('#show-gm-information')!;
 const streetGeometryPreference = 'night-city-control:show-street-geometry';
+const waterOverlayPreference = 'night-city-control:show-water-contours';
 let showRoadGeometry = readPreference(streetGeometryPreference) === 'true';
+let showWaterOverlay = readPreference(waterOverlayPreference) === 'true';
 let gpsActive = false;
 
 rememberControls(document.body);
@@ -242,10 +247,11 @@ function updateLayerVisibility() {
   labelLayer.setVisible(!gpsActive);
   districtArtworkLayer.setVisible(!gpsActive && showDistricts.checked);
   districts.layer.setVisible(!gpsActive && showDistricts.checked);
-  transitLayer.setVisible(!gpsActive && showTransit.checked);
+  transitLayer.setVisible(showTransit.checked);
   streets.selection.setVisible(!gpsActive);
   streets.names.setVisible(!gpsActive && showStreetNames.checked);
   streets.setGeometryVisible(!gpsActive && showRoadGeometry);
+  waterOverlay.setVisible(showWaterOverlay);
 }
 
 function showGpsRoute(active: boolean, fit: boolean) {
@@ -351,14 +357,7 @@ function showSelection() {
       tagPaths.textContent = `${messages.locationTags}: ${tags.map(tagLabel).join(' · ')}`;
       record.append(tagPaths);
     }
-    if (text.notes) {
-      const notes = document.createElement('p');
-      const label = document.createElement('strong');
-      label.textContent = messages.locationNotes;
-      notes.className = 'location-notes';
-      notes.append(label, document.createTextNode(` ${text.notes}`));
-      record.append(notes);
-    }
+    if (text.notes) record.append(recordNotes(messages.locationNotes, text.notes));
     return record;
   }));
   detailsPanel.hidden = !selected;
@@ -457,14 +456,19 @@ closeButton.addEventListener('click', () => {
 });
 document.addEventListener('keydown', (event) => {
   const { key, target } = event;
-  if (key === '0') {
+  if (key === '0' || key === '9') {
     if (event.defaultPrevented || event.repeat || event.isComposing ||
         event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (target instanceof HTMLElement && (target.isContentEditable || target.closest('input, textarea, select'))) return;
 
-    showRoadGeometry = !showRoadGeometry;
+    if (key === '0') {
+      showRoadGeometry = !showRoadGeometry;
+      writePreference(streetGeometryPreference, String(showRoadGeometry));
+    } else {
+      showWaterOverlay = !showWaterOverlay;
+      writePreference(waterOverlayPreference, String(showWaterOverlay));
+    }
     updateLayerVisibility();
-    writePreference(streetGeometryPreference, String(showRoadGeometry));
     event.preventDefault();
     return;
   }

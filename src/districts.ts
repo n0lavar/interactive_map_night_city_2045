@@ -5,8 +5,10 @@ import VectorSource from 'ol/source/Vector.js';
 import { Fill, Stroke, Style } from 'ol/style.js';
 import outlines from '../data/district-outlines.json';
 import codes from '../data/districts.json';
+import { colors, unrated } from '../data/security-palette.json';
 import { imageToMap } from './coordinates.js';
 import type { Localization } from './locale.js';
+import { recordNotes } from './record-notes.js';
 import { securityDetails } from './security-details.js';
 
 export type DistrictId = keyof typeof outlines;
@@ -14,8 +16,10 @@ export type DistrictId = keyof typeof outlines;
 export function createDistrictLayer() {
   const fill = new Fill({ color: [0, 0, 0, 0] });
   const normal = new Style({ fill });
-  const colors = new Set(Object.values(codes).map(({ color }) => color));
-  const highlighted = new Map(Array.from(colors, (color) => [color, new Style({
+  const palette: Record<number, string> = colors;
+  const districtColors = new Map(Object.entries(codes).map(([id, { securityCode }]) =>
+    [id, securityCode === null ? unrated : palette[securityCode]]));
+  const highlighted = new Map(Array.from(new Set(districtColors.values()), (color) => [color, new Style({
     fill,
     stroke: new Stroke({ color, width: 2.5 }),
     zIndex: 1,
@@ -31,7 +35,7 @@ export function createDistrictLayer() {
     source: new VectorSource({ features }),
     style: (feature) => {
       const id: DistrictId = feature.get('districtId');
-      return id === selected ? highlighted.get(codes[id].color) : normal;
+      return id === selected ? highlighted.get(districtColors.get(id)!) : normal;
     },
   });
   return {
@@ -46,7 +50,7 @@ export function createDistrictLayer() {
 
 export function districtDetails(id: DistrictId, localization: Localization, showGmInformation: boolean) {
   const { districtText, publicationTitle } = localization;
-  const { name, description } = districtText(id);
+  const { name, description, notes } = districtText(id);
   const record = document.createElement('article');
   const header = document.createElement('header');
   const title = document.createElement('h2');
@@ -60,5 +64,6 @@ export function districtDetails(id: DistrictId, localization: Localization, show
   header.append(title, source);
   record.append(header, summary);
   if (showGmInformation) record.append(securityDetails(codes[id], localization));
+  if (notes) record.append(recordNotes(localization.messages.locationNotes, notes));
   return record;
 }

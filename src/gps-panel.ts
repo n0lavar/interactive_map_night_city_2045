@@ -15,7 +15,9 @@ import type { RouteStop, TaxiService, TravelMode, Trip } from './routing.js';
 import { executiveMonorail } from './transit.js';
 
 type Endpoint = { position: number[]; reference?: string };
-const travelModes: TravelMode[] = ['walk', 'car', 'taxi', 'transit'];
+type GpsMode = Exclude<TravelMode, 'water'>;
+type LocalRoute = 'walk' | 'water';
+const travelModes: GpsMode[] = ['walk', 'car', 'taxi', 'transit'];
 const references = points.flatMap(({ x, y, locations }) =>
   locations.map((reference): Endpoint & { reference: string } => ({ reference, position: [x, y] })));
 const endpointPreference = `night-city-gps-endpoints:${mapId}`;
@@ -88,6 +90,8 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
   const menu = document.querySelector<HTMLDetailsElement>('#gps')!;
   const status = get('status');
   const modes = get<HTMLSelectElement>('mode');
+  const localRoutes = get<HTMLSelectElement>('local-route');
+  const localOptions = menu.querySelector<HTMLElement>('.gps-local-routes')!;
   const monorail = get<HTMLInputElement>('monorail');
   const monorailOption = monorail.closest('label')!;
   monorail.checked = false;
@@ -111,7 +115,8 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
   let localization: Localization | undefined;
   let places: { name: string; detail: string; code: string; query: string; endpoint: Endpoint }[] = [];
   let trips: Trip[] = [];
-  let chosenMode: TravelMode | undefined;
+  let chosenMode: GpsMode | undefined;
+  let chosenLocalRoute: LocalRoute | undefined;
   let chosenTaxi: TaxiService | undefined;
   let picking: number | undefined;
   let request = 0;
@@ -142,8 +147,10 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
       const line = new LineString(leg.path.map(([x, y]) => imageToMap(x, y)));
       const feature = new Feature(line);
       const air = leg.mode === 'air';
-      const color = leg.color ?? (leg.mode === 'walk' ? '#00ff7f' : taxiColor ?? (air ? '#00bfff' : '#6a5acd'));
-      const lineDash = leg.mode === 'walk' ? [5, 5] : air ? [12, 5] : undefined;
+      const water = leg.mode === 'water';
+      const color = leg.color ?? (leg.mode === 'walk' ? '#00ff7f' :
+        water ? '#4de5ff' : taxiColor ?? (air ? '#00bfff' : '#6a5acd'));
+      const lineDash = leg.mode === 'walk' ? [5, 5] : air ? [12, 5] : [8, 10];
       const styles = [
         new Style({ stroke: new Stroke({ color: routeOutline, width: 8, lineDash: air ? lineDash : undefined }), zIndex: 0 }),
         new Style({ stroke: new Stroke({ color, width: 5, lineDash }), zIndex: 1 }),
@@ -154,8 +161,8 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
 
     for (const stop of trip.stops) {
       const endpoint = stop.kind === 'start' || stop.kind === 'end';
-      if (!endpoint && fields.some(({ endpoint }) =>
-        endpoint && Math.hypot(endpoint.position[0] - stop.position[0], endpoint.position[1] - stop.position[1]) < 0.01)) continue;
+      if (!endpoint && [trip.stops[0], trip.stops.at(-1)!].some(({ position }) =>
+        Math.hypot(position[0] - stop.position[0], position[1] - stop.position[1]) < 0.01)) continue;
       const feature = new Feature(new Point(imageToMap(stop.position[0], stop.position[1])));
       const color = stop.kind === 'start' ? '#75efaa' : stop.kind === 'end' ? '#ff8fa5' :
         stop.kind === 'transfer' ? '#ffe16b' : '#ffffff';
@@ -183,7 +190,11 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
     if (!localization) return;
     const { messages, formatNumber, formatDuration } = localization;
     const fare = (value: number) => interpolate(messages.gpsFare, formatNumber(value));
-    const modeNames = { walk: messages.gpsWalk, car: messages.gpsCar, taxi: messages.gpsTaxi, transit: messages.gpsTransit };
+    const modeNames = {
+      walk: messages.gpsWalk, car: messages.gpsCar, taxi: messages.gpsTaxi,
+      transit: messages.gpsTransit,
+    };
+    const waterNames = { ferry: messages.gpsFerry, randyDandy: messages.gpsRandyDandy, waterTaxi: messages.gpsWaterTaxi };
     const taxiNames: Record<TaxiService, string> = {
       combatCab: messages.gpsCombatCab, redCab: messages.gpsRedCab, tygerCab: messages.gpsTygerCab,
       tygerShuttle: messages.gpsTygerShuttle, pedicab: messages.gpsPedicab, aerocab: messages.gpsAerocab,
@@ -193,6 +204,8 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
       'ncart-red': messages.gpsRedLine, 'ncart-green': messages.gpsGreenLine,
       'ncart-blue': messages.gpsBlueLine, 'ncart-orange': messages.gpsOrangeLine,
       [executiveMonorail]: messages.gpsExecutiveMonorail,
+      ...waterNames,
+      dockTransfer: messages.gpsDockTransfer,
     };
     reset.hidden = !fields.some(({ input }) => input.value);
     fields.forEach(({ clear, input }) => { clear.disabled = !input.value; });
@@ -200,23 +213,44 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
       state === 'loading' ? messages.gpsLoading : state === 'error' ? messages.gpsError :
         state === 'same' ? messages.gpsSame : state === 'ready' && !trips.length ? messages.gpsUnavailable : '';
 
-    const availableModes = travelModes.filter((mode) => trips.some((trip) => trip.mode === mode));
+    const walking = trips.find((trip) => trip.mode === 'walk');
+    const boating = trips.find((trip) => trip.mode === 'water');
+    const fastest = trips.find((trip) => !trip.requiresMonorail || monorail.checked);
+    const availableModes = travelModes.filter((mode) => mode === 'walk'
+      ? walking || boating : trips.some((trip) => trip.mode === mode));
     options.hidden = availableModes.length === 0;
-    if (availableModes.length && (!chosenMode || !availableModes.includes(chosenMode))) chosenMode = availableModes[0];
+    if (availableModes.length && (!chosenMode || !availableModes.includes(chosenMode))) {
+      chosenMode = fastest?.mode === 'water' ? 'walk' : fastest?.mode ?? availableModes[0];
+    }
     modes.replaceChildren(...availableModes.map((mode) => new Option(modeNames[mode], mode)));
     if (chosenMode) modes.value = chosenMode;
+    const localTrip = chosenLocalRoute === 'walk' && walking ? walking
+      : chosenLocalRoute === 'water' && boating ? boating
+        : trips.find((trip) => trip.mode === 'walk' || trip.mode === 'water');
+    localOptions.hidden = chosenMode !== 'walk' || !walking || !boating;
+    if (walking && boating) {
+      const waterLine = boating.legs.find((leg) => leg.mode === 'water')?.line;
+      localRoutes.replaceChildren(new Option(modeNames.walk, 'walk'),
+        new Option((waterLine && lineNames[waterLine]) || messages.gpsLocalRoute, 'water'));
+      localRoutes.value = localTrip!.mode;
+    }
     monorailOption.hidden = chosenMode !== 'transit';
     const availableTaxis = chosenMode === 'taxi'
-      ? trips.filter((trip) => trip.taxi).sort((a, b) => a.fare! - b.fare! || a.minutes - b.minutes)
+      ? trips.flatMap((trip) => {
+        const ride = trip.legs.find((leg) => leg.mode === 'road' || leg.mode === 'air');
+        return trip.taxi && ride ? [{ taxi: trip.taxi, fare: ride.fare, minutes: trip.minutes }] : [];
+      })
       : [];
     taxiOptions.hidden = !availableTaxis.length;
-    taxis.replaceChildren(...availableTaxis.map((trip) => new Option(
-      `${taxiNames[trip.taxi!]} · ${fare(trip.fare!)} · ${formatDuration(trip.minutes)}`, trip.taxi)));
+    taxis.replaceChildren(...availableTaxis.map((trip) => {
+      const details = trip.fare === undefined ? '' : ` · ${fare(trip.fare)}`;
+      return new Option(`${taxiNames[trip.taxi]}${details} · ${formatDuration(trip.minutes)}`, trip.taxi);
+    }));
     if (!availableTaxis.some((trip) => trip.taxi === chosenTaxi)) chosenTaxi = availableTaxis[0]?.taxi;
     if (chosenTaxi && availableTaxis.length) taxis.value = chosenTaxi;
 
     const monorailTrip = chosenMode === 'transit' && monorail.checked && trips.find((trip) => trip.requiresMonorail);
-    const trip = monorailTrip || trips.find((trip) => !trip.requiresMonorail &&
+    const trip = chosenMode === 'walk' ? localTrip : monorailTrip || trips.find((trip) => !trip.requiresMonorail &&
       trip.mode === chosenMode && (trip.mode !== 'taxi' || trip.taxi === chosenTaxi));
     if (!status.textContent && chosenMode === 'transit' && !trip && availableModes.includes('transit')) {
       status.textContent = messages.gpsMonorailRequired;
@@ -224,24 +258,26 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
     status.hidden = !status.textContent;
     get('total').hidden = !trip;
     get('legs').hidden = !trip;
-    transitStops.hidden = trip?.mode !== 'transit';
+    const hasWater = trip?.legs.some((leg) => leg.mode === 'water');
+    transitStops.hidden = trip?.mode !== 'transit' && !hasWater && !trip?.stops.some((stop) => stop.kind === 'transfer');
     if (trip) {
+      const showLegFares = hasWater && trip.legs.some((leg) => leg.mode === 'road' || leg.mode === 'air');
       get('total').textContent = `${interpolate(messages.gpsEstimate, formatDuration(trip.minutes))}${trip.fare !== undefined ? ` · ${fare(trip.fare)}` : ''}`;
-      const legs = trip.legs.map((leg) => {
+      const waitItem = (minutes: number) => {
         const item = document.createElement('li');
-        const name = leg.mode === 'walk' ? modeNames.walk : leg.mode === 'transit' ? lineNames[leg.line!] :
-          leg.mode === 'air' ? messages.gpsAir : trip.mode === 'taxi' ? modeNames.taxi : modeNames.car;
-        item.textContent = `${name} · ${formatDuration(leg.minutes)}`;
+        item.textContent = `${messages.gpsWait} · ${formatDuration(minutes)}`;
         return item;
+      };
+      const legs = trip.legs.flatMap((leg) => {
+        const item = document.createElement('li');
+        const name = leg.mode === 'walk' ? modeNames.walk : leg.line ? lineNames[leg.line] :
+          leg.mode === 'air' ? messages.gpsAir : trip.mode === 'taxi' ? modeNames.taxi : modeNames.car;
+        const legFare = showLegFares && leg.fare ? ` · ${fare(leg.fare)}` : '';
+        item.textContent = `${name} · ${formatDuration(leg.minutes)}${legFare}`;
+        return leg.wait === undefined ? [item] : [waitItem(leg.wait), item];
       });
-      if (trip.wait !== undefined) {
-        const wait = document.createElement('li');
-        wait.textContent = `${messages.gpsWait} · ${formatDuration(trip.wait)}`;
-        const pickup = trip.legs[0]?.mode === 'walk' ? 1 : 0;
-        legs.splice(pickup, 0, wait);
-      }
       get('legs').replaceChildren(...legs);
-      get('stop-list').replaceChildren(...trip.stops.filter((stop) => stop.reference).map((stop) => {
+      get('stop-list').replaceChildren(...trip.stops.filter((stop) => stop.reference || stop.kind === 'transfer').map((stop) => {
         const item = document.createElement('li');
         const name = routeStopName(stop);
         item.textContent = stop.kind === 'transfer' ? interpolate(messages.gpsTransfer, name) : name;
@@ -262,6 +298,9 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
   function update(save = true) {
     const turn = ++request;
     trips = [];
+    chosenMode = undefined;
+    chosenLocalRoute = undefined;
+    chosenTaxi = undefined;
     const [from, to] = fields.map(({ endpoint }) => endpoint);
     if (save) writePreference(endpointPreference, JSON.stringify([from, to]));
     if (!from || !to) {
@@ -364,7 +403,13 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
   }
 
   modes.addEventListener('change', () => {
-    chosenMode = modes.value as TravelMode;
+    chosenMode = modes.value as GpsMode;
+    chosenLocalRoute = undefined;
+    chosenTaxi = undefined;
+    render(true);
+  });
+  localRoutes.addEventListener('change', () => {
+    chosenLocalRoute = localRoutes.value as LocalRoute;
     render(true);
   });
   monorail.addEventListener('change', () => render(true));
@@ -413,6 +458,7 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
       get('from-label').textContent = messages.gpsFrom;
       get('to-label').textContent = messages.gpsTo;
       get('mode-label').textContent = messages.gpsMode;
+      get('local-route-label').textContent = messages.gpsLocalRoute;
       get('monorail-label').textContent = messages.gpsMonorailAccess;
       get('taxi-label').textContent = messages.gpsTaxiService;
       get('stops-label').textContent = messages.gpsStops;

@@ -1,9 +1,12 @@
 import sharp from 'sharp';
 
-export async function recolorDistricts(artwork, outlines, codes, exclusions) {
-  const districts = Object.entries(outlines).filter(([name]) => codes[name].securityCode !== null);
+export async function recolorDistricts(artwork, outlines, codes, colors, exclusions) {
+  const districts = Object.entries(outlines).flatMap(([name, { outline }]) => {
+    const { securityCode } = codes[name];
+    return securityCode === null ? [] : [{ outline, color: colors[securityCode] }];
+  });
   if (districts.length === 0) return artwork.clone();
-  const points = districts.flatMap(([, { outline }]) => outline);
+  const points = districts.flatMap(({ outline }) => outline);
   const left = Math.floor(Math.min(...points.map(([x]) => x)));
   const top = Math.floor(Math.min(...points.map(([, y]) => y)));
   const right = Math.ceil(Math.max(...points.map(([x]) => x)));
@@ -13,8 +16,8 @@ export async function recolorDistricts(artwork, outlines, codes, exclusions) {
   const viewBox = `${left} ${top} ${width} ${height}`;
   const excludedPaths = Object.values(exclusions)
     .map((ring) => `M${ring.join(' L')} Z`).join(' ');
-  const polygons = districts.map(([name, { outline }]) =>
-    `<polygon points="${outline.join(' ')}" fill="${codes[name].color}"/>`,
+  const polygons = districts.map(({ outline, color }) =>
+    `<polygon points="${outline.join(' ')}" fill="${color}"/>`,
   ).join('');
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${viewBox}">
     <clipPath id="terrain">

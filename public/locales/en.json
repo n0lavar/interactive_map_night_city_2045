@@ -51,9 +51,14 @@
     "gpsNoPlaces": "No locations found.",
     "gpsMode": "Travel by",
     "gpsWalk": "Walk",
+    "gpsLocalRoute": "Route",
     "gpsCar": "Car",
     "gpsTaxi": "Taxi",
     "gpsTransit": "Public transit",
+    "gpsFerry": "Morro Rock ferry",
+    "gpsRandyDandy": "Randy Dandy ferry",
+    "gpsWaterTaxi": "Water taxi",
+    "gpsDockTransfer": "Dock transfer",
     "gpsMonorailAccess": "Can use the Executive Monorail (Exec Rank 4+)",
     "gpsMonorailRequired": "This route requires Executive Monorail access.",
     "gpsExecutiveMonorail": "Executive Monorail",
@@ -727,7 +732,8 @@
     },
     "Morro Rock": {
       "name": "Morro Rock",
-      "description": "Orbital Air is building the Night City Spaceport on Morro Rock. The island's geology ruled out the planned mass driver, so the company developed a conventional spaceport. Construction workers and engineers live on and around the island."
+      "description": "Orbital Air is building the Night City Spaceport on Morro Rock. The island's geology ruled out the planned mass driver, so the company developed a conventional spaceport. Construction workers and engineers live on and around the island.",
+      "notes": "The book leaves Morro Rock’s security and utility details unspecified. The map estimates them from the Night City Spaceport entry and its description of Orbital Air’s control of the island."
     },
     "Playland by the Sea": {
       "name": "Playland by the Sea",

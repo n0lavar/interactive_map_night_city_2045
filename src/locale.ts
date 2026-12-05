@@ -1,7 +1,7 @@
 export type Locale = 'en' | 'ru';
 type LocationText = { name?: string; description?: string; notes?: string };
 type LocationDictionary = Record<string, Record<string, LocationText>>;
-type DistrictDictionary = Record<string, Pick<LocationText, 'name' | 'description'>>;
+type DistrictDictionary = Record<string, LocationText>;
 type PluralLabels = Partial<Record<Intl.LDMLPluralRule, string>>;
 type EnglishUi = typeof import('../public/locales/en.json')['ui'];
 type RussianUi = Partial<Omit<EnglishUi, 'locations'>> & { locations?: PluralLabels };
@@ -65,6 +65,7 @@ export async function loadLocale(locale: Locale) {
       return {
         name: localized?.name ?? fallback?.name ?? id,
         description: localized?.description ?? fallback?.description ?? '',
+        notes: localized?.notes ?? fallback?.notes,
       };
     },
     activeFilterCount(count: number) {

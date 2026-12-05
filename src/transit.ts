@@ -6,6 +6,7 @@ import { Stroke, Style } from 'ol/style.js';
 import { points } from '../data/locations.json';
 import { height, width } from '../data/map.json';
 import { bridges, routes, sourceId } from '../data/transit-lines.json';
+import { channels, continuations, junctions, terminals } from '../data/water-routes.json';
 import { imageToMap } from './coordinates.js';
 
 type Position = number[];
@@ -60,6 +61,54 @@ function interpolate(anchors: Anchor[]): Position[] {
 
 function mapPath(path: Position[]) {
   return path.map(([x, y]) => imageToMap(x, y));
+}
+
+const transportDash = [5, 6];
+
+function transportStyles(color: string, outline: string) {
+  return [
+    new Style({ stroke: new Stroke({ color: outline, width: 5 }), zIndex: 0 }),
+    new Style({ stroke: new Stroke({ color, width: 3, lineDash: transportDash }), zIndex: 1 }),
+  ];
+}
+
+export const waterTerminals = new Map<string, Position>(Object.entries(terminals));
+export const waterNodes = new Map<string, Position>([...waterTerminals, ...Object.entries(junctions)]);
+
+function roundWaterTurns(positions: Position[]): Position[] {
+  const path = [positions[0]];
+  for (let i = 1; i < positions.length - 1; i++) {
+    const previous = positions[i - 1];
+    const [x, y] = positions[i];
+    const next = positions[i + 1];
+    const offset = Math.min(110, Math.hypot(previous[0] - x, previous[1] - y) / 3,
+      Math.hypot(next[0] - x, next[1] - y) / 3);
+    const [ax, ay] = handle(positions[i], direction(positions[i], previous), offset);
+    const [bx, by] = handle(positions[i], direction(positions[i], next), offset);
+    const steps = Math.max(3, Math.ceil(offset / 8));
+    for (let step = 0; step <= steps; step++) {
+      const t = step / steps;
+      const u = 1 - t;
+      path.push([u * u * ax + 2 * u * t * x + t * t * bx, u * u * ay + 2 * u * t * y + t * t * by]);
+    }
+  }
+  path.push(positions.at(-1)!);
+  return path;
+}
+
+export const waterConnections = channels.map(({ from, to, via }) => ({
+  from, to, path: roundWaterTurns([waterNodes.get(from)!, ...via, waterNodes.get(to)!]),
+}));
+
+function waterFeature() {
+  const paths = [
+    ...waterConnections.map(({ path }) => path),
+    ...continuations.map(({ from, path }) => roundWaterTurns([waterNodes.get(from)!, ...path])),
+  ];
+  const feature = new Feature(new MultiLineString(paths.map(mapPath)));
+  feature.setId('water:fairway');
+  feature.setStyle(transportStyles('#a4cfff', '#111d2a'));
+  return feature;
 }
 
 export type TransitConnection = {
@@ -117,10 +166,7 @@ function buildTransitGeometry() {
     const geometry = new MultiLineString(lines);
     const feature = new Feature(geometry);
     feature.setId(id);
-    feature.setStyle([
-      new Style({ stroke: new Stroke({ color: outline, width: 3.8 }), zIndex: 0 }),
-      new Style({ stroke: new Stroke({ color, width: 2.4 }), zIndex: 1 }),
-    ]);
+    feature.setStyle(transportStyles(color, outline));
     return feature;
   });
 
@@ -137,7 +183,7 @@ function buildTransitGeometry() {
         const offset = (index - (bridgeLanes.length - 1) / 2) * laneWidth;
         return [
           new Style({ stroke: new Stroke({ color: outline, width: laneWidth, offset }), zIndex: 3 }),
-          new Style({ stroke: new Stroke({ color, width: 1.5, offset }), zIndex: 4 }),
+          new Style({ stroke: new Stroke({ color, width: 1.5, offset, lineDash: transportDash }), zIndex: 4 }),
         ];
       }),
     ]);
@@ -152,7 +198,7 @@ export const transitConnections = transitGeometry.connections;
 
 export function createTransitLayer() {
   return new VectorLayer({
-    source: new VectorSource({ features: transitGeometry.features }),
+    source: new VectorSource({ features: [...transitGeometry.features, waterFeature()] }),
     visible: false,
   });
 }

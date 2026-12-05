@@ -147,6 +147,65 @@ if (Object.keys(englishStreets).some((id) => !streetIds.has(id))) {
   throw new Error('English street names must reference the street catalog.');
 }
 validateRoadNetwork(await readJson('data/road-network.json'), { mapId, isPosition: isRoutePosition, streetIds });
+const waterMask = await readJson('data/water-mask.json');
+if (waterMask.mapId !== mapId || !Number.isInteger(waterMask.cellSize) || waterMask.cellSize <= 0 ||
+    !Array.isArray(waterMask.rows) || waterMask.rows.length !== Math.ceil(height / waterMask.cellSize) ||
+    !waterMask.rows.every((row) => Array.isArray(row) && row.length % 2 === 0 &&
+      row.every((x, index) => Number.isInteger(x) && x >= 0 && x <= Math.ceil(width / waterMask.cellSize) &&
+        (index === 0 || x > row[index - 1])))) {
+  throw new Error('Invalid water mask for the current map.');
+}
+const waterRoutes = await readJson('data/water-routes.json');
+const terminalRefs = new Set(Object.keys(waterRoutes.terminals));
+const waterJunctions = new Map(Object.entries(waterRoutes.junctions));
+if (waterRoutes.mapId !== mapId || !terminalRefs.size ||
+    !Object.entries(waterRoutes.terminals).every(([ref, point]) => locationKeys.has(ref) && isRoutePosition(point)) ||
+    ![...waterJunctions].every(([id, point]) =>
+      transitIdPattern.test(id) && !terminalRefs.has(id) && isRoutePosition(point)) ||
+    !Object.entries(waterRoutes.shoreAccess).every(([ref, point]) =>
+      terminalRefs.has(ref) && isStreetPath([waterRoutes.terminals[ref], point])) ||
+    !Array.isArray(waterRoutes.channels) || !waterRoutes.channels.length) {
+  throw new Error('Water routes require valid map positions and published terminals on the current map.');
+}
+for (const [service, stops] of Object.entries(waterRoutes.ferryServices)) {
+  if (!['ferry', 'randyDandy'].includes(service) || !Array.isArray(stops) ||
+      stops.length < 2 || new Set(stops).size !== stops.length || !stops.every((ref) => terminalRefs.has(ref))) {
+    throw new Error(`Invalid terminal list for ferry service: ${service}.`);
+  }
+}
+const waterConnections = new Set();
+const waterNodes = new Map([...Object.entries(waterRoutes.terminals), ...waterJunctions]);
+const channelNeighbors = new Map([...waterNodes.keys()].map((id) => [id, []]));
+for (const { from, to, via } of waterRoutes.channels) {
+  const key = JSON.stringify([from, to].sort());
+  if (from === to || !waterNodes.has(from) || !waterNodes.has(to) || waterConnections.has(key) ||
+      !Array.isArray(via) || !isStreetPath([waterNodes.get(from), ...via, waterNodes.get(to)])) {
+    throw new Error(`Invalid or duplicate water connection: ${from} to ${to}.`);
+  }
+  waterConnections.add(key);
+  channelNeighbors.get(from).push(to);
+  channelNeighbors.get(to).push(from);
+}
+for (const [id, neighbors] of channelNeighbors) {
+  const minimumConnections = waterJunctions.has(id) ? 2 : 1;
+  if (neighbors.length < minimumConnections) throw new Error(`Invalid connections at water route node: ${id}.`);
+}
+const reachableByWater = new Set([terminalRefs.values().next().value]);
+for (const node of reachableByWater) {
+  for (const neighbor of channelNeighbors.get(node)) reachableByWater.add(neighbor);
+}
+if (reachableByWater.size !== waterNodes.size) {
+  throw new Error('The fairway must connect all water terminals and junctions.');
+}
+for (const { from, path } of waterRoutes.continuations) {
+  if (!waterJunctions.has(from) || !Array.isArray(path) || !isStreetPath([waterNodes.get(from), ...path])) {
+    throw new Error(`Invalid fairway continuation from ${from}.`);
+  }
+  const [x, y] = path.at(-1);
+  if (x !== 0 && x !== width && y !== 0 && y !== height) {
+    throw new Error(`Fairway continuation from ${from} must reach the map edge.`);
+  }
+}
 const bridgeUsage = new Map();
 for (const [id, path] of Object.entries(transit.bridges)) {
   if (!transitIdPattern.test(id) || !Array.isArray(path) || path.length < 2 || !path.every(isRoutePosition)) {
@@ -206,11 +265,13 @@ for (const [locale, localizedSources] of Object.entries({ en: english, ru: russi
 
 const districtCodes = await readJson('data/districts.json');
 const districtOutlines = await readJson('data/district-outlines.json');
+const { colors: districtColors, unrated } = await readJson('data/security-palette.json');
+if (!hexColor.test(unrated) || Object.keys(districtColors).length !== 10 ||
+    !Array.from({ length: 10 }, (_, index) => districtColors[index + 1]).every((color) => hexColor.test(color))) {
+  throw new Error('The district palette requires valid colors for security codes 1–10 and unrated districts.');
+}
 const isCode = (value) => value === null || (Number.isInteger(value) && value >= 1 && value <= 10);
-for (const [name, { securityCode, color, faction, intensity, utilityCode }] of Object.entries(districtCodes)) {
-  if (typeof color !== 'string' || !/^#[\da-f]{6}$/i.test(color)) {
-    throw new Error(`Invalid district color: ${name}`);
-  }
+for (const [name, { securityCode, faction, intensity, utilityCode }] of Object.entries(districtCodes)) {
   if (!isCode(securityCode) || !(isCode(utilityCode) || utilityCode === 'Variable') ||
       !Array.isArray(faction) || faction.some((item) => typeof item !== 'string' || !item.trim()) ||
       !(intensity === null || (typeof intensity === 'string' && intensity.trim()))) {
@@ -230,9 +291,11 @@ function validateOutline(outline, name) {
 }
 for (const [name, { outline }] of Object.entries(districtOutlines)) {
   if (!Object.hasOwn(districtCodes, name)) throw new Error(`Missing district codes: ${name}`);
-  if (!englishDistricts?.[name]?.name?.trim() || !englishDistricts[name].description?.trim()) {
+  const text = englishDistricts?.[name];
+  if (!isNonEmptyText(text?.name) || !isNonEmptyText(text.description)) {
     throw new Error(`Missing English district text: ${name}`);
   }
+  if (text.notes !== undefined && !isNonEmptyText(text.notes)) throw new Error(`Invalid English district notes: ${name}`);
   validateOutline(outline, name);
 }
 for (const [name, outline] of Object.entries(districtTintExclusions)) {
@@ -254,6 +317,6 @@ async function writeZoomify(image, baseUrl) {
 }
 
 await writeZoomify(artwork.clone(), tileBaseUrl);
-const districtArtwork = await recolorDistricts(artwork, districtOutlines, districtCodes, districtTintExclusions);
+const districtArtwork = await recolorDistricts(artwork, districtOutlines, districtCodes, districtColors, districtTintExclusions);
 await writeZoomify(districtArtwork, districtTileBaseUrl);
 console.log(`Prepared Zoomify tiles for ${points.length} map points and ${locationKeys.size} locations.`);

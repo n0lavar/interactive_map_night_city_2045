@@ -2,17 +2,19 @@ import Polygon from 'ol/geom/Polygon.js';
 import districtOutlines from '../data/district-outlines.json';
 import districtCodes from '../data/districts.json';
 import { points } from '../data/locations.json';
+import { ferryServices, shoreAccess } from '../data/water-routes.json';
 import type { DistrictId } from './districts.js';
-import { executiveMonorail, transitConnections } from './transit.js';
+import { executiveMonorail, transitConnections, waterConnections, waterNodes, waterTerminals } from './transit.js';
+import { hasLandAccess, isWater } from './water.js';
 
 type Position = number[];
-export type TravelMode = 'walk' | 'car' | 'taxi' | 'transit';
+export type TravelMode = 'walk' | 'car' | 'taxi' | 'transit' | 'water';
 export type TaxiService = 'combatCab' | 'redCab' | 'tygerCab' | 'tygerShuttle' | 'pedicab' | 'aerocab' | 'redCabAir';
-type LegMode = 'walk' | 'road' | 'transit' | 'air';
-export type RouteLeg = { mode: LegMode; path: Position[]; minutes: number; color?: string; line?: string };
+type LegMode = 'walk' | 'road' | 'transit' | 'air' | 'water';
+export type RouteLeg = { mode: LegMode; path: Position[]; minutes: number; color?: string; line?: string; wait?: number; fare?: number };
 export type RouteStop = { position: Position; reference?: string; kind: 'start' | 'end' | 'stop' | 'transfer' | 'connection' };
 export type Trip = { mode: TravelMode; taxi?: TaxiService; legs: RouteLeg[]; stops: RouteStop[];
-  minutes: number; fare?: number; wait?: number; requiresMonorail?: boolean };
+  minutes: number; fare?: number; requiresMonorail?: boolean };
 
 type RoadData = typeof import('../data/road-network.json');
 type Arc = { to: number; path: Position[]; weight: number; line?: string; color?: string };
@@ -75,51 +77,46 @@ function addEdge(graph: Graph, from: number, to: number, path: Position[],
   graph[to].push({ to: from, path: [...path].reverse(), weight, line, color });
 }
 
-function shortestPaths(graph: Graph, start: number, transferPenalty = 0) {
-  const costs = new Map([[String(start), 0]]);
-  const pending = new Map([[String(start), { node: start, cost: 0, line: undefined as string | undefined }]]);
-  const predecessor = new Map<string, { key: string; arc: Arc }>();
-  const best = new Map<number, string>();
+function shortestPaths(graph: Graph, start: number) {
+  const costs = new Map([[start, 0]]);
+  const pending = new Map([[start, 0]]);
+  const predecessor = new Map<number, { node: number; arc: Arc }>();
 
   while (pending.size) {
-    let next: [string, { node: number; cost: number; line?: string }] | undefined;
+    let next: [number, number] | undefined;
     for (const entry of pending) {
-      if (!next || entry[1].cost < next[1].cost) next = entry;
+      if (!next || entry[1] < next[1]) next = entry;
     }
-    const [key, { node, cost, line }] = next!;
-    pending.delete(key);
-    if (!best.has(node)) best.set(node, key);
+    const [node, cost] = next!;
+    pending.delete(node);
     for (const arc of graph[node]) {
-      const nextCost = cost + arc.weight + (line && line !== arc.line ? transferPenalty : 0);
-      const nextKey = arc.line ? `${arc.to}:${arc.line}` : String(arc.to);
-      if (nextCost >= (costs.get(nextKey) ?? Infinity)) continue;
-      costs.set(nextKey, nextCost);
-      predecessor.set(nextKey, { key, arc });
-      pending.set(nextKey, { node: arc.to, cost: nextCost, line: arc.line });
+      const nextCost = cost + arc.weight;
+      if (nextCost >= (costs.get(arc.to) ?? Infinity)) continue;
+      costs.set(arc.to, nextCost);
+      predecessor.set(arc.to, { node, arc });
+      pending.set(arc.to, nextCost);
     }
   }
 
   return {
     cost(to: number) {
-      return costs.get(best.get(to) ?? '') ?? Infinity;
+      return costs.get(to) ?? Infinity;
     },
     path(to: number) {
-      let key = best.get(to);
-      if (key === undefined) return undefined;
+      if (!costs.has(to)) return undefined;
       const path: Arc[] = [];
-      let step = predecessor.get(key);
+      let step = predecessor.get(to);
       while (step) {
         path.push(step.arc);
-        key = step.key;
-        step = predecessor.get(key);
+        step = predecessor.get(step.node);
       }
       return path.reverse();
     },
   };
 }
 
-function roadGraph({ nodes, edges }: RoadData, positions: Position[], motor: boolean) {
-  const usable = edges.filter((edge) => motor ? edge.condition === 'intact' : !edge.structure);
+function roadGraph({ nodes, edges }: RoadData, positions: Position[], motor: boolean, independent = false) {
+  const usable = motor ? edges.filter((edge) => edge.condition === 'intact') : edges;
   const parents = nodes.map((_, index) => index);
   function root(index: number): number {
     return parents[index] === index ? index : (parents[index] = root(parents[index]));
@@ -132,6 +129,7 @@ function roadGraph({ nodes, edges }: RoadData, positions: Position[], motor: boo
   type Snap = { road: number; segment: number; fraction: number; point: Position; gap: number };
   function closestRoads(position: Position) {
     const nearestByComponent = new Map<number, Snap>();
+    if (isWater(position)) return nearestByComponent;
     for (const [road, { path, component }] of roads.entries()) {
       for (let segment = 0; segment < path.length - 1; segment++) {
         const [x, y] = path[segment];
@@ -142,27 +140,32 @@ function roadGraph({ nodes, edges }: RoadData, positions: Position[], motor: boo
         const point = [x + fraction * dx, y + fraction * dy];
         const gap = distance(position, point);
         const nearest = nearestByComponent.get(component);
-        if (!nearest || gap < nearest.gap) nearestByComponent.set(component, { road, segment, fraction, point, gap });
+        if ((!nearest || gap < nearest.gap) && hasLandAccess(position, point)) {
+          nearestByComponent.set(component, { road, segment, fraction, point, gap });
+        }
       }
     }
     return nearestByComponent;
   }
 
-  const [from, to, ...stations] = positions;
-  const destinationRoads = closestRoads(to);
+  const [startRoads, destinationRoads, ...stationRoads] = positions.map(closestRoads);
   let best: { component: number; start: Snap; end: Snap } | undefined;
-  for (const [component, start] of closestRoads(from)) {
+  for (const [component, start] of startRoads) {
     const end = destinationRoads.get(component);
     if (end && (!best || start.gap + end.gap < best.start.gap + best.end.gap)) {
       best = { component, start, end };
     }
   }
   // Pick the closest pair of road points that can reach each other.
-  const stationSnaps = stations.map((station) => {
-    const snap = best && closestRoads(station).get(best.component);
+  const closest = (candidates: Map<number, Snap>) => [...candidates.values()].reduce<Snap | undefined>(
+    (nearest, snap) => !nearest || snap.gap < nearest.gap ? snap : nearest, undefined);
+  const stationSnaps = stationRoads.map((candidates) => {
+    const snap = independent ? closest(candidates) : best && candidates.get(best.component);
     return snap && snap.gap <= maxStationRoadAccess ? snap : undefined;
   });
-  const snaps = [best?.start, best?.end, ...stationSnaps];
+  const snaps = independent
+    ? [closest(startRoads), closest(destinationRoads), ...stationSnaps]
+    : [best?.start, best?.end, ...stationSnaps];
 
   const graph: Graph = nodes.map(() => []);
   const byRoad = new Map<number, (Snap & { node: number })[]>();
@@ -179,7 +182,7 @@ function roadGraph({ nodes, edges }: RoadData, positions: Position[], motor: boo
     const cuts = (byRoad.get(index) ?? []).sort((a, b) => a.segment + a.fraction - b.segment - b.fraction);
     for (const cut of [...cuts, { node: to, segment: path.length - 2, point: path.at(-1)! }]) {
       const segment = [previous.point, ...path.slice(previous.segment + 1, cut.segment + 1), cut.point];
-      addEdge(graph, previous.node, cut.node, segment, { weight: motor ? estimate(segment, 'road') : undefined });
+      addEdge(graph, previous.node, cut.node, segment, { weight: estimate(segment, motor ? 'road' : 'walk') });
       previous = cut;
     }
   }
@@ -197,29 +200,29 @@ function rideMinutes(path: Position[], line: string) {
   return line === executiveMonorail ? 10 * length(path) / referenceDistrictSpan : estimate(path, 'transit');
 }
 
-function railGraph(connections: typeof transitConnections, byTime: boolean) {
+function railGraph(connections: typeof transitConnections) {
   const graph: Graph = stationRefs.map(() => []);
   for (const { from, to, path, line, color } of connections) {
     addEdge(graph, stationRefs.indexOf(from), stationRefs.indexOf(to), path,
-      { line, color, weight: byTime ? rideMinutes(path, line) : undefined });
+      { line, color, weight: rideMinutes(path, line) });
   }
   return graph;
 }
 
-const ncartRail = railGraph(ncartConnections, false);
-const ncartPaths = ncartStationRefs.map((_, index) => shortestPaths(ncartRail, index, 140));
-const combinedRail = railGraph(transitConnections, true);
+const ncartRail = railGraph(ncartConnections);
+const ncartPaths = ncartStationRefs.map((_, index) => shortestPaths(ncartRail, index));
+const combinedRail = railGraph(transitConnections);
 
 function walkingLeg(path: Position[]): RouteLeg[] {
   return length(path) < 0.01 ? [] : [{ path, mode: 'walk', minutes: estimate(path, 'walk') }];
 }
 
 function walkingPath(from: Position, to: Position, paths: ReturnType<typeof shortestPaths> | undefined,
-  start?: { point: Position }, end?: { node: number; point: Position }) {
+  start?: { point: Position }, end?: { node: number; point: Position }, directLimit = 75) {
   if (samePosition(from, to)) return [from, to];
   const journey = end && paths?.path(end.node);
   if (start && end && journey) return [from, start.point, ...joinPaths(journey.map((arc) => arc.path)), end.point, to];
-  if (distance(from, to) <= 75 && districtAt(from) === districtAt(to)) return [from, to];
+  if (distance(from, to) <= directLimit && hasLandAccess(from, to)) return [from, to];
   return undefined;
 }
 
@@ -243,20 +246,124 @@ function railWithTransfers(walking: ReturnType<typeof roadGraph>) {
   return rail;
 }
 
-function makeTrip(mode: TravelMode, legs: RouteLeg[], stops: RouteStop[], options: Pick<Trip, 'taxi' | 'fare' | 'wait'> = {}): Trip {
-  const minutes = legs.reduce((sum, leg) => sum + Math.ceil(leg.minutes), options.wait ?? 0);
-  return { mode, legs, stops, ...options, minutes: Math.max(1, minutes) };
+const tripMinutes = (legs: RouteLeg[]) => legs.reduce((sum, leg) => sum + Math.ceil(leg.minutes) + (leg.wait ?? 0), 0);
+
+function makeTrip(mode: TravelMode, legs: RouteLeg[], stops: RouteStop[], options: Pick<Trip, 'taxi' | 'fare'> = {}): Trip {
+  return { mode, legs, stops, ...options, minutes: Math.max(1, tripMinutes(legs)) };
 }
 
 const tygerDistricts = new Set(['Kabuki', 'Watson Development', 'Old Japantown']);
 const airport = 'night_city_2045:OU3';
 
-function addTaxis(trips: Trip[], road: RouteLeg, legs: RouteLeg[], stops: RouteStop[], from: Position, to: Position) {
+type RoadLink = ReturnType<typeof roadGraph>['links'][number];
+type Paths = ReturnType<typeof shortestPaths>;
+
+function drivingLeg(drive: Arc[]): RouteLeg | undefined {
+  const path = joinPaths(drive.map((arc) => arc.path));
+  if (length(path) < 0.01) return undefined;
+  return { path, mode: 'road', minutes: drive.reduce((sum, arc) => sum + arc.weight, 0) };
+}
+
+function roadJourney(from: Position, to: Position, start: RoadLink, end: RoadLink, paths: Paths | undefined) {
+  const drive = end && paths?.path(end.node);
+  if (!start || !end || !drive?.length) return undefined;
+  const road = drivingLeg(drive);
+  if (!road) return undefined;
+  const legs = [...walkingLeg([from, start.point]), road, ...walkingLeg([end.point, to])];
+  const stops: RouteStop[] = [{ position: from, kind: 'start' }];
+  if (start.gap >= 0.01) stops.push({ position: start.point, kind: 'connection' });
+  if (end.gap >= 0.01) stops.push({ position: end.point, kind: 'connection' });
+  stops.push({ position: to, kind: 'end' });
+  return { road, legs, stops };
+}
+
+type LandTaxiStop = {
+  node: number;
+  position: Position;
+  district: ReturnType<typeof districtAt>;
+  walkMinutes: number;
+  walkPath: () => Position[];
+};
+
+function addLandTaxis(trips: Trip[], roads: RoadData, walking: ReturnType<typeof roadGraph>,
+  driving: ReturnType<typeof roadGraph>, from: Position, to: Position) {
+  const [walkStart, walkEnd] = walking.links;
+  if (!walkStart || !walkEnd) return;
+  const roadStops = roads.nodes.flatMap((position, node) =>
+    driving.graph[node].length && !isWater(position) ? [{ node, position, district: districtAt(position) }] : []);
+  const stopsFrom = (point: Position, walkLink: NonNullable<RoadLink>, roadLink: RoadLink) => {
+    const paths = shortestPaths(walking.graph, walkLink.node);
+    const accessMinutes = estimate([point, walkLink.point], 'walk');
+    const stops: LandTaxiStop[] = roadStops.flatMap((stop) => {
+      const cost = paths.cost(stop.node);
+      if (!Number.isFinite(cost)) return [];
+      return [{
+        ...stop, walkMinutes: Math.ceil(accessMinutes + cost),
+        walkPath: () => [point, walkLink.point, ...joinPaths(paths.path(stop.node)!.map((arc) => arc.path)), stop.position],
+      }];
+    });
+    if (roadLink) stops.push({
+      node: roadLink.node, position: roadLink.point, district: districtAt(roadLink.point),
+      walkMinutes: Math.ceil(estimate([point, roadLink.point], 'walk')), walkPath: () => [point, roadLink.point],
+    });
+    return stops;
+  };
+  const starts = stopsFrom(from, walkStart, driving.links[0]);
+  const ends = stopsFrom(to, walkEnd, driving.links[1]);
+  const services = [
+    { taxi: 'combatCab', serves: () => true },
+    { taxi: 'redCab', serves: (stop: LandTaxiStop) => (stop.district?.security ?? 0) >= 6 },
+    { taxi: 'tygerCab', serves: (stop: LandTaxiStop) => !!stop.district && tygerDistricts.has(stop.district.id) },
+  ] as const;
+  for (const { taxi, serves } of services) {
+    // Seed the road search with the walk time to each legal pickup and one driven edge.
+    const pickups = new Map<Arc, { stop: LandTaxiStop; drive: Arc }>();
+    for (const stop of starts.filter(serves)) {
+      for (const drive of driving.graph[stop.node]) {
+        if (drive.weight > 0) pickups.set({ ...drive, weight: stop.walkMinutes + drive.weight }, { stop, drive });
+      }
+    }
+    if (!pickups.size) continue;
+    const paths = shortestPaths([...driving.graph, [...pickups.keys()]], driving.graph.length);
+    let best: LandTaxiStop | undefined;
+    let minutes = Infinity;
+    for (const stop of ends.filter(serves)) {
+      const total = Math.ceil(paths.cost(stop.node)) + stop.walkMinutes;
+      if (total < minutes) {
+        best = stop;
+        minutes = total;
+      }
+    }
+    if (!best) continue;
+    const [seed, ...remainder] = paths.path(best.node)!;
+    const pickup = pickups.get(seed)!;
+    const road = drivingLeg([pickup.drive, ...remainder]);
+    if (!road) continue;
+    const first = pickup.stop;
+    const legs = [...walkingLeg(first.walkPath()), road, ...walkingLeg(best.walkPath().reverse())];
+    const stops: RouteStop[] = [{ position: from, kind: 'start' }];
+    if (!samePosition(from, first.position)) stops.push({ position: first.position, kind: 'transfer' });
+    if (!samePosition(to, best.position)) stops.push({ position: best.position, kind: 'transfer' });
+    stops.push({ position: to, kind: 'end' });
+    const candidates: Trip[] = [];
+    addTaxis(candidates, { road, legs, stops }, first.position, best.position);
+    const candidate = candidates.find((trip) => trip.taxi === taxi);
+    if (!candidate) continue;
+    const index = trips.findIndex((trip) => trip.taxi === taxi);
+    if (index < 0) trips.push(candidate);
+    else if (candidate.minutes < trips[index].minutes) trips[index] = candidate;
+  }
+}
+
+function addTaxis(trips: Trip[], { road, legs, stops }: NonNullable<ReturnType<typeof roadJourney>>, from: Position, to: Position) {
   const start = districtAt(road.path[0]) ?? districtAt(from);
   const end = districtAt(road.path.at(-1)!) ?? districtAt(to);
   const visited = new Set([...districtDistances(road.path).keys(), start, end].filter(Boolean));
   const count = Math.max(1, visited.size);
-  const offer = (taxi: TaxiService, fare: number, wait: number) => trips.push(makeTrip('taxi', legs, stops, { taxi, fare, wait }));
+  const offer = (taxi: TaxiService, fare: number, wait: number) => {
+    const priced = legs.map((leg) => leg === road ? { ...leg, fare, wait } : leg);
+    trips.push(makeTrip('taxi', priced, stops, { taxi, fare }));
+  };
   offer('combatCab', start && end ? 20 * count : 100, 10);
   if (start && end && start.security >= 6 && end.security >= 6) offer('redCab', Math.max(10, 5 * count), 5);
   if (start && end && tygerDistricts.has(start.id) && tygerDistricts.has(end.id)) offer('tygerCab', 10 * count, 10);
@@ -268,22 +375,22 @@ function addTaxis(trips: Trip[], road: RouteLeg, legs: RouteLeg[], stops: RouteS
 }
 
 function addAirTaxis(trips: Trip[], from: Position, to: Position, stops: RouteStop[]) {
+  if (samePosition(from, to) || isWater(from) || isWater(to)) return;
   const airportPosition = references.get(airport);
   const atAirport = (position: Position) => airportPosition && samePosition(position, airportPosition);
   const path = [from, to];
   const airportTrip = path.some(atAirport);
   const serves = (minimumSecurity: number) => path.every((position) =>
     atAirport(position) || (districtAt(position)?.security ?? 0) >= minimumSecurity);
+  if (!serves(5)) return;
   const billedDistricts = [...districtDistances(path)].filter(([district]) => district);
   const air: RouteLeg = { mode: 'air', path, minutes: estimate(path, 'air') };
-  if (serves(5)) {
-    const districtPixels = billedDistricts.reduce((total, [, pixels]) => total + pixels, 0);
-    const fare = airportTrip ? 100 : Math.max(100, Math.ceil(50 * districtPixels / referenceDistrictSpan));
-    trips.push(makeTrip('taxi', [air], stops, { taxi: 'aerocab', fare, wait: 5 }));
-  }
+  const districtPixels = billedDistricts.reduce((total, [, pixels]) => total + pixels, 0);
+  const aerocabFare = airportTrip ? 100 : Math.max(100, Math.ceil(50 * districtPixels / referenceDistrictSpan));
+  trips.push(makeTrip('taxi', [{ ...air, fare: aerocabFare, wait: 5 }], stops, { taxi: 'aerocab', fare: aerocabFare }));
   if (serves(6)) {
     const fare = airportTrip ? 50 : Math.max(50, 20 * billedDistricts.length);
-    trips.push(makeTrip('taxi', [air], stops, { taxi: 'redCabAir', fare, wait: 5 }));
+    trips.push(makeTrip('taxi', [{ ...air, fare, wait: 5 }], stops, { taxi: 'redCabAir', fare }));
   }
 }
 
@@ -296,14 +403,14 @@ function transitTrip(from: Position, to: Position, walking: ReturnType<typeof ro
     const entrances = stations.flatMap((stationLink, index) => {
       const station = stationPositions[index];
       const path = walkingPath(position, station, paths, link, stationLink);
-      return path ? [{ index, path, cost: rail ? estimate(path, 'walk') : 3 * length(path) }] : [];
+      return path ? [{ index, path, cost: estimate(path, 'walk') }] : [];
     });
-    return rail ? entrances : entrances.sort((a, b) => a.cost - b.cost).slice(0, 3);
+    return entrances;
   };
   const arrivals = access(to, end);
   let best: { arcs: Arc[]; entry: Position[]; exit: Position[]; weight: number } | undefined;
   for (const entry of access(from, start)) {
-    const paths = rail ? shortestPaths(rail, entry.index, 4) : ncartPaths[entry.index];
+    const paths = rail ? shortestPaths(rail, entry.index) : ncartPaths[entry.index];
     for (const exit of arrivals) {
       if (entry.index === exit.index) continue;
       const weight = paths.cost(exit.index) + entry.cost + exit.cost;
@@ -341,6 +448,185 @@ function transitTrip(from: Position, to: Position, walking: ReturnType<typeof ro
     { fare: best.arcs.filter(({ line }) => line && line !== executiveMonorail).length });
 }
 
+const terminalRefs = [...waterTerminals.keys()];
+const terminalPositions = [...waterTerminals.values()];
+const shorePositions = new Map<string, Position>(Object.entries(shoreAccess));
+const terminalAccess = terminalRefs.map((ref, index) => shorePositions.get(ref) ?? terminalPositions[index]);
+const waterNodeRefs = [...waterNodes.keys()];
+const waterNodeIndices = new Map(waterNodeRefs.map((ref, index) => [ref, index]));
+const waterGraph: Graph = waterNodeRefs.map(() => []);
+const waterTaxiWait = 10;
+const waterTaxiFare = 20;
+const morroRockTerminal = 'cargo_containers_and_cube_hotels:CH1';
+const maxMorroRockAccess = 650;
+const ferries = Object.entries(ferryServices) as [keyof typeof ferryServices, string[]][];
+// The book gives the taxi fare and pickup time. Estimate sailing time from the map distance.
+const sailingMinutes = (path: Position[]) => 20 * length(path) / referenceDistrictSpan;
+for (const { from, to, path } of waterConnections) {
+  addEdge(waterGraph, waterNodeIndices.get(from)!, waterNodeIndices.get(to)!, path, { weight: sailingMinutes(path) });
+}
+const terminalNodes = terminalRefs.map((ref) => waterNodeIndices.get(ref)!);
+const waterPaths = terminalNodes.map((node) => shortestPaths(waterGraph, node));
+
+type WaterAccess = { index: number; path: Position[]; minutes: number };
+type WaterRide = { leg: RouteLeg; stops: RouteStop[] };
+
+function tripWaterAccess(from: Position, to: Position, roads: RoadData) {
+  const terminalIndex = (position: Position) => terminalRefs.findIndex((reference, index) =>
+    samePosition(position, references.get(reference)!) || samePosition(position, terminalPositions[index]));
+  const departureTerminal = terminalIndex(from);
+  const arrivalTerminal = terminalIndex(to);
+  // A dock marker in the harbor represents its mapped boarding point.
+  const boardingPoint = (position: Position, terminal: number) =>
+    terminal >= 0 && isWater(position) ? terminalPositions[terminal] : position;
+  const departure = boardingPoint(from, departureTerminal);
+  const arrival = boardingPoint(to, arrivalTerminal);
+  const walking = roadGraph(roads, [departure, arrival, ...terminalAccess], false, true);
+  const [start, end, ...links] = walking.links;
+  const access = (position: Position, link: RoadLink, selectedTerminal: number): WaterAccess[] => {
+    const paths = link && shortestPaths(walking.graph, link.node);
+    return terminalPositions.flatMap((terminal, index) => {
+      if (selectedTerminal >= 0 && index !== selectedTerminal) return [];
+      const accessPoint = samePosition(position, terminal) ? terminal : terminalAccess[index];
+      // The shore and destinations on Morro Rock share land access without a mapped street network.
+      const directLimit = terminalRefs[index] === morroRockTerminal ? maxMorroRockAccess : 75;
+      const path = distance(position, accessPoint) <= directLimit && hasLandAccess(position, accessPoint)
+        ? [position, accessPoint] : walkingPath(position, accessPoint, paths, link, links[index]);
+      if (!path) return [];
+      return [{ index, path, minutes: estimate(path, 'walk') }];
+    });
+  };
+  const entries = access(departure, start, departureTerminal);
+  const exits = access(arrival, end, arrivalTerminal);
+  const directWalk = () => walkingPath(departure, arrival, start && shortestPaths(walking.graph, start.node), start, end);
+  return { departure, arrival, entries, exits, fixedTerminals: departureTerminal >= 0 && arrivalTerminal >= 0, directWalk };
+}
+
+function waterRide(entry: WaterAccess, exit: WaterAccess, allowDockTransfer = false): WaterRide | undefined {
+  const pickup = entry.path.at(-1)!;
+  const dropOff = exit.path.at(-1)!;
+  if (entry.index === exit.index) {
+    if (!allowDockTransfer || samePosition(pickup, dropOff)) return undefined;
+    const path = [pickup, dropOff];
+    const leg: RouteLeg = { mode: 'water', path, minutes: sailingMinutes(path), line: 'dockTransfer', fare: 0 };
+    const stops: RouteStop[] = [{ position: terminalPositions[entry.index], reference: terminalRefs[entry.index], kind: 'stop' }];
+    return { leg, stops };
+  }
+  const arcs = waterPaths[entry.index].path(terminalNodes[exit.index]);
+  if (!arcs?.length) return undefined;
+  const service = ferries.find(([, stops]) =>
+    stops.includes(terminalRefs[entry.index]) && stops.includes(terminalRefs[exit.index]))?.[0] ?? 'waterTaxi';
+  const path = joinPaths(arcs.map((arc) => arc.path));
+  // Sail to the shoreline when the trip continues on foot or with a land pickup.
+  if (!samePosition(pickup, path[0])) path.unshift(pickup);
+  if (!samePosition(path.at(-1)!, dropOff)) path.push(dropOff);
+  const waterTaxi = service === 'waterTaxi';
+  const leg: RouteLeg = {
+    mode: 'water', path, minutes: sailingMinutes(path), line: service,
+    wait: waterTaxi ? waterTaxiWait : undefined, fare: waterTaxi ? waterTaxiFare : undefined,
+  };
+  const stops: RouteStop[] = [
+    { position: terminalPositions[entry.index], reference: terminalRefs[entry.index], kind: 'stop' },
+    ...arcs.flatMap((arc): RouteStop[] => {
+      const reference = waterNodeRefs[arc.to];
+      const position = waterTerminals.get(reference);
+      return position ? [{ position, reference, kind: 'stop' }] : [];
+    }),
+  ];
+  return { leg, stops };
+}
+
+function waterTrip({ departure, arrival, entries, exits, fixedTerminals, directWalk }: ReturnType<typeof tripWaterAccess>,
+  walk: Trip | undefined) {
+  let best: { ride: WaterRide; entry: WaterAccess; exit: WaterAccess; minutes: number } | undefined;
+  for (const entry of entries) {
+    for (const exit of exits) {
+      const ride = waterRide(entry, exit);
+      if (!ride) continue;
+      const minutes = Math.ceil(entry.minutes) + Math.ceil(exit.minutes) + tripMinutes([ride.leg]);
+      if (minutes < (best?.minutes ?? Infinity)) best = { ride, entry, exit, minutes };
+    }
+  }
+  if (!best) return undefined;
+  if (!fixedTerminals) {
+    const direct = !walk && directWalk();
+    const walkMinutes = walk?.minutes ?? (direct ? estimate(direct, 'walk') : Infinity);
+    if (walkMinutes <= best.entry.minutes + best.exit.minutes) return undefined;
+  }
+
+  return makeTrip('water', [...walkingLeg(best.entry.path), best.ride.leg, ...walkingLeg([...best.exit.path].reverse())],
+    [{ position: departure, kind: 'start' }, ...best.ride.stops, { position: arrival, kind: 'end' }],
+    { fare: best.ride.leg.fare });
+}
+
+type TaxiAccess = { position: Position; legs: RouteLeg[]; stops: RouteStop[]; terminal?: number };
+
+function taxiAccess(position: Position, accesses: WaterAccess[], beforeTaxi: boolean): TaxiAccess[] {
+  const options: TaxiAccess[] = [{ position, legs: [], stops: [] }];
+  for (const [terminal, shore] of terminalAccess.entries()) {
+    if (isWater(shore)) continue;
+    const landing = { index: terminal, path: [shore], minutes: 0 };
+    let best: TaxiAccess | undefined;
+    for (const access of accesses) {
+      const ride = beforeTaxi ? waterRide(access, landing, true) : waterRide(landing, access, true);
+      if (!ride) continue;
+      const walking = walkingLeg(beforeTaxi ? access.path : [...access.path].reverse());
+      const legs = beforeTaxi ? [...walking, ride.leg] : [ride.leg, ...walking];
+      if (best && tripMinutes(legs) >= tripMinutes(best.legs)) continue;
+      const transfer = beforeTaxi ? ride.stops.length - 1 : 0;
+      ride.stops[transfer] = { ...ride.stops[transfer], position: shore, kind: 'transfer' };
+      best = { position: shore, legs, stops: ride.stops, terminal };
+    }
+    if (best) options.push(best);
+  }
+  return options;
+}
+
+function addConnectingTaxis(trips: Trip[], roads: RoadData, access: ReturnType<typeof tripWaterAccess>, water: Trip | undefined) {
+  const starts = taxiAccess(access.departure, access.entries, true);
+  const ends = taxiAccess(access.arrival, access.exits, false);
+  if (starts.length === 1 && ends.length === 1) return;
+  const driven = roadGraph(roads, [access.departure, access.arrival, ...terminalAccess], true, true);
+  const roadLink = (option: TaxiAccess, side: number) => {
+    const link = driven.links[option.terminal === undefined ? side : option.terminal + 2];
+    return option.terminal === undefined || (link && link.gap <= maxStationRoadAccess) ? link : undefined;
+  };
+  const best = new Map(trips.flatMap((trip) => trip.taxi ? [[trip.taxi, trip] as const] : []));
+  for (const start of starts) {
+    const link = roadLink(start, 0);
+    const paths = link && shortestPaths(driven.graph, link.node);
+    for (const end of ends) {
+      if (!start.legs.length && !end.legs.length) continue;
+      const from = start.position;
+      const to = end.position;
+      const endpoints: RouteStop[] = [{ position: from, kind: 'start' }, { position: to, kind: 'end' }];
+      const candidates: Trip[] = [];
+      const drive = roadJourney(from, to, link, roadLink(end, 1), paths);
+      if (drive) addTaxis(candidates, drive, from, to);
+      addAirTaxis(candidates, from, to, endpoints);
+      for (const candidate of candidates) {
+        const legs = [...start.legs, ...candidate.legs, ...end.legs];
+        const taxi = candidate.taxi!;
+        const minutes = tripMinutes(legs);
+        if (minutes >= (best.get(taxi)?.minutes ?? Infinity)) continue;
+        if (start.legs.length && end.legs.length && water && minutes >= water.minutes) continue;
+        const paidLegs = legs.filter(({ mode }) => mode !== 'walk');
+        const fare = paidLegs.every((leg) => leg.fare !== undefined)
+          ? paidLegs.reduce((total, leg) => total + leg.fare!, 0) : undefined;
+        best.set(taxi, makeTrip('taxi', legs, [
+          { position: access.departure, kind: 'start' }, ...start.stops, ...candidate.stops.slice(1, -1), ...end.stops,
+          { position: access.arrival, kind: 'end' },
+        ], { taxi, fare }));
+      }
+    }
+  }
+  for (const [taxi, trip] of best) {
+    const index = trips.findIndex((option) => option.taxi === taxi);
+    if (index >= 0) trips[index] = trip;
+    else trips.push(trip);
+  }
+}
+
 let network: Promise<RoadData> | undefined;
 
 export async function planTrip(from: Position, to: Position, includeMonorail = false): Promise<Trip[]> {
@@ -356,25 +642,22 @@ export async function planTrip(from: Position, to: Position, includeMonorail = f
   const trips: Trip[] = [];
   const [a, b] = walked.links;
   const walk = walkingPath(from, to, a && shortestPaths(walked.graph, a.node), a, b);
-  if (walk) trips.push(makeTrip('walk', walkingLeg(walk), endpoints));
+  const onFoot = walk ? makeTrip('walk', walkingLeg(walk), endpoints) : undefined;
+  if (onFoot) trips.push(onFoot);
   const [start, end] = driven.links;
-  const drive = start && end && shortestPaths(driven.graph, start.node).path(end.node);
-  if (start && end && drive) {
-    const path = joinPaths(drive.map((arc) => arc.path));
-    if (length(path) > 0.01) {
-      const road: RouteLeg = { path, mode: 'road', minutes: drive.reduce((sum, arc) => sum + arc.weight, 0) };
-      const legs = [...walkingLeg([from, start.point]), road, ...walkingLeg([end.point, to])];
-      const stops: RouteStop[] = [endpoints[0]];
-      if (start.gap >= 0.01) stops.push({ position: start.point, kind: 'connection' });
-      if (end.gap >= 0.01) stops.push({ position: end.point, kind: 'connection' });
-      stops.push(endpoints[1]);
-      trips.push(makeTrip('car', legs, stops));
-      addTaxis(trips, road, legs, stops, from, to);
-    }
+  const drive = roadJourney(from, to, start, end, start && shortestPaths(driven.graph, start.node));
+  if (drive) {
+    trips.push(makeTrip('car', drive.legs, drive.stops));
+    addTaxis(trips, drive, from, to);
   }
+  addLandTaxis(trips, roads, walked, driven, from, to);
   addAirTaxis(trips, from, to, endpoints);
   const transit = transitTrip(from, to, walked, endpoints);
   if (transit) trips.push(transit);
+  const access = tripWaterAccess(from, to, roads);
+  const water = waterTrip(access, onFoot);
+  if (water) trips.push(water);
+  addConnectingTaxis(trips, roads, access, water);
   if (includeMonorail) {
     const walkToStations = roadGraph(roads, [from, to, ...stationPositions], false);
     const withMonorail = transitTrip(from, to, walkToStations, endpoints, true);
@@ -383,5 +666,5 @@ export async function planTrip(from: Position, to: Position, includeMonorail = f
       trips.push({ ...withMonorail, requiresMonorail: true });
     }
   }
-  return trips;
+  return trips.sort((a, b) => a.minutes - b.minutes);
 }

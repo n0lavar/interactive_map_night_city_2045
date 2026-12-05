@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 
 $projectRoot = $PSScriptRoot
-$port = 5173
+$port = 5174
 $vite = Join-Path $projectRoot 'node_modules\vite\bin\vite.js'
 $realpathFallback = Join-Path $projectRoot 'scripts\windows-realpath.cjs'
 $node = Get-Command node.exe -CommandType Application
@@ -69,7 +69,7 @@ try {
         throw 'Map preparation failed.'
     }
 
-    & $node.Source --require $realpathFallback $vite --host 127.0.0.1 --port $port --strictPort
+    & $node.Source --require $realpathFallback $vite --host 26.162.33.140 --port $port --strictPort
     if ($LASTEXITCODE -ne 0) {
         throw "Vite exited with code $LASTEXITCODE."
     }
