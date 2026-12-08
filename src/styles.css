@@ -273,7 +273,6 @@ button:hover, select:hover { border-color: var(--accent); }
   .location-filters[open]:has(#tag-filters[open], #source-filters[open], #search-results:not([hidden])) {
     --filter-controls-height: 208px;
     --filter-extra-max-height: 160px;
-    --filter-extra-sections: 2;
 
     &::details-content { container-type: size; }
 
@@ -283,15 +282,21 @@ button:hover, select:hover { border-color: var(--accent); }
       align-content: start;
     }
 
+    #search-results { --other-filter-height: var(--source-options-height, 0px); }
+    #source-options { --other-filter-height: var(--search-results-height, 0px); }
+
     :is(#search-results, #source-options) {
-      max-height: clamp(0px, (100cqh - var(--filter-controls-height)) / var(--filter-extra-sections), var(--filter-extra-max-height));
+      --filter-extra-room: calc(100cqh - var(--filter-controls-height));
+      max-height: clamp(0px, max(var(--filter-extra-room) / 2, var(--filter-extra-room) - var(--other-filter-height)), var(--filter-extra-max-height));
     }
   }
 
   .location-filters[open]:has(#tag-filters[open]) {
-    --filter-extra-sections: 3;
-
     > .filter-body { grid-template-rows: auto minmax(auto, 1fr) auto; }
+
+    :is(#search-results, #source-options) {
+      max-height: clamp(0px, (100cqh - var(--filter-controls-height)) / 3, var(--filter-extra-max-height));
+    }
   }
 
   #tag-filters[open] {

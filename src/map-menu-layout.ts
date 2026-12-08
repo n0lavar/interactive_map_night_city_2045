@@ -26,9 +26,11 @@ export function fitMapMenus(container: HTMLElement) {
         let height = body.getBoundingClientRect().height;
         if (minimum) {
           const cap = parseFloat(style.getPropertyValue('--filter-extra-max-height'));
-          const resultsHeight = results?.hidden ? 0 : results?.scrollHeight ?? 0;
-          const sourcesHeight = sources?.open ? sourceOptions?.scrollHeight ?? 0 : 0;
-          height = tags?.open ? Infinity : minimum + Math.min(cap, resultsHeight) + Math.min(cap, sourcesHeight);
+          const resultsHeight = Math.min(cap, results?.hidden ? 0 : results?.scrollHeight ?? 0);
+          const sourcesHeight = Math.min(cap, sources?.open ? sourceOptions?.scrollHeight ?? 0 : 0);
+          menu.style.setProperty('--search-results-height', `${resultsHeight}px`);
+          menu.style.setProperty('--source-options-height', `${sourcesHeight}px`);
+          height = tags?.open ? Infinity : minimum + resultsHeight + sourcesHeight;
         }
         open.push({ menu, header, height, minimum });
       }
@@ -56,6 +58,7 @@ export function fitMapMenus(container: HTMLElement) {
   sources?.addEventListener('toggle', fit);
   const resultList = results?.querySelector('ul');
   if (resultList) observer.observe(resultList);
+  if (results) new MutationObserver(fit).observe(results, { attributeFilter: ['hidden'] });
   for (const { menu, summary, body } of menus) {
     observer.observe(summary);
     observer.observe(body);
