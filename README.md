@@ -81,3 +81,12 @@ repository.
 
 n0lavar's Interactive Map of Night City 2045 for Cyberpunk Red is unofficial content provided under the Homebrew Content Policy of R. Talsorian Games and is not approved
 or endorsed by RTG. This content references materials that are the property of R. Talsorian Games and its licensees.
+
+### Third-party software notices
+
+- OpenLayers (BSD-2-Clause)
+- RBush (MIT)
+- Quickselect (ISC)
+
+The production build includes the full license texts and copyright notices in
+`dist/THIRD-PARTY-LICENSES.txt`.
