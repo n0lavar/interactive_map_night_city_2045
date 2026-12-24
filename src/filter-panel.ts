@@ -1,5 +1,5 @@
 import type { Localization } from './locale.js';
-import { readPreference, saveControlPreference, writePreference } from './preferences.js';
+import { readJsonPreference, writeJsonPreference, readPreference, saveControlPreference, writePreference } from './preferences.js';
 import { resolveTagIcons } from './tag-icons.js';
 
 type SearchLocation = { reference: string; select: () => void };
@@ -18,13 +18,8 @@ const disabledSourcesKey = 'night-city-disabled-sources';
 const selectedTagsKey = 'night-city-selected-tags';
 
 function restoreSelection(key: string, ids: string[]) {
-  try {
-    const saved: unknown = JSON.parse(readPreference(key) ?? '[]');
-    if (Array.isArray(saved)) return new Set(saved.filter((id): id is string => ids.includes(id)));
-  } catch {
-    // Use the default selection if the stored list cannot be read.
-  }
-  return new Set<string>();
+  const saved = readJsonPreference(key);
+  return new Set(Array.isArray(saved) ? saved.filter((id): id is string => ids.includes(id)) : []);
 }
 
 function appendHighlight(element: HTMLElement, text: string, start: number, length: number) {
@@ -62,7 +57,7 @@ export function createFilterPanel(
   let activeTagGroups: string[][] = [];
 
   function saveSelection(key: string, ids: Iterable<string>) {
-    writePreference(key, JSON.stringify([...ids]));
+    writeJsonPreference(key, [...ids]);
   }
 
   function applyTagSelection() {

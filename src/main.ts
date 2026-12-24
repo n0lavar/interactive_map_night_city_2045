@@ -1,5 +1,4 @@
 import 'ol/ol.css';
-import './styles.css';
 import Feature, { type FeatureLike } from 'ol/Feature.js';
 import OpenLayersMap from 'ol/Map.js';
 import View from 'ol/View.js';
@@ -22,7 +21,7 @@ import { createFilterPanel } from './filter-panel.js';
 import { createGpsPanel } from './gps-panel.js';
 import { labelOverlapsBounds, overlaps, type Bounds } from './label-collisions.js';
 import { loadLocale, type Locale, type Localization } from './locale.js';
-import { readPreference, rememberControls, saveControlPreference, writePreference } from './preferences.js';
+import { readJsonPreference, writeJsonPreference, readPreference, rememberControls, saveControlPreference, writePreference } from './preferences.js';
 import { recordNotes } from './record-notes.js';
 import { securityDetails, type SecurityFields } from './security-details.js';
 import { createStreetLayers } from './streets.js';
@@ -322,8 +321,34 @@ function applyFilters() {
   showSelection();
 }
 
+const selectionKey = `night-city-selection:${id}`;
+
+function saveSelection() {
+  writeJsonPreference(selectionKey, {
+    location: selectedReference ?? selected?.get('locations')[0],
+    district: selectedDistrict,
+    street: selectedStreet,
+  });
+}
+
+function restoreSelection() {
+  const saved = readJsonPreference(selectionKey);
+  if (!saved || typeof saved !== 'object') return;
+  if ('location' in saved && typeof saved.location === 'string') {
+    const reference = saved.location;
+    selected = features.find((feature) => feature.get('locations').includes(reference));
+    if (selected) selectedReference = reference;
+  } else if ('district' in saved && showDistricts.checked) {
+    selectedDistrict = districts.layer.getSource()?.getFeatures()
+      .find((feature) => feature.get('districtId') === saved.district)?.get('districtId');
+  } else if ('street' in saved && typeof saved.street === 'string' && streets.select(saved.street)) {
+    selectedStreet = saved.street;
+  }
+}
+
 function showSelection() {
   if (!localization) return;
+  saveSelection();
   const currentLocale = localization;
   const { locationText, tagLabel, messages } = currentLocale;
   districts.select(selectedDistrict);
@@ -382,6 +407,7 @@ function clearStreetSelection() {
   if (!selectedStreet) return;
   selectedStreet = undefined;
   streets.select();
+  saveSelection();
 }
 
 function selectLocation(feature: Feature<Point>, reference?: string) {
@@ -410,12 +436,14 @@ function focusStreet(id: string) {
   if (!streetExtent) return;
 
   selectedStreet = id;
+  saveSelection();
   view.fit(streetExtent, { padding: [64, 64, 64, 64], minResolution: 1, duration: 250 });
 }
 
 async function setLanguage(locale: Locale) {
   const next = await loadLocale(locale);
   if (language.value !== locale) return;
+  if (!localization) restoreSelection();
   localization = next;
   const { messages: text } = next;
   document.documentElement.lang = locale;
@@ -428,7 +456,6 @@ async function setLanguage(locale: Locale) {
   supportProjects.textContent = text.supportProjects;
   licenseLabel.textContent = `© ${text.licenseCredits}`;
   startup.textContent = text.startup;
-  startup.hidden = false;
   language.options[0].textContent = text.english;
   language.options[1].textContent = text.russian;
   language.setAttribute('aria-label', text.language);
@@ -447,8 +474,9 @@ async function setLanguage(locale: Locale) {
   document.querySelector('#show-gm-information-label')!.textContent = text.viewGmInformation;
   mapView.hidden = false;
   filterPanel.setLanguage(next);
-  gps.setLanguage(next);
+  const routeReady = gps.setLanguage(next);
   applyFilters();
+  await routeReady;
 }
 
 function fitMap() {
@@ -457,7 +485,7 @@ function fitMap() {
 
 function updateLanguage() {
   const locale = language.value === 'ru' ? 'ru' : 'en';
-  void setLanguage(locale).catch((error) => console.error(error));
+  return setLanguage(locale).catch((error) => console.error(error));
 }
 
 fitButton.addEventListener('click', fitMap);
@@ -557,6 +585,33 @@ map.on('click', ({ pixel, coordinate }) => {
   detailsPanel.scrollTop = 0;
 });
 
-map.once('rendercomplete', () => startup.remove());
-fitMap();
-updateLanguage();
+const viewKey = `night-city-view:${id}`;
+function saveView() {
+  const center = view.getCenter();
+  if (center) writeJsonPreference(viewKey, [...center, view.getResolution()]);
+}
+
+const savedView = readJsonPreference(viewKey);
+if (Array.isArray(savedView) && savedView.length === 3 && savedView.every(Number.isFinite)
+    && savedView[0] >= 0 && savedView[0] <= width && savedView[1] >= 0 && savedView[1] <= height
+    && savedView[2] > 0) {
+  view.setCenter(savedView.slice(0, 2));
+  view.setResolution(savedView[2]);
+} else {
+  fitMap();
+}
+map.on('moveend', saveView);
+window.addEventListener('pagehide', saveView);
+const panel = document.querySelector<HTMLElement>('.map-panel')!;
+function revealMap() {
+  startup.remove();
+  panel.inert = false;
+}
+
+void updateLanguage().then(() => {
+  // Only accept a frame rendered with the restored filters and route.
+  map.once('rendercomplete', revealMap);
+  map.renderSync();
+  // A stalled tile request should not permanently disable the controls.
+  if (panel.inert) window.setTimeout(revealMap, 15000);
+});

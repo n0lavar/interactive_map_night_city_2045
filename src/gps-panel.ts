@@ -10,7 +10,7 @@ import { points } from '../data/locations.json';
 import { height, id as mapId, width } from '../data/map.json';
 import { imageToMap } from './coordinates.js';
 import type { Localization } from './locale.js';
-import { readPreference, writePreference } from './preferences.js';
+import { readJsonPreference, saveControlPreference, savedOption, writeJsonPreference } from './preferences.js';
 import type { RouteStop, TaxiService, TravelMode, Trip } from './routing.js';
 import { executiveMonorail } from './transit.js';
 
@@ -20,6 +20,7 @@ type LocalRoute = 'walk' | 'water';
 const travelModes: GpsMode[] = ['walk', 'car', 'taxi', 'transit'];
 const references = points.flatMap(({ x, y, locations }) =>
   locations.map((reference): Endpoint & { reference: string } => ({ reference, position: [x, y] })));
+const pickingPreference = `night-city-gps-picking:${mapId}`;
 const endpointPreference = `night-city-gps-endpoints:${mapId}`;
 const get = <T extends HTMLElement>(id: string) => document.querySelector<T>(`#gps-${id}`)!;
 const interpolate = (template: string, value: string) => template.replace('{value}', () => value);
@@ -65,25 +66,19 @@ function airRouteStyle(line: LineString, styles: Style[], color: string): StyleF
 }
 
 function readEndpoints(): (Endpoint | undefined)[] {
-  const saved = readPreference(endpointPreference);
-  if (saved === null) return [];
-  try {
-    const values: unknown = JSON.parse(saved);
-    if (!Array.isArray(values)) return [];
-    return values.slice(0, 2).map((value: unknown) => {
-      if (!value || typeof value !== 'object') return;
-      const { reference, position } = value as Partial<Endpoint>;
-      const location = references.find((endpoint) => endpoint.reference === reference);
-      if (location) return location;
-      if (!Array.isArray(position) || position.length !== 2) return;
-      const [x, y] = position;
-      if (Number.isFinite(x) && Number.isFinite(y) && x >= 0 && x < width && y >= 0 && y < height) {
-        return { position: [x, y] };
-      }
-    });
-  } catch {
-    return [];
-  }
+  const values = readJsonPreference(endpointPreference);
+  if (!Array.isArray(values)) return [];
+  return values.slice(0, 2).map((value: unknown) => {
+    if (!value || typeof value !== 'object') return;
+    const { reference, position } = value as Partial<Endpoint>;
+    const location = references.find((endpoint) => endpoint.reference === reference);
+    if (location) return location;
+    if (!Array.isArray(position) || position.length !== 2) return;
+    const [x, y] = position;
+    if (Number.isFinite(x) && Number.isFinite(y) && x >= 0 && x < width && y >= 0 && y < height) {
+      return { position: [x, y] };
+    }
+  });
 }
 
 export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) => void) {
@@ -94,7 +89,6 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
   const localOptions = menu.querySelector<HTMLElement>('.gps-local-routes')!;
   const monorail = get<HTMLInputElement>('monorail');
   const monorailOption = monorail.closest('label')!;
-  monorail.checked = false;
   const taxis = get<HTMLSelectElement>('taxi');
   const options = menu.querySelector<HTMLElement>('.gps-options')!;
   const taxiOptions = menu.querySelector<HTMLElement>('.gps-taxis')!;
@@ -291,6 +285,7 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
 
   function setPicking(index?: number) {
     picking = index;
+    writeJsonPreference(pickingPreference, index ?? null);
     fields.forEach(({ pick }, field) => pick.setAttribute('aria-pressed', String(field === picking)));
     map.classList.toggle('gps-picking', index !== undefined);
   }
@@ -302,7 +297,13 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
     chosenLocalRoute = undefined;
     chosenTaxi = undefined;
     const [from, to] = fields.map(({ endpoint }) => endpoint);
-    if (save) writePreference(endpointPreference, JSON.stringify([from, to]));
+    if (save) {
+      writeJsonPreference(endpointPreference, [from, to]);
+      for (const control of [modes, localRoutes, taxis]) {
+        control.selectedIndex = -1;
+        saveControlPreference(control);
+      }
+    }
     if (!from || !to) {
       state = 'idle';
       render();
@@ -315,11 +316,16 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
     }
     state = 'loading';
     render();
-    void import('./routing.js').then(({ planTrip }) => planTrip(from.position, to.position, true)).then((result) => {
+    return import('./routing.js').then(({ planTrip }) => planTrip(from.position, to.position, true)).then((result) => {
       if (turn !== request) return;
       trips = result;
+      if (!save) {
+        chosenMode = savedOption(modes, travelModes);
+        chosenLocalRoute = savedOption<LocalRoute>(localRoutes, ['walk', 'water']);
+        chosenTaxi = savedOption(taxis, Object.keys(taxiColors) as TaxiService[]);
+      }
       state = 'ready';
-      render(true);
+      render(save);
     }).catch((error) => {
       if (turn !== request) return;
       console.error('Could not plan the route', error);
@@ -336,6 +342,7 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
     for (const field of targets) {
       field.endpoint = undefined;
       field.input.value = '';
+      saveControlPreference(field.input);
     }
     closeResults();
     setPicking();
@@ -346,6 +353,7 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
   function choose(index: number, endpoint: Endpoint, viaMap = false) {
     fields[index].endpoint = endpoint;
     fields[index].input.value = pointName(endpoint, index);
+    saveControlPreference(fields[index].input);
     closeResults();
     setPicking(viaMap && !fields[1 - index].endpoint ? 1 - index : undefined);
     if (!viaMap) fields[index].input.focus();
@@ -404,8 +412,7 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
 
   modes.addEventListener('change', () => {
     chosenMode = modes.value as GpsMode;
-    chosenLocalRoute = undefined;
-    chosenTaxi = undefined;
+    chosenTaxi = savedOption(taxis, Object.keys(taxiColors) as TaxiService[]);
     render(true);
   });
   localRoutes.addEventListener('change', () => {
@@ -481,8 +488,11 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
         clear.title = clearLabel;
       });
       closeResults();
-      if (initial) update(false);
-      else render();
+      if (initial) {
+        const target = readJsonPreference(pickingPreference);
+        if (menu.open && (target === 0 || target === 1)) setPicking(target);
+        return update(false);
+      } else render();
     },
   };
 }

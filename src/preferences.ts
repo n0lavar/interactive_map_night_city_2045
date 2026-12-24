@@ -14,6 +14,24 @@ export function writePreference(key: string, value: string) {
   }
 }
 
+export function readJsonPreference(key: string): unknown {
+  try {
+    return JSON.parse(readPreference(key) ?? 'null');
+  } catch {
+    return null;
+  }
+}
+
+export function writeJsonPreference(key: string, value: unknown) {
+  writePreference(key, JSON.stringify(value));
+}
+
+// Dynamic selects only have valid options once their data has loaded.
+export function savedOption<T extends string>(control: HTMLSelectElement, options: T[]) {
+  const saved = readPreference(controlKey(control));
+  return options.find((option) => option === saved);
+}
+
 const searchControl = 'input[type="search"][id]';
 const controls = `:is(details[id], select[id], input[type="checkbox"][id], input[type="radio"][id][name], ${searchControl}):not([data-no-preference])`;
 type Control = HTMLDetailsElement | HTMLSelectElement | HTMLInputElement;
@@ -38,6 +56,7 @@ export function saveControlPreference(control: Control) {
 export function rememberControls(container: HTMLElement) {
   // Use stable IDs for new controls and a stable shared name for each radio group.
   for (const control of container.querySelectorAll<Control>(controls)) {
+    if (control.hasAttribute('data-deferred')) continue;
     const value = readPreference(controlKey(control));
     if (value === null) continue;
 
@@ -58,4 +77,10 @@ export function rememberControls(container: HTMLElement) {
     if (event.target instanceof HTMLInputElement && event.target.matches(searchControl)) save(event);
   });
   container.addEventListener('toggle', save, true);
+  // A reload can precede the queued toggle event.
+  window.addEventListener('pagehide', () => {
+    for (const control of container.querySelectorAll<HTMLDetailsElement>('details[id]:not([data-no-preference])')) {
+      saveControlPreference(control);
+    }
+  });
 }

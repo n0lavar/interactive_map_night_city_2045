@@ -5,10 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#111319" />
     <meta name="description" content="Unofficial interactive map of Night City for Cyberpunk RED 2045: points of interest, districts, transit lines, and route planning." />
+    <style>
+      html { background: #111319; color: #f2f2f5; }
+      .map-panel[inert] { visibility: hidden; }
+    </style>
+    <link rel="stylesheet" href="/src/styles.css" />
     <title>Night City 2045</title>
   </head>
   <body>
-    <main class="map-panel">
+    <p id="map-startup" class="map-startup" role="status">Loading map…</p>
+    <noscript><style>#map-startup { display: none; }</style><p class="map-startup">This map requires JavaScript.</p></noscript>
+    <main class="map-panel" inert>
       <div id="map" class="map" tabindex="0" role="region"></div>
       <header class="toolbar">
         <h1 id="map-heading">
@@ -29,8 +36,6 @@
           <button id="fit-map" type="button"></button>
         </div>
       </header>
-      <p id="map-startup" class="map-startup" role="status">Loading map…</p>
-      <noscript><p class="map-startup">This map requires JavaScript.</p></noscript>
       <div class="map-menus">
         <details id="location-filters" class="location-filters map-menu" hidden>
           <summary><span id="filter-heading"></span><span id="active-filter-count" hidden></span></summary>
@@ -85,7 +90,7 @@
             <div class="gps-endpoint">
               <label for="gps-from" id="gps-from-label"></label>
               <div class="gps-input-row">
-                <input id="gps-from" type="search" autocomplete="off" aria-controls="gps-from-results" data-no-preference />
+                <input id="gps-from" type="search" autocomplete="off" aria-controls="gps-from-results" />
                 <button type="button" id="gps-pick-from" aria-pressed="false"></button>
                 <button type="button" id="gps-clear-from" class="gps-clear-point" disabled>×</button>
               </div>
@@ -94,7 +99,7 @@
             <div class="gps-endpoint">
               <label for="gps-to" id="gps-to-label"></label>
               <div class="gps-input-row">
-                <input id="gps-to" type="search" autocomplete="off" aria-controls="gps-to-results" data-no-preference />
+                <input id="gps-to" type="search" autocomplete="off" aria-controls="gps-to-results" />
                 <button type="button" id="gps-pick-to" aria-pressed="false"></button>
                 <button type="button" id="gps-clear-to" class="gps-clear-point" disabled>×</button>
               </div>
@@ -103,18 +108,18 @@
             <p id="gps-status" class="search-status" role="status"></p>
             <div class="gps-options" hidden>
               <label for="gps-mode" id="gps-mode-label"></label>
-              <select id="gps-mode"></select>
+              <select id="gps-mode" data-deferred></select>
               <div class="gps-local-routes" hidden>
                 <label for="gps-local-route" id="gps-local-route-label"></label>
-                <select id="gps-local-route" data-no-preference></select>
+                <select id="gps-local-route" data-deferred></select>
               </div>
               <label class="gps-monorail">
-                <input id="gps-monorail" type="checkbox" autocomplete="off" data-no-preference />
+                <input id="gps-monorail" type="checkbox" autocomplete="off" />
                 <span id="gps-monorail-label"></span>
               </label>
               <div class="gps-taxis" hidden>
                 <label for="gps-taxi" id="gps-taxi-label"></label>
-                <select id="gps-taxi"></select>
+                <select id="gps-taxi" data-deferred></select>
               </div>
               <p id="gps-total" aria-live="polite"></p>
               <ol id="gps-legs"></ol>
@@ -138,7 +143,7 @@
         <a href="https://github.com/n0lavar/interactive_map_night_city_2045#license" target="_blank" rel="noopener">
           <span id="license-label"></span>
         </a>
-        <details class="donate">
+        <details id="donate" class="donate">
           <summary>
             <svg class="donate-heart" aria-hidden="true" viewBox="-10 -10 20 20" width="16" height="16">
               <path d="M0 8L-7 1C-13 -6 -5 -12 0 -6C5 -12 13 -6 7 1Z"/>
