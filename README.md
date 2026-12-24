@@ -1,3 +1,5 @@
+# n0lavar's Interactive Map of Night City 2045 for Cyberpunk Red
+
 [![Patreon](https://img.shields.io/badge/Patreon-F96854?logo=patreon&logoColor=white)](https://www.patreon.com/cw/n0lavar)
 [![BuyMeACoffee](https://raw.githubusercontent.com/pachadotdev/buymeacoffee-badges/main/bmc-donate-yellow.svg)](https://buymeacoffee.com/n0lavar)
 
@@ -13,5 +15,5 @@ Cyberpunk, Cyberpunk RED, Night City, and related names, terminology, game data,
 to R. Talsorian Games and/or their respective licensors. Such material is not licensed under GNU GPLv3 by this
 repository.
 
-Night City 2045 Interactive Map is unofficial content provided under the Homebrew Content Policy of R. Talsorian Games and is not approved
+n0lavar's Interactive Map of Night City 2045 for Cyberpunk Red is unofficial content provided under the Homebrew Content Policy of R. Talsorian Games and is not approved
 or endorsed by RTG. This content references materials that are the property of R. Talsorian Games and its licensees.
