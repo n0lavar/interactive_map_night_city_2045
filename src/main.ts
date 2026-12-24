@@ -20,7 +20,7 @@ import { createDistrictLayer, districtDetails, type DistrictId } from './distric
 import { createFilterPanel } from './filter-panel.js';
 import { createGpsPanel } from './gps-panel.js';
 import { labelOverlapsBounds, overlaps, type Bounds } from './label-collisions.js';
-import { loadLocale, type Locale, type Localization } from './locale.js';
+import { loadLocale, parseCustomLocale, type Localization } from './locale.js';
 import { readJsonPreference, writeJsonPreference, readPreference, rememberControls, saveControlPreference, writePreference } from './preferences.js';
 import { recordNotes } from './record-notes.js';
 import { securityDetails, type SecurityFields } from './security-details.js';
@@ -239,7 +239,17 @@ let showRoadGeometry = readPreference(streetGeometryPreference) === 'true';
 let showWaterOverlay = readPreference(waterOverlayPreference) === 'true';
 let gpsActive = false;
 
+const localeFile = document.querySelector<HTMLInputElement>('#locale-file')!;
+const uploadOption = language.querySelector<HTMLOptionElement>('[value="upload"]')!;
+const customOption = new Option('', 'custom');
+const customKey = 'night-city-custom-locale';
+let custom = parseCustomLocale(readJsonPreference(customKey));
+if (custom) {
+  customOption.textContent = custom.name;
+  language.add(customOption, uploadOption);
+}
 rememberControls(document.body);
+let selectedLanguage = language.value;
 let localization: Localization | undefined;
 let selected: Feature<Point> | undefined;
 let selectedReference: string | undefined;
@@ -440,13 +450,22 @@ function focusStreet(id: string) {
   view.fit(streetExtent, { padding: [64, 64, 64, 64], minResolution: 1, duration: 250 });
 }
 
-async function setLanguage(locale: Locale) {
-  const next = await loadLocale(locale);
-  if (language.value !== locale) return;
+function currentLanguage() {
+  if (selectedLanguage === 'custom' && custom) return custom;
+  return selectedLanguage === 'ru' ? 'ru' : 'en';
+}
+
+async function setLanguage() {
+  const selection = currentLanguage();
+  const next = await loadLocale(selection);
+  if (selection !== currentLanguage()) return;
   if (!localization) restoreSelection();
   localization = next;
   const { messages: text } = next;
-  document.documentElement.lang = locale;
+  document.documentElement.lang = next.locale;
+  language.classList.toggle('custom', selectedLanguage === 'custom');
+  language.title = selectedLanguage === 'custom' ? customOption.text : text.language;
+  uploadOption.textContent = text.uploadLocale;
   document.title = text.title;
   headingPrefix.textContent = text.headingPrefix;
   headingCity.textContent = text.headingCity;
@@ -484,8 +503,7 @@ function fitMap() {
 }
 
 function updateLanguage() {
-  const locale = language.value === 'ru' ? 'ru' : 'en';
-  return setLanguage(locale).catch((error) => console.error(error));
+  return setLanguage().catch((error) => console.error(error));
 }
 
 fitButton.addEventListener('click', fitMap);
@@ -533,7 +551,35 @@ document.addEventListener('keydown', (event) => {
     mapRegion.focus();
   }
 });
-language.addEventListener('change', updateLanguage);
+language.addEventListener('change', () => {
+  if (language.value === 'upload') {
+    language.value = selectedLanguage;
+    localeFile.click();
+    return;
+  }
+  selectedLanguage = language.value;
+  void updateLanguage();
+});
+localeFile.addEventListener('change', async () => {
+  const file = localeFile.files?.[0];
+  if (!file || !localization) return;
+  localeFile.value = '';
+  const name = file.name.split('.')[0].trim();
+  const uploaded = await file.text()
+    .then(raw => parseCustomLocale({ name, dictionary: JSON.parse(raw) }))
+    .catch(() => undefined);
+  if (!uploaded) {
+    window.alert(localization.messages.invalidLocale);
+    return;
+  }
+  custom = uploaded;
+  customOption.textContent = name;
+  if (!customOption.parentElement) language.add(customOption, uploadOption);
+  language.value = selectedLanguage = 'custom';
+  if (writePreference(customKey, JSON.stringify(custom))) saveControlPreference(language);
+  else window.alert(localization.messages.localeStorageError);
+  void updateLanguage();
+});
 showLocations.addEventListener('change', applyFilters);
 showGmInformation.addEventListener('change', showSelection);
 showStreetNames.addEventListener('change', updateLayerVisibility);

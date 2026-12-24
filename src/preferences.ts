@@ -9,8 +9,10 @@ export function readPreference(key: string): string | null {
 export function writePreference(key: string, value: string) {
   try {
     localStorage.setItem(key, value);
+    return true;
   } catch {
     // The controls still work when browser storage is unavailable.
+    return false;
   }
 }
 

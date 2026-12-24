@@ -60,6 +60,12 @@ body {
 }
 
 .toolbar-settings { gap: 12px; }
+#language {
+  field-sizing: content;
+  max-width: min(40vw, 24rem);
+  text-overflow: ellipsis;
+}
+#language option { background: var(--control-surface); }
 .location-count { color: #b9bdc8; font-size: 0.875rem; }
 
 button, select {
@@ -235,7 +241,7 @@ button:hover, select:hover { border-color: var(--accent); }
   margin-right: 8px;
 }
 
-.map-menu[open] > summary, .location-record > header {
+#language.custom, .map-menu[open] > summary, .location-record > header {
   background: linear-gradient(95deg, color-mix(in srgb, var(--accent) 13%, var(--control-surface)), var(--control-surface) 85%);
   box-shadow: inset 0 -1px #315460;
 }

@@ -1,10 +1,10 @@
-export type Locale = 'en' | 'ru';
+type Locale = 'en' | 'ru';
 type LocationText = { name?: string; description?: string; notes?: string };
 type LocationDictionary = Record<string, Record<string, LocationText>>;
 type DistrictDictionary = Record<string, LocationText>;
 type PluralLabels = Partial<Record<Intl.LDMLPluralRule, string>>;
 type EnglishUi = typeof import('../public/locales/en.json')['ui'];
-type RussianUi = Partial<Omit<EnglishUi, 'locations'>> & { locations?: PluralLabels };
+type TranslatedUi = Partial<Omit<EnglishUi, 'locations'>> & { locations?: PluralLabels };
 
 type Dictionary<Ui> = {
   ui: Ui;
@@ -24,20 +24,50 @@ async function loadDictionary<Ui>(locale: Locale): Promise<Dictionary<Ui>> {
 }
 
 const english = loadDictionary<EnglishUi>('en');
-let russian: Promise<Dictionary<RussianUi> | undefined> | undefined;
+let russian: Promise<Dictionary<TranslatedUi> | undefined> | undefined;
+
+export type CustomLocale = { name: string; locale: string; dictionary: Dictionary<TranslatedUi> };
+
+function record(value: unknown): value is Record<string, unknown> {
+  return !!value && typeof value === 'object' && !Array.isArray(value);
+}
+
+function validStrings(value: unknown, depth: number): boolean {
+  if (!depth) return typeof value === 'string';
+  return record(value) && Object.values(value).every(item => validStrings(item, depth - 1));
+}
+
+export function parseCustomLocale(value: unknown): CustomLocale | undefined {
+  if (!record(value) || typeof value.name !== 'string' || !value.name || !record(value.dictionary)) return;
+  const { name, dictionary } = value;
+  const { ui = {}, sources = {}, tags = {}, locations = {}, streets = {}, districts = {} } = dictionary;
+  if (!record(ui) || !Object.entries(ui).every(([key, item]) => validStrings(item, key === 'locations' ? 1 : 0))
+      || !validStrings(sources, 1) || !validStrings(tags, 2) || !validStrings(locations, 3)
+      || !validStrings(streets, 1) || !validStrings(districts, 2)) return;
+  if (![ui, sources, tags, locations, streets, districts].some(section => record(section) && Object.keys(section).length)) return;
+
+  let locale = 'en';
+  try {
+    locale = Intl.NumberFormat.supportedLocalesOf(name.replaceAll('_', '-'))[0] ?? locale;
+  } catch {
+    // A descriptive filename need not be a language tag.
+  }
+  return { name, locale, dictionary: { ui, sources, tags, locations, streets, districts } as Dictionary<TranslatedUi> };
+}
 
 export type Localization = Awaited<ReturnType<typeof loadLocale>>;
 
-export async function loadLocale(locale: Locale) {
-  if (locale === 'ru') {
-    russian ??= loadDictionary<RussianUi>('ru').catch(() => {
+export async function loadLocale(selection: Locale | CustomLocale) {
+  const locale = typeof selection === 'string' ? selection : selection.locale;
+  if (selection === 'ru') {
+    russian ??= loadDictionary<TranslatedUi>('ru').catch(() => {
       russian = undefined;
       return undefined;
     });
   }
   const [en, translation] = await Promise.all([
     english,
-    locale === 'ru' ? russian : undefined,
+    selection === 'ru' ? russian : selection === 'en' ? undefined : selection.dictionary,
   ]);
   const numberFormat = new Intl.NumberFormat(locale);
   const hoursFormat = new Intl.NumberFormat(locale, { style: 'unit', unit: 'hour', unitDisplay: 'short' });
@@ -46,6 +76,7 @@ export async function loadLocale(locale: Locale) {
   const words: PluralLabels = translation?.ui.locations ?? en.ui.locations;
   const publicationTitle = (id: string) => translation?.sources[id] ?? en.sources[id] ?? id;
   return {
+    locale,
     messages: { ...en.ui, ...translation?.ui },
     publicationTitle,
     formatNumber: numberFormat.format,
