@@ -284,6 +284,15 @@ export function createFilterPanel(
       : localization.messages.searchEmpty;
   }
 
+  const clearButtons = [search, tagSearch].map((input) => {
+    const button = input.parentElement!.querySelector('button')!;
+    button.addEventListener('click', () => {
+      input.value = '';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.focus();
+    });
+    return button;
+  });
   search.addEventListener('input', renderSearch);
   tagSearch.addEventListener('input', refineTagChoices);
   document.querySelector('#tag-match')!.addEventListener('change', onFilterChange);
@@ -328,6 +337,10 @@ export function createFilterPanel(
       document.querySelector('#source-filter-heading')!.textContent = messages.filterSources;
       reset.textContent = messages.resetFilters;
       search.placeholder = messages.searchLocationsHint;
+      for (const button of clearButtons) {
+        button.setAttribute('aria-label', messages.clearSearch);
+        button.title = messages.clearSearch;
+      }
       tagHeading.textContent = messages.filterTags;
       document.querySelector('#tag-match-label')!.textContent = messages.tagMatch;
       document.querySelector('#tag-match-all-label')!.textContent = messages.tagMatchAll;

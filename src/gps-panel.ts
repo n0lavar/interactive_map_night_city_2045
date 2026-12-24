@@ -202,7 +202,6 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
       dockTransfer: messages.gpsDockTransfer,
     };
     reset.hidden = !fields.some(({ input }) => input.value);
-    fields.forEach(({ clear, input }) => { clear.disabled = !input.value; });
     status.textContent = picking !== undefined ? messages.gpsPickHint :
       state === 'loading' ? messages.gpsLoading : state === 'error' ? messages.gpsError :
         state === 'same' ? messages.gpsSame : state === 'ready' && !trips.length ? messages.gpsUnavailable : '';
@@ -479,7 +478,7 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
           query: `${name} ${code}`.normalize().toLocaleLowerCase(document.documentElement.lang) };
       }).sort((a, b) => collator.compare(a.name, b.name));
       fields.forEach(({ input, pick, clear, endpoint }, index) => {
-        input.placeholder = messages.gpsSearch;
+        input.placeholder = messages.searchLocationsHint;
         if (endpoint) input.value = pointName(endpoint, index);
         pick.textContent = messages.gpsPick;
         pick.setAttribute('aria-label', index === 0 ? messages.gpsPickFrom : messages.gpsPickTo);
