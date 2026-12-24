@@ -216,6 +216,8 @@ const zoomOut = document.querySelector<HTMLButtonElement>('#zoom-out')!;
 const language = document.querySelector<HTMLSelectElement>('#language')!;
 const count = document.querySelector<HTMLSpanElement>('#location-count')!;
 const cityName = document.querySelector<HTMLSpanElement>('#city-name')!;
+const donate = document.querySelector<HTMLDetailsElement>('.donate')!;
+const donateLabel = document.querySelector<HTMLImageElement>('#donate-label')!;
 const startup = document.querySelector<HTMLParagraphElement>('#map-startup')!;
 const detailsPanel = document.querySelector<HTMLElement>('#location-details')!;
 const records = document.querySelector<HTMLDivElement>('#location-records')!;
@@ -414,6 +416,7 @@ async function setLanguage(locale: Locale) {
   document.documentElement.lang = locale;
   document.title = text.title;
   cityName.textContent = text.cityName;
+  donateLabel.alt = text.donate;
   startup.textContent = text.startup;
   startup.hidden = false;
   language.options[0].textContent = text.english;
@@ -454,6 +457,13 @@ closeButton.addEventListener('click', () => {
   closeDetails();
   mapRegion.focus();
 });
+document.addEventListener('pointerdown', (event) => {
+  if (!event.composedPath().includes(donate)) donate.open = false;
+});
+donate.addEventListener('click', (event) => {
+  if (event.target instanceof Element && event.target.closest('a')) donate.open = false;
+});
+
 document.addEventListener('keydown', (event) => {
   const { key, target } = event;
   if (key === '0' || key === '9') {
@@ -473,6 +483,11 @@ document.addEventListener('keydown', (event) => {
     return;
   }
   if (key !== 'Escape') return;
+  if (donate.open) {
+    donate.open = false;
+    donate.querySelector('summary')!.focus();
+    return;
+  }
   clearStreetSelection();
   if ((selected || selectedDistrict) &&
       !(target instanceof Element && target.closest('.map-menus'))) {
