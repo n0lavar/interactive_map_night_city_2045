@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "badges": "node scripts/generate-badges.mjs",
     "dev": "node scripts/prepare-map.mjs && vite --host 26.162.33.140 --port 5174 --strictPort",
     "check": "tsc --noEmit",
     "build": "tsc --noEmit && node scripts/prepare-map.mjs && vite build --base=./",

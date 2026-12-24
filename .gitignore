@@ -14,6 +14,7 @@ $RECYCLE.BIN/
 /node_modules/
 /.pnpm-store/
 /dist/
+/docs/badges/
 /public/map/
 
 # Local environment and logs

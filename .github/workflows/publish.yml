@@ -1,0 +1,44 @@
+name: Publish
+
+on:
+  push:
+    branches: [master, develop]
+
+jobs:
+  badges:
+    name: Update README badges
+    runs-on: ubuntu-latest
+    concurrency: badges-${{ github.ref_name }}
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Generate and publish badges
+        run: |
+          output="$RUNNER_TEMP/generated-badges"
+          node scripts/generate-badges.mjs "$output"
+
+          if [[ -n "$(git ls-remote --heads origin refs/heads/badges)" ]]; then
+            git fetch --depth=1 origin refs/heads/badges
+            git switch --detach FETCH_HEAD
+          else
+            git switch --orphan badges
+          fi
+
+          mkdir -p "$GITHUB_REF_NAME"
+          cp "$output"/*.svg "$GITHUB_REF_NAME/"
+          git add -- "$GITHUB_REF_NAME"/*.svg
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update $GITHUB_REF_NAME badges"
+          # The other source branch may have published while this job was running.
+          if ! git push origin HEAD:refs/heads/badges; then
+            git pull --rebase origin badges
+            git push origin HEAD:refs/heads/badges
+          fi
