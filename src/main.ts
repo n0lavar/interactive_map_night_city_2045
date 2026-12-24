@@ -13,7 +13,7 @@ import VectorSource from 'ol/source/Vector.js';
 import Zoomify from 'ol/source/Zoomify.js';
 import { Circle, Fill, Icon, Stroke, Style, Text } from 'ol/style.js';
 import { apply } from 'ol/transform.js';
-import { districtTileBaseUrl, height, id, tileBaseUrl, width } from '../data/map.json';
+import { height, id, tileBaseUrl, width } from '../data/map.json';
 import { points, sources } from '../data/locations.json';
 import { imageToMap, mapToImage } from './coordinates.js';
 import { createDistrictLayer, districtDetails, type DistrictId } from './districts.js';
@@ -31,17 +31,12 @@ import { createWaterOverlay } from './water-overlay.js';
 
 const extent = [0, 0, width, height];
 const projection = new Projection({ code: id, units: 'pixels', extent });
-function createArtworkSource(baseUrl: string, transition?: number) {
-  return new Zoomify({
-    url: `${import.meta.env.BASE_URL}${baseUrl}{TileGroup}/{z}-{x}-{y}.webp`,
-    size: [width, height],
-    extent,
-    projection,
-    transition,
-  });
-}
-const tiles = createArtworkSource(tileBaseUrl);
-const districtArtworkLayer = new TileLayer({ source: createArtworkSource(districtTileBaseUrl, 0) });
+const tiles = new Zoomify({
+  url: `${import.meta.env.BASE_URL}${tileBaseUrl}{TileGroup}/{z}-{x}-{y}.webp`,
+  size: [width, height],
+  extent,
+  projection,
+});
 
 const dot = new Style({
   image: new Circle({
@@ -159,7 +154,7 @@ const map = new OpenLayersMap({
   controls: [],
   interactions: defaultInteractions({ onFocusOnly: false }),
   layers: [
-    new TileLayer({ source: tiles }), districtArtworkLayer, districts.layer, transitLayer,
+    new TileLayer({ source: tiles }), districts.layer, transitLayer,
     waterOverlay.layer, streets.geometry, streets.selection, streets.names, markerLayer, labelLayer, gps.layer,
   ],
   view,
@@ -260,7 +255,6 @@ const filterPanel = createFilterPanel(sources, filterTags, iconUrls, searchStree
 function updateLayerVisibility() {
   markerLayer.setVisible(!gpsActive);
   labelLayer.setVisible(!gpsActive);
-  districtArtworkLayer.setVisible(!gpsActive && showDistricts.checked);
   districts.layer.setVisible(!gpsActive && showDistricts.checked);
   transitLayer.setVisible(showTransit.checked);
   streets.selection.setVisible(!gpsActive);

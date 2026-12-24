@@ -1,17 +1,16 @@
 import { mkdir, readdir, readFile, rm } from 'node:fs/promises';
 import { basename, dirname, resolve } from 'node:path';
 import sharp from 'sharp';
-import { recolorDistricts } from './district-artwork.mjs';
 import { validateRoadNetwork } from './validate-road-network.mjs';
 
 const readJson = async (path) => JSON.parse(await readFile(path, 'utf8'));
-const { id: mapId, width, height, tileBaseUrl, districtTileBaseUrl, districtTintExclusions } = await readJson('data/map.json');
+const { id: mapId, width, height, tileBaseUrl, districtTintExclusions } = await readJson('data/map.json');
 const { schemaVersion, sources, points } = await readJson('data/locations.json');
 const sourceIdPattern = /^[a-z][a-z0-9_-]*$/;
 const codePattern = /^(?:[A-Z]|[A-Z]+\d+[a-z]?)$/;
 const tagPathPattern = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?:\.[a-z][a-z0-9]*(?:-[a-z0-9]+)*)*$/;
 
-if (![tileBaseUrl, districtTileBaseUrl].every((url) => /^map\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(url))) {
+if (!/^map\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(tileBaseUrl)) {
   throw new Error('Tile base URLs must name a versioned directory such as map/night-city-2045-v1/.');
 }
 if (schemaVersion !== 5) {
@@ -319,16 +318,14 @@ async function writeZoomify(image, baseUrl) {
     .toFile(outputPath);
 }
 
-await writeZoomify(artwork.clone(), tileBaseUrl);
-const districtArtwork = await recolorDistricts(artwork, districtOutlines, districtCodes, districtColors, districtTintExclusions);
-await writeZoomify(districtArtwork, districtTileBaseUrl);
+await writeZoomify(artwork, tileBaseUrl);
 
 // public/map holds generated pyramids only. Remove superseded versions and libvips metadata
 // so that the static build ships just the tiles referenced by data/map.json.
 const tileDirectory = resolve('public/map');
-const currentPyramids = new Set([tileBaseUrl, districtTileBaseUrl].map((url) => basename(resolve('public', url))));
+const currentPyramid = basename(resolve('public', tileBaseUrl));
 for (const entry of await readdir(tileDirectory, { withFileTypes: true })) {
-  if (entry.isDirectory() && currentPyramids.has(entry.name)) continue;
+  if (entry.isDirectory() && entry.name === currentPyramid) continue;
   await rm(resolve(tileDirectory, entry.name), { recursive: true, force: true });
 }
 console.log(`Prepared Zoomify tiles for ${points.length} map points and ${locationKeys.size} locations.`);

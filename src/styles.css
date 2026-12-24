@@ -88,6 +88,9 @@ button:hover, select:hover { border-color: var(--accent); }
 
 .map { position: absolute; inset: 0; }
 
+/* Keep bright road markings visible through the district colors. */
+.district-tints { mix-blend-mode: lighten; }
+
 .map-startup {
   position: absolute;
   pointer-events: none;

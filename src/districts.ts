@@ -3,6 +3,7 @@ import Polygon from 'ol/geom/Polygon.js';
 import VectorLayer from 'ol/layer/Vector.js';
 import VectorSource from 'ol/source/Vector.js';
 import { Fill, Stroke, Style } from 'ol/style.js';
+import { districtTintExclusions } from '../data/map.json';
 import outlines from '../data/district-outlines.json';
 import codes from '../data/districts.json';
 import { colors, unrated } from '../data/security-palette.json';
@@ -14,29 +15,32 @@ import { securityDetails } from './security-details.js';
 export type DistrictId = keyof typeof outlines;
 
 export function createDistrictLayer() {
-  const fill = new Fill({ color: [0, 0, 0, 0] });
-  const normal = new Style({ fill });
   const palette: Record<number, string> = colors;
-  const districtColors = new Map(Object.entries(codes).map(([id, { securityCode }]) =>
-    [id, securityCode === null ? unrated : palette[securityCode]]));
-  const highlighted = new Map(Array.from(new Set(districtColors.values()), (color) => [color, new Style({
-    fill,
-    stroke: new Stroke({ color, width: 2.5 }),
-    zIndex: 1,
-  })]));
-  const features = (Object.keys(outlines) as DistrictId[]).map((id) =>
-    new Feature({
-      districtId: id,
-      geometry: new Polygon([outlines[id].outline.map(([x, y]) => imageToMap(x, y))]),
-    }),
-  );
+  const hitArea = new Style({ fill: new Fill({ color: 'transparent' }) });
   let selected: DistrictId | undefined;
+  const features = (Object.keys(outlines) as DistrictId[]).map((id) => {
+    const ring = outlines[id].outline.map(([x, y]) => imageToMap(x, y));
+    const geometry = new Polygon([ring]);
+    const feature = new Feature({ districtId: id, geometry });
+    const { securityCode } = codes[id];
+    const color = securityCode === null ? unrated : palette[securityCode];
+    const normal: Style[] = [];
+    // Keep the full district selectable even where the tint has a hole.
+    const crater = id === 'The Hot Zone' ? districtTintExclusions['Hot Zone crater'] : undefined;
+    if (crater || securityCode === null) normal.push(hitArea);
+    if (securityCode !== null) {
+      normal.push(new Style({
+        geometry: crater ? new Polygon([ring, crater.map(([x, y]) => imageToMap(x, y))]) : geometry,
+        fill: new Fill({ color: color + 'ad' }),
+      }));
+    }
+    const highlighted = [...normal, new Style({ stroke: new Stroke({ color, width: 2.5 }), zIndex: 1 })];
+    feature.setStyle(() => id === selected ? highlighted : normal);
+    return feature;
+  });
   const layer = new VectorLayer({
+    className: 'ol-layer district-tints',
     source: new VectorSource({ features }),
-    style: (feature) => {
-      const id: DistrictId = feature.get('districtId');
-      return id === selected ? highlighted.get(districtColors.get(id)!) : normal;
-    },
   });
   return {
     layer,
