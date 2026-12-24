@@ -4,7 +4,7 @@ $projectRoot = $PSScriptRoot
 $port = 5174
 $vite = Join-Path $projectRoot 'node_modules\vite\bin\vite.js'
 $realpathFallback = Join-Path $projectRoot 'scripts\windows-realpath.cjs'
-$node = Get-Command node.exe -CommandType Application
+$node = Get-Command node.exe -CommandType Application | Select-Object -First 1
 
 if (-not (Test-Path -LiteralPath $vite -PathType Leaf)) {
     throw 'Run pnpm install in the project directory before starting the map.'
@@ -23,6 +23,32 @@ function Get-MapPortOwners {
     } | Sort-Object -Unique
 }
 
+function Test-MapServerRoot {
+    # A relative Vite path alone cannot identify the working directory of another process.
+    $name = "map-launch-$([Guid]::NewGuid()).txt"
+    $path = Join-Path $projectRoot $name
+    $token = [Guid]::NewGuid().ToString()
+    [IO.File]::WriteAllText($path, $token)
+    try {
+        $request = [Net.WebRequest]::Create("http://26.162.33.140:$port/$name")
+        $request.Proxy = $null
+        $request.AllowAutoRedirect = $false
+        $request.Timeout = 3000
+        $request.ReadWriteTimeout = 3000
+        $response = $request.GetResponse()
+        try {
+            $reader = [IO.StreamReader]::new($response.GetResponseStream())
+            return $reader.ReadToEnd() -ceq $token
+        } finally {
+            $response.Dispose()
+        }
+    } catch {
+        return $false
+    } finally {
+        Remove-Item -LiteralPath $path
+    }
+}
+
 $listeners = @(Get-MapPortOwners)
 $dependencies = (Join-Path $projectRoot 'node_modules') + '\'
 $servers = foreach ($owner in $listeners) {
@@ -38,6 +64,9 @@ $servers = foreach ($owner in $listeners) {
         $argument = $Matches['entry']
         if ([IO.Path]::IsPathRooted($argument)) {
             $entryPoint = [IO.Path]::GetFullPath($argument)
+        } elseif ($argument.Replace('\', '/') -in @('./node_modules/vite/bin/vite.js', 'node_modules/vite/bin/vite.js') -and
+            $listeners.Count -eq 1 -and (Test-MapServerRoot)) {
+            $entryPoint = $vite
         }
     }
 
@@ -70,7 +99,10 @@ try {
     }
 
     & $node.Source --require $realpathFallback $vite --host 26.162.33.140 --port $port --strictPort
-    if ($LASTEXITCODE -ne 0) {
+    # Stop-Process returns -1 for the old Vite process during a restart.
+    if ($LASTEXITCODE -eq -1) {
+        Write-Host 'Map server stopped.'
+    } elseif ($LASTEXITCODE -ne 0) {
         throw "Vite exited with code $LASTEXITCODE."
     }
 } finally {
