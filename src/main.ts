@@ -28,6 +28,7 @@ import { createStreetLayers } from './streets.js';
 import { resolveTagIcons } from './tag-icons.js';
 import { createTransitLayer } from './transit.js';
 import { createWaterOverlay } from './water-overlay.js';
+import { setupAnalytics } from './analytics.js';
 
 const extent = [0, 0, width, height];
 const projection = new Projection({ code: id, units: 'pixels', extent });
@@ -212,6 +213,7 @@ const count = document.querySelector<HTMLSpanElement>('#location-count')!;
 const mapTitle = document.querySelector('#map-title')!;
 const mapSubtitle = document.querySelector('#map-subtitle')!;
 const donate = document.querySelector<HTMLDetailsElement>('.donate')!;
+setupAnalytics(donate);
 const donateLabel = document.querySelector('#donate-label')!;
 const supportIntro = document.querySelector('#support-intro')!;
 const supportProjects = document.querySelector('#support-projects')!;
