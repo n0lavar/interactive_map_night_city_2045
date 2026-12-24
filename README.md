@@ -1,13 +1,13 @@
 # n0lavar’s Interactive Map
 
-Night City in 2045 for your Cyberpunk RED games
+Night City in 2045 for your Cyberpunk RED games /// **[Open Interactive Map](https://n0lavar.github.io/interactive_map_night_city_2045/)**
 
-![Map Markers](https://github.com/n0lavar/interactive_map_night_city_2045/raw/refs/heads/badges/master/map-markers.svg)
-![Location References](https://github.com/n0lavar/interactive_map_night_city_2045/raw/refs/heads/badges/master/location-references.svg)
-![Transit Lines](https://github.com/n0lavar/interactive_map_night_city_2045/raw/refs/heads/badges/master/transit-lines.svg)
-![Transit Stops](https://github.com/n0lavar/interactive_map_night_city_2045/raw/refs/heads/badges/master/transit-stops.svg)
-![Version](https://github.com/n0lavar/interactive_map_night_city_2045/raw/refs/heads/badges/master/version.svg)
-[![Source code license: GPLv3](https://github.com/n0lavar/interactive_map_night_city_2045/raw/refs/heads/badges/master/license.svg)](https://www.gnu.org/licenses/gpl-3.0)
+[![Map Markers](https://github.com/n0lavar/interactive_map_night_city_2045/raw/refs/heads/badges/master/map-markers.svg)](https://n0lavar.github.io/interactive_map_night_city_2045/)
+[![Location References](https://github.com/n0lavar/interactive_map_night_city_2045/raw/refs/heads/badges/master/location-references.svg)](https://n0lavar.github.io/interactive_map_night_city_2045/)
+[![Transit Lines](https://github.com/n0lavar/interactive_map_night_city_2045/raw/refs/heads/badges/master/transit-lines.svg)](https://n0lavar.github.io/interactive_map_night_city_2045/)
+[![Transit Stops](https://github.com/n0lavar/interactive_map_night_city_2045/raw/refs/heads/badges/master/transit-stops.svg)](https://n0lavar.github.io/interactive_map_night_city_2045/)
+[![Version](https://github.com/n0lavar/interactive_map_night_city_2045/raw/refs/heads/badges/master/version.svg)](https://n0lavar.github.io/interactive_map_night_city_2045/)
+[![Source code license: GPLv3](https://github.com/n0lavar/interactive_map_night_city_2045/raw/refs/heads/badges/master/license.svg)](https://n0lavar.github.io/interactive_map_night_city_2045/)
 
 [![Patreon](https://img.shields.io/badge/Patreon-F96854?logo=patreon&logoColor=white)](https://www.patreon.com/cw/n0lavar/membership)
 [![BuyMeACoffee](https://raw.githubusercontent.com/pachadotdev/buymeacoffee-badges/main/bmc-donate-yellow.svg)](https://buymeacoffee.com/n0lavar)
