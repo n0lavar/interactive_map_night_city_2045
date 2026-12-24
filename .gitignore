@@ -16,6 +16,7 @@ $RECYCLE.BIN/
 /dist/
 /docs/badges/
 /public/map/
+/local_locales/
 
 # Local environment and logs
 .env*
