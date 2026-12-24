@@ -161,20 +161,22 @@ button:hover, select:hover { border-color: var(--accent); }
 
 .donate-heart {
   vertical-align: middle;
+  position: relative;
+  top: -1px;
   fill: #ff6088;
   overflow: visible;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .donate-heart { animation: heart-glow 4s ease-in-out infinite; }
+  .donate-heart use {
+    fill: #ffb2c6;
+    filter: drop-shadow(0 0 5px #ff497b) drop-shadow(0 0 2px #ff497b);
+    animation: heart-glow 4s ease-in-out infinite;
+  }
 }
 
 @keyframes heart-glow {
-  50% {
-    fill: #ffb2c6;
-    transform: scale(1.18);
-    filter: drop-shadow(0 0 5px #ff497b) drop-shadow(0 0 2px #ff497b);
-  }
+  50% { opacity: 1; }
 }
 
 .donate summary { cursor: pointer; }
