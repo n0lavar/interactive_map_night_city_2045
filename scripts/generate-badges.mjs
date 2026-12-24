@@ -3,7 +3,6 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import catalog from '../data/locations.json' with { type: 'json' };
 import transit from '../data/transit-lines.json' with { type: 'json' };
-import manifest from '../package.json' with { type: 'json' };
 
 const license = await readFile(new URL('../LICENSE', import.meta.url), 'utf8');
 if (!/^\s*GNU GENERAL PUBLIC LICENSE\s+Version 3, 29 June 2007/.test(license)) {
@@ -24,7 +23,6 @@ await writeBadge('map-markers', 'Map Markers', String(catalog.points.length));
 await writeBadge('location-references', 'Location References', String(references));
 await writeBadge('transit-lines', 'Transit Lines', String(transit.routes.length));
 await writeBadge('transit-stops', 'Transit Stops', String(stops.length));
-await writeBadge('version', 'Version', manifest.version);
 await writeBadge('license', 'License', 'GPLv3', 'Source code license');
 
 async function writeBadge(id, label, value, title = label) {
