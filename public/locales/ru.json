@@ -23,6 +23,7 @@
     "fitMap": "Вся карта",
     "startup": "Карта загружается…",
     "filters": "Поиск и фильтры",
+    "filtersDisabled": "Включите {locations} во вкладке „{view}“",
     "activeFilters": "Активно фильтров: {count}",
     "searchLocations": "Поиск по карте",
     "searchLocationsHint": "Название, описание или ID",

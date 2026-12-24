@@ -332,6 +332,23 @@ button:hover, select:hover { border-color: var(--accent); }
   padding-inline-end: 6rem;
 }
 
+.location-filters > .filter-body { position: relative; }
+
+#reset-filters[inert] { filter: blur(4px); opacity: 0.35; }
+
+#filters-disabled:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: rgb(16 22 32 / 65%);
+  backdrop-filter: blur(4px);
+  font-weight: 700;
+  text-align: center;
+}
+
 #reset-filters {
   position: absolute;
   z-index: 2;

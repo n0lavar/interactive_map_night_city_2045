@@ -39,6 +39,8 @@ export function createFilterPanel(
   const activeFilterCount = document.querySelector<HTMLSpanElement>('#active-filter-count')!;
   const search = document.querySelector<HTMLInputElement>('#location-search')!;
   const reset = document.querySelector<HTMLButtonElement>('#reset-filters')!;
+  const disabledHint = panel.querySelector<HTMLElement>('#filters-disabled')!;
+  const groups = panel.querySelectorAll<HTMLElement>('.filter-body > .map-menu-group');
   const tagSearch = document.querySelector<HTMLInputElement>('#tag-search')!;
   const tagHeading = document.querySelector<HTMLElement>('#tag-filter-heading')!;
   const matchAny = document.querySelector<HTMLInputElement>('#tag-match-any')!;
@@ -319,6 +321,9 @@ export function createFilterPanel(
       localization = next;
       const { messages, publicationTitle } = next;
       document.querySelector('#filter-heading')!.textContent = messages.filters;
+      disabledHint.textContent = messages.filtersDisabled
+        .replace('{locations}', () => messages.viewLocations)
+        .replace('{view}', () => messages.viewMenu);
       document.querySelector('#location-search-label')!.textContent = messages.searchLocations;
       document.querySelector('#source-filter-heading')!.textContent = messages.filterSources;
       reset.textContent = messages.resetFilters;
@@ -333,6 +338,11 @@ export function createFilterPanel(
       sourceOptions.replaceChildren(...sources.map((id) => sourceOption(id, publicationTitle(id))));
       refineTagChoices();
       panel.hidden = false;
+    },
+    setEnabled(enabled: boolean) {
+      disabledHint.hidden = enabled;
+      reset.inert = !enabled;
+      for (const group of groups) group.inert = !enabled;
     },
     setLocations(visibleLocations: SearchLocation[]) {
       locations = visibleLocations;

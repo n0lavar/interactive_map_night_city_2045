@@ -285,7 +285,7 @@ function showGpsRoute(active: boolean, fit: boolean) {
   view.fit(route, { padding, minResolution: 1, duration: 250 });
 }
 
-function applyFilters() {
+function applyFilters(refreshSearch = true) {
   if (!localization) return;
   const { enabledSources, matchesTags } = filterPanel;
   const searchLocations = [];
@@ -297,7 +297,7 @@ function applyFilters() {
   placedLabels.clear();
   lastLabelView = '';
 
-  for (const feature of showLocations.checked ? features : []) {
+  for (const feature of features) {
     const locations: string[] = feature.get('locations');
     const visible = locations.filter((reference) =>
       enabledSources.has(reference.split(':')[0]) &&
@@ -305,22 +305,24 @@ function applyFilters() {
     );
     if (!visible.length) continue;
 
-    const layout = markerLayout(visible.flatMap((reference) => locationsByReference.get(reference)?.tags ?? []));
-    feature.set('marker', layout);
-    visibleLocations.set(feature, visible);
-    const label = markerLabel(visible.map((reference) => locationText(reference).name));
-    labelCandidates.set(feature, labelLayout(label, layout.halfWidth, layout.halfHeight));
     for (const reference of visible) {
       searchLocations.push({ reference, select: () => {
         focusLocation(feature, reference);
         closeButton.focus();
       } });
     }
+    if (!showLocations.checked) continue;
+    const layout = markerLayout(visible.flatMap((reference) => locationsByReference.get(reference)?.tags ?? []));
+    feature.set('marker', layout);
+    visibleLocations.set(feature, visible);
+    const label = markerLabel(visible.map((reference) => locationText(reference).name));
+    labelCandidates.set(feature, labelLayout(label, layout.halfWidth, layout.halfHeight));
   }
 
   source.addFeatures([...visibleLocations.keys()]);
-  filterPanel.setLocations(searchLocations);
-  count.textContent = locationCount(searchLocations.length);
+  if (refreshSearch) filterPanel.setLocations(searchLocations);
+  filterPanel.setEnabled(showLocations.checked);
+  count.textContent = locationCount(showLocations.checked ? searchLocations.length : 0);
   if (selected && !visibleLocations.has(selected)) selected = undefined;
   if (selectedReference && (!selected || !visibleLocations.get(selected)?.includes(selectedReference))) {
     selectedReference = undefined;
@@ -576,7 +578,7 @@ localeFile.addEventListener('change', async () => {
   else window.alert(localization.messages.localeStorageError);
   void updateLanguage();
 });
-showLocations.addEventListener('change', applyFilters);
+showLocations.addEventListener('change', () => applyFilters(false));
 showGmInformation.addEventListener('change', showSelection);
 showStreetNames.addEventListener('change', updateLayerVisibility);
 showTransit.addEventListener('change', updateLayerVisibility);

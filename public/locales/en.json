@@ -23,6 +23,7 @@
     "fitMap": "Fit map",
     "startup": "Loading map…",
     "filters": "Search and filters",
+    "filtersDisabled": "Enable {locations} in {view}",
     "activeFilters": "{count} active",
     "searchLocations": "Search the map",
     "searchLocationsHint": "Name, description, or ID",
