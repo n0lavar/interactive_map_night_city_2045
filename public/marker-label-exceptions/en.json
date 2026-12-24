@@ -1,0 +1,9 @@
+{
+  "merge": [
+    ["City Police Precinct #1", "NCPD Precinct #1"],
+    ["City Police Precinct #2", "NCPD Precinct #2"],
+    ["City Police Precinct #3", "NCPD Precinct #3"],
+    ["South Night City Reclaimed Studio", "Reclaimed Studios"]
+  ],
+  "separate": []
+}

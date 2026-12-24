@@ -5,11 +5,12 @@ function words(name: string): string[] {
     .filter(word => word && word !== 'the');
 }
 
-function parseName(name: string) {
+function parseName(name: string, exceptions: string[][]) {
   const suffix = quotedSuffix.exec(name.trimEnd());
   const base = words(name.slice(0, suffix?.index));
   const qualifier = suffix ? words(suffix[1]).join('') : '';
-  return { name, base, qualifier, key: Array.from(base.join('')) };
+  const group = exceptions.find(names => names.includes(name));
+  return { name, base, qualifier, group, key: Array.from(base.join('')) };
 }
 
 function withinOneEdit(left: string[], right: string[]): boolean {
@@ -38,7 +39,10 @@ function includesWords(longer: string[], shorter: string[]): boolean {
 
 type LabelName = ReturnType<typeof parseName>;
 
-function matches(left: LabelName, right: LabelName): boolean {
+function matches(left: LabelName, right: LabelName, separate: string[][]): boolean {
+  if (left.name === right.name) return true;
+  if (separate.some(group => group.includes(left.name) && group.includes(right.name))) return false;
+  if (left.group && right.group) return left.group === right.group;
   if (left.qualifier && right.qualifier && left.qualifier !== right.qualifier) return false;
   if (withinOneEdit(left.key, right.key)) return true;
   return left.base.length > right.base.length
@@ -46,12 +50,14 @@ function matches(left: LabelName, right: LabelName): boolean {
     : includesWords(right.base, left.base);
 }
 
-export function markerLabel(names: string[]): string {
+type LabelExceptions = { merge: string[][]; separate: string[][] };
+
+export function markerLabel(names: string[], exceptions: LabelExceptions = { merge: [], separate: [] }): string {
   if (names.length < 2) return names[0] ?? '';
   const labels: LabelName[] = [];
   for (const name of names) {
-    const candidate = parseName(name);
-    const index = labels.findIndex(label => matches(label, candidate));
+    const candidate = parseName(name, exceptions.merge);
+    const index = labels.findIndex(label => matches(label, candidate, exceptions.separate));
     if (index === -1) {
       labels.push(candidate);
     } else if (name.length > labels[index].name.length) {

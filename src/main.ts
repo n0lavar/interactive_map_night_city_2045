@@ -289,7 +289,7 @@ function applyFilters(refreshSearch = true) {
   if (!localization) return;
   const { enabledSources, matchesTags } = filterPanel;
   const searchLocations = [];
-  const { locationText, locationCount } = localization;
+  const { locationText, locationCount, labelExceptions } = localization;
 
   source.clear(true);
   visibleLocations.clear();
@@ -315,7 +315,7 @@ function applyFilters(refreshSearch = true) {
     const layout = markerLayout(visible.flatMap((reference) => locationsByReference.get(reference)?.tags ?? []));
     feature.set('marker', layout);
     visibleLocations.set(feature, visible);
-    const label = markerLabel(visible.map((reference) => locationText(reference).name));
+    const label = markerLabel(visible.map((reference) => locationText(reference).name), labelExceptions);
     labelCandidates.set(feature, labelLayout(label, layout.halfWidth, layout.halfHeight));
   }
 

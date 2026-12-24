@@ -23,6 +23,21 @@ async function loadDictionary<Ui>(locale: Locale): Promise<Dictionary<Ui>> {
   return response.json();
 }
 
+function exceptionGroups(value: unknown): string[][] {
+  if (!Array.isArray(value)) return [];
+  return value.filter(group => Array.isArray(group) && group.every(name => typeof name === 'string'));
+}
+
+async function loadLabelExceptions(locale: string) {
+  const language = new Intl.Locale(locale).language;
+  const response = await fetch(`${import.meta.env.BASE_URL}marker-label-exceptions/${language}.json`);
+  if (!response.ok) return;
+  const rules: unknown = await response.json();
+  if (Array.isArray(rules)) return { merge: exceptionGroups(rules), separate: [] };
+  if (!record(rules)) return;
+  return { merge: exceptionGroups(rules.merge), separate: exceptionGroups(rules.separate) };
+}
+
 const english = loadDictionary<EnglishUi>('en');
 let russian: Promise<Dictionary<TranslatedUi> | undefined> | undefined;
 
@@ -65,9 +80,10 @@ export async function loadLocale(selection: Locale | CustomLocale) {
       return undefined;
     });
   }
-  const [en, translation] = await Promise.all([
+  const [en, translation, labelExceptions] = await Promise.all([
     english,
     selection === 'ru' ? russian : selection === 'en' ? undefined : selection.dictionary,
+    loadLabelExceptions(locale).catch(() => undefined),
   ]);
   const numberFormat = new Intl.NumberFormat(locale);
   const hoursFormat = new Intl.NumberFormat(locale, { style: 'unit', unit: 'hour', unitDisplay: 'short' });
@@ -77,6 +93,7 @@ export async function loadLocale(selection: Locale | CustomLocale) {
   const publicationTitle = (id: string) => translation?.sources[id] ?? en.sources[id] ?? id;
   return {
     locale,
+    labelExceptions,
     messages: { ...en.ui, ...translation?.ui },
     publicationTitle,
     formatNumber: numberFormat.format,
