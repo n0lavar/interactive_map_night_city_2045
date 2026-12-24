@@ -22,7 +22,6 @@ import { createFilterPanel } from './filter-panel.js';
 import { createGpsPanel } from './gps-panel.js';
 import { labelOverlapsBounds, overlaps, type Bounds } from './label-collisions.js';
 import { loadLocale, type Locale, type Localization } from './locale.js';
-import { fitMapMenus } from './map-menu-layout.js';
 import { readPreference, rememberControls, saveControlPreference, writePreference } from './preferences.js';
 import { recordNotes } from './record-notes.js';
 import { securityDetails, type SecurityFields } from './security-details.js';
@@ -235,7 +234,6 @@ let showWaterOverlay = readPreference(waterOverlayPreference) === 'true';
 let gpsActive = false;
 
 rememberControls(document.body);
-fitMapMenus(document.querySelector<HTMLElement>('.map-menus')!);
 let localization: Localization | undefined;
 let selected: Feature<Point> | undefined;
 let selectedReference: string | undefined;

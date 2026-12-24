@@ -56,8 +56,11 @@ button:hover, select:hover { border-color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
 
 .map-panel {
-  --map-bottom: max(12px, env(safe-area-inset-bottom));
-  --badge-space: 0px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 6px;
+  padding: 12px clamp(12px, 3vw, 36px) max(12px, env(safe-area-inset-bottom));
   position: relative;
   background: #111319;
 }
@@ -82,9 +85,9 @@ button:hover, select:hover { border-color: var(--accent); }
 .map-startup a { pointer-events: auto; }
 
 .map-controls {
-  position: absolute;
-  bottom: calc(var(--map-bottom) + var(--badge-space));
-  left: clamp(12px, 3vw, 36px);
+  position: relative;
+  grid-area: 2 / 1;
+  place-self: end start;
   gap: 6px;
 }
 
@@ -92,9 +95,9 @@ button:hover, select:hover { border-color: var(--accent); }
 .map-controls button:not(:last-child) { min-width: 44px; font-size: 1.25rem; }
 
 .map-links {
-  position: absolute;
-  right: clamp(12px, 3vw, 36px);
-  bottom: var(--map-bottom);
+  position: relative;
+  grid-area: 2 / 1;
+  place-self: end;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -116,30 +119,25 @@ button:hover, select:hover { border-color: var(--accent); }
 .map-links img { display: block; }
 
 .map-menus {
-  position: absolute;
-  top: 12px;
-  bottom: calc(var(--map-bottom) + var(--badge-space) + 48px);
-  left: clamp(12px, 3vw, 36px);
+  position: relative;
+  grid-area: 1 / 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  width: min(21rem, calc(100% - 24px));
+  width: min(21rem, 100%);
   pointer-events: none;
 }
 
 .map-menu {
   flex: none;
-  overflow-y: auto;
-  overscroll-behavior: contain;
   pointer-events: auto;
   border: 1px solid var(--control-border);
   border-radius: 9px;
   background: var(--control-surface);
   box-shadow: 0 6px 22px #0006;
-}
-
-.map-menu[open] {
-  max-height: var(--menu-height, none);
 }
 
 .map-menu summary {
@@ -160,16 +158,9 @@ button:hover, select:hover { border-color: var(--accent); }
   .map-menu[open] {
     display: flex;
     flex-direction: column;
-    overflow: hidden;
   }
 
   .map-menu[open] > summary { flex: none; }
-
-  .map-menu[open]::details-content {
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
 }
 
 .map-menu summary::marker { color: var(--accent); }
@@ -259,43 +250,19 @@ button:hover, select:hover { border-color: var(--accent); }
 .filter-options-body { padding-bottom: 6px; }
 #tag-filters > .filter-options-body { padding: 4px 6px 8px; }
 
-.location-filters[open] { height: var(--menu-height, auto); }
-
-#search-results, #source-options {
-  max-height: min(10rem, 20dvh);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
 @supports selector(details::details-content) {
-  .location-filters[open]::details-content { flex: 1; }
+  .location-filters[open]:has(#tag-filters[open]) {
+    flex-grow: 1;
 
-  .location-filters[open]:has(#tag-filters[open], #source-filters[open], #search-results:not([hidden])) {
-    --filter-controls-height: 208px;
-    --filter-extra-max-height: 160px;
-
-    &::details-content { container-type: size; }
+    &::details-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
 
     > .filter-body {
-      height: 100%;
-      min-height: var(--filter-controls-height);
-      align-content: start;
-    }
-
-    #search-results { --other-filter-height: var(--source-options-height, 0px); }
-    #source-options { --other-filter-height: var(--search-results-height, 0px); }
-
-    :is(#search-results, #source-options) {
-      --filter-extra-room: calc(100cqh - var(--filter-controls-height));
-      max-height: clamp(0px, max(var(--filter-extra-room) / 2, var(--filter-extra-room) - var(--other-filter-height)), var(--filter-extra-max-height));
-    }
-  }
-
-  .location-filters[open]:has(#tag-filters[open]) {
-    > .filter-body { grid-template-rows: auto minmax(auto, 1fr) auto; }
-
-    :is(#search-results, #source-options) {
-      max-height: clamp(0px, (100cqh - var(--filter-controls-height)) / 3, var(--filter-extra-max-height));
+      flex: 1;
+      grid-template-rows: auto 1fr auto;
     }
   }
 
@@ -307,19 +274,12 @@ button:hover, select:hover { border-color: var(--accent); }
   #tag-filters[open] > summary { flex: none; }
 
   #tag-filters[open]::details-content {
-    flex: 1;
-    contain: size;
+    flex: 1 0 auto;
     overflow-y: auto;
-    overscroll-behavior: contain;
   }
 
-  @media (max-height: 700px) {
-    .location-filters[open]:has(#tag-filters[open], #source-filters[open], #search-results:not([hidden])) {
-      --filter-controls-height: 168px;
-    }
-    .location-filters .location-search-group { gap: 4px; padding-block: 6px; }
-    .location-filters .filter-options > summary { padding-block: 6px; }
-  }
+  /* Measure the filter controls without letting the tree dictate the panel height. */
+  #tag-options { contain: size; }
 }
 
 .tag-match {
@@ -337,15 +297,15 @@ button:hover, select:hover { border-color: var(--accent); }
 
 .filter-options-body > input { margin-bottom: 6px; }
 
-.filter-choices label {
+.filter-choices label, .tag-row {
   display: flex;
   align-items: center;
   gap: 8px;
   min-height: 36px;
   padding: 4px 2px;
-  cursor: pointer;
 }
 
+.filter-choices label, .tag-row input { cursor: pointer; }
 .filter-choices label:hover { background: #242935; }
 .filter-choices input[type="checkbox"] { accent-color: var(--accent); }
 
@@ -360,6 +320,21 @@ button:hover, select:hover { border-color: var(--accent); }
 }
 
 .tag-tree input { flex-shrink: 0; }
+
+.tag-row button {
+  flex: 1;
+  padding: 0;
+  min-height: 28px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+
+.tag-row button:hover { color: var(--accent); }
+.tag-row button::after { content: ' ▾'; }
+.tag-row button[aria-expanded="false"]::after { content: ' ▸'; }
 
 .filter-choices img {
   width: 22px;
@@ -385,11 +360,11 @@ button:hover, select:hover { border-color: var(--accent); }
 .search-list mark { border-radius: 2px; background: #ffe16b33; color: var(--accent); }
 
 .location-details {
-  position: absolute;
-  top: 12px;
-  right: clamp(12px, 3vw, 36px);
-  width: min(23rem, calc(100% - 24px));
-  max-height: calc(100% - 72px);
+  position: relative;
+  grid-area: 1 / 1;
+  place-self: start end;
+  width: min(23rem, 100%);
+  max-height: 100%;
   overflow-y: auto;
   overscroll-behavior: contain;
   border: 1px solid var(--control-border);
@@ -456,21 +431,24 @@ button:hover, select:hover { border-color: var(--accent); }
 .district-codes dd { margin: 0; }
 
 @media (max-width: 800px) {
-  .map-panel:has(.location-details:not([hidden])) .map-menus {
-    max-height: max(94px, calc(50% - 20px));
-    overflow-y: auto;
+  .map-panel:has(.location-details:not([hidden])) {
+    grid-template-rows: minmax(0, 1fr) fit-content(50%) auto;
   }
 
   .location-details {
-    --details-bottom: calc(var(--map-bottom) + 52px + var(--badge-space));
-    top: auto;
-    bottom: var(--details-bottom);
-    max-height: max(44px, calc(50% - var(--details-bottom) - 8px));
+    grid-row: 2;
+    min-height: 0;
   }
+
+  .map-controls, .map-links { grid-row: -2; }
 }
 
 @media (max-width: 720px) {
-  .map-panel { --badge-space: 76px; }
+  .map-panel { grid-template-rows: minmax(0, 1fr) auto auto; }
+  .map-panel:has(.location-details:not([hidden])) {
+    grid-template-rows: minmax(0, 1fr) fit-content(50%) auto auto;
+  }
+  .map-controls { grid-row: -3; }
   .map-links { display: grid; grid-template-columns: auto auto; justify-items: end; }
 }
 

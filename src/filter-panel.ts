@@ -9,6 +9,7 @@ type TagNode = {
   name: string;
   item: HTMLLIElement;
   input: HTMLInputElement;
+  showSearchMatches?: (searching: boolean) => void;
   children: TagNode[];
   tagIds: string[];
 };
@@ -103,20 +104,12 @@ export function createFilterPanel(
     for (const node of tagTree) syncBranch(node, false);
   }
 
-  function checkbox(name: string, tagId?: string) {
+  function sourceOption(id: string, name: string) {
     const label = document.createElement('label');
     const input = document.createElement('input');
     input.type = 'checkbox';
     label.append(input);
-    if (tagId) label.append(tagIcon(tagId));
-    const text = document.createElement('span');
-    text.textContent = name;
-    label.append(text);
-    return { label, input };
-  }
-
-  function sourceOption(id: string, name: string) {
-    const { label, input } = checkbox(name);
+    label.append(name);
     input.checked = enabledSources.has(id);
     input.addEventListener('change', () => {
       if (input.checked) enabledSources.add(id);
@@ -129,7 +122,9 @@ export function createFilterPanel(
 
   function tagNode(id: string, name: string, children: TagNode[]): TagNode {
     const tagIds = children.length ? children.flatMap((child) => child.tagIds) : [id];
-    const { label, input } = checkbox(name, id);
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.setAttribute('aria-label', name);
     input.addEventListener('change', () => {
       for (const tagId of tagIds) {
         if (input.checked) selectedTags.add(tagId);
@@ -139,13 +134,35 @@ export function createFilterPanel(
     });
 
     const item = document.createElement('li');
-    item.append(label);
+    const row = document.createElement('div');
+    row.className = 'tag-row';
+    row.append(input, tagIcon(id));
+    item.append(row);
+    const node: TagNode = { id, name, item, input, children, tagIds };
     if (children.length) {
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.textContent = name;
+      row.append(toggle);
       const list = document.createElement('ul');
       list.append(...children.map((child) => child.item));
       item.append(list);
+      const key = `night-city-control:tag-branch:${id}`;
+      let expanded = readPreference(key) === 'true';
+      function setExpanded(open: boolean) {
+        list.hidden = !open;
+        toggle.setAttribute('aria-expanded', String(open));
+      }
+      node.showSearchMatches = (searching) => setExpanded(searching || expanded);
+      toggle.addEventListener('click', () => {
+        expanded = list.hidden;
+        setExpanded(expanded);
+        writePreference(key, String(expanded));
+      });
+    } else {
+      row.append(name);
     }
-    return { id, name, item, input, children, tagIds };
+    return node;
   }
 
   function renderTagTree() {
@@ -196,6 +213,7 @@ export function createFilterPanel(
         if (updateBranch(child, matches)) visible = true;
       }
       node.item.hidden = !visible;
+      node.showSearchMatches?.(Boolean(query));
       return visible;
     }
 
