@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="159" height="20" viewBox="0 0 159 20" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" width="183" height="24" viewBox="0 0 183 24" role="img" aria-labelledby="title">
   <title id="title">Location References: 840</title>
-  <path fill="#101620" stroke="#375460" d="M4 .5H158.5V16L155 19.5H.5V4Z"/>
-  <path fill="#66e5ec" d="M0 19H156l-1 1H0Z"/>
-  <path stroke="#375460" d="M128 3V16"/>
-  <g font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">
-    <text x="64" y="13.5" fill="#66e5ec">Location References</text>
-    <text x="143.5" y="13.5" fill="#fff">840</text>
+  <path fill="#101620" stroke="#375460" d="M4 .5H182.5V20L179 23.5H.5V4Z"/>
+  <path fill="#66e5ec" d="M0 23H180l-1 1H0Z"/>
+  <path stroke="#375460" d="M149 4V20"/>
+  <g font-family="Consolas, monospace" font-size="13" font-weight="700" text-anchor="middle">
+    <text x="74.5" y="16" fill="#66e5ec">Location References</text>
+    <text x="166" y="16" fill="#fff">840</text>
   </g>
 </svg>
