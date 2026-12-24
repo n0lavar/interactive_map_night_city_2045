@@ -1,33 +1,35 @@
-export function setupAnalytics(donate: HTMLDetailsElement) {
-  const id = import.meta.env.VITE_GA_MEASUREMENT_ID?.trim();
-  if (!import.meta.env.PROD || location.hostname !== 'n0lavar.github.io' || !id || !/^G-[A-Z0-9]+$/.test(id)) return;
+type GoatCounter = {
+  count(options: { path: string; title: string; event: boolean; no_session: boolean }): void;
+};
 
-  const target = window as Window & { dataLayer?: IArguments[] };
-  const queue = target.dataLayer ??= [];
-  function gtag(..._args: unknown[]) {
-    queue.push(arguments);
+export function setupAnalytics(donate: HTMLDetailsElement) {
+  const code = import.meta.env.VITE_GOATCOUNTER_CODE?.trim().toLowerCase();
+  if (!import.meta.env.PROD || location.hostname !== 'n0lavar.github.io') return;
+  if (!code || !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(code)) return;
+
+  // The script counts the page view. Wait for it before sending early clicks.
+  const ready = new Promise<GoatCounter | undefined>(resolve => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://gc.zgo.at/count.js';
+    script.dataset.goatcounter = `https://${code}.goatcounter.com/count`;
+    script.dataset.goatcounterSettings = JSON.stringify({ path: location.pathname, no_events: true });
+    script.onload = () => resolve((window as Window & { goatcounter?: GoatCounter }).goatcounter);
+    script.onerror = () => resolve(undefined);
+    document.head.append(script);
+  });
+
+  async function track(name: string) {
+    const counter = await ready;
+    counter?.count({ path: name, title: name, event: true, no_session: true });
   }
-  gtag('consent', 'default', {
-    analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
-  });
-  gtag('js', new Date());
-  // GA4 sends the initial page_view with config.
-  gtag('config', id, {
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false,
-    page_location: location.origin + location.pathname,
-  });
-  const script = document.createElement('script');
-  script.async = true;
-  script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
-  document.head.append(script);
 
   donate.addEventListener('toggle', () => {
-    if (donate.open) gtag('event', 'donate_open');
+    if (donate.open) void track('donate_open');
   });
   document.addEventListener('click', event => {
     if (!(event.target instanceof Element)) return;
     const name = event.target.closest<HTMLElement>('[data-analytics]')?.dataset.analytics;
-    if (name) gtag('event', name);
+    if (name) void track(name);
   });
 }
