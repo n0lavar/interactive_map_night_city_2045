@@ -45,19 +45,12 @@ body {
   font: 18px/1.3 Consolas, monospace;
 }
 
-#heading-prefix { color: var(--accent); }
-
-#map-heading strong {
+#map-title {
   color: white;
   font: 900 22px/1.2 Consolas, monospace;
-  text-shadow: -1px 0 #00dcef, 1px 0 #fa095c;
 }
 
-#map-heading b, #map-heading em {
-  color: var(--accent);
-  font-style: normal;
-  text-shadow: none;
-}
+#map-subtitle { color: var(--accent); }
 
 .toolbar-settings { gap: 12px; }
 #language {

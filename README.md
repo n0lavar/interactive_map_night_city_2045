@@ -1,4 +1,6 @@
-# n0lavar's Interactive Map of Night City 2045 for Cyberpunk Red
+# n0lavar’s Interactive Map
+
+Night City in 2045 for your Cyberpunk RED games
 
 ![Map Markers](https://github.com/n0lavar/interactive_map_night_city_2045/raw/refs/heads/badges/master/map-markers.svg)
 ![Location References](https://github.com/n0lavar/interactive_map_night_city_2045/raw/refs/heads/badges/master/location-references.svg)
@@ -79,7 +81,7 @@ Cyberpunk, Cyberpunk RED, Night City, and related names, terminology, game data,
 to R. Talsorian Games and/or their respective licensors. Such material is not licensed under GNU GPLv3 by this
 repository.
 
-n0lavar's Interactive Map of Night City 2045 for Cyberpunk Red is unofficial content provided under the Homebrew Content Policy of R. Talsorian Games and is not approved
+n0lavar’s Interactive Map is unofficial content provided under the Homebrew Content Policy of R. Talsorian Games and is not approved
 or endorsed by RTG. This content references materials that are the property of R. Talsorian Games and its licensees.
 
 ### Third-party software notices

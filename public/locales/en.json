@@ -1,9 +1,7 @@
 {
   "ui": {
-    "title": "Night City 2045",
-    "headingPrefix": "n0lavar's Interactive Map of",
-    "headingCity": "Night City",
-    "headingFor": "for",
+    "title": "n0lavar’s Interactive Map",
+    "headingSubtitle": "Night City in 2045 for your Cyberpunk RED games",
     "donate": "Donate",
     "supportIntro": "Hey, choom! Got a few eddies to spare? They'll help me cover hosting costs and keep improving this map and",
     "supportProjects": "my other free projects",

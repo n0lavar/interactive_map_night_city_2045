@@ -10,7 +10,7 @@
       .map-panel[inert] { visibility: hidden; }
     </style>
     <link rel="stylesheet" href="/src/styles.css" />
-    <title>Night City 2045</title>
+    <title>n0lavar’s Interactive Map</title>
   </head>
   <body>
     <p id="map-startup" class="map-startup" role="status">Loading map…</p>
@@ -19,9 +19,8 @@
       <div id="map" class="map" tabindex="0" role="region"></div>
       <header class="toolbar">
         <h1 id="map-heading">
-          <span id="heading-prefix"></span>
-          <strong><span id="heading-city"></span> <b>2045</b></strong>
-          <span id="heading-for"></span> <em>Cyberpunk Red</em>
+          <strong id="map-title"></strong>
+          <span id="map-subtitle"></span>
         </h1>
         <div class="toolbar-settings">
           <span id="location-count" class="location-count"></span>
