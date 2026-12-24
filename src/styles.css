@@ -31,9 +31,8 @@ body {
   min-width: 0;
   overflow-x: auto;
   scrollbar-width: thin;
-  gap: 8px;
   height: var(--panel-height);
-  padding: 0 5px 0 14px;
+  padding-inline-start: 14px;
   white-space: nowrap;
 }
 
@@ -41,7 +40,7 @@ body {
   flex: 1 0 10rem;
   overflow-x: auto;
   scrollbar-width: thin;
-  margin: 0;
+  margin: 0 8px 0 0;
   font: 18px/1.3 Consolas, monospace;
 }
 
@@ -52,6 +51,7 @@ body {
 
 #map-subtitle { color: var(--accent); }
 
+.toolbar-settings, .map-controls, .toolbar :is(button, select) { align-self: stretch; }
 .toolbar-settings { gap: 12px; }
 #language {
   field-sizing: content;
@@ -108,10 +108,13 @@ button:hover, select:hover { border-color: var(--accent); }
 
 .map-startup a { pointer-events: auto; }
 
-.toolbar, .map-menu, .map-links::before, .donate-links, .location-details {
+.toolbar, .map-menu, .map-links > a, .donate summary, .donate-links, .location-details {
   background: var(--control-surface);
   border: 1px solid var(--control-border);
   border-bottom: 2px solid var(--accent);
+}
+
+.toolbar, .map-menu, .donate-links, .location-details {
   clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
 }
 
@@ -121,13 +124,14 @@ button:hover, select:hover { border-color: var(--accent); }
 }
 
 .toolbar :is(button, select) {
+  min-height: 0;
   border: 0;
   border-left: 1px solid var(--control-border);
   border-radius: 0;
 }
 
 .toolbar :is(button, select):hover { background: var(--control-border); }
-.map-controls { gap: 0; }
+#fit-map { padding-inline-end: 17px; }
 .map-controls button:not(:last-child) { min-width: 44px; font-size: 1.25rem; }
 
 .map-links {
@@ -135,28 +139,38 @@ button:hover, select:hover { border-color: var(--accent); }
   grid-area: 2 / 1;
   place-self: end;
   display: flex;
+}
+
+/* Clip the surface and hover fill together, leaving the donation menu outside. */
+.map-links > a, .donate summary {
+  display: flex;
   align-items: center;
-  padding: 5px;
-  isolation: isolate;
+  padding: 12px 10px;
 }
-
-/* Clip only the backing panel so the donation menu can open above it. */
-.map-links::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
+.map-links > a { border-right: 0; }
+.map-links > a + a, .donate summary {
+  border-left: 0;
+  box-shadow: inset 1px 0 var(--control-border);
 }
-
-.map-links > * + * { border-left: 1px solid var(--control-border); }
-.map-links a, .donate summary {
+.map-links > a:first-child { clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%, 0 10px); }
+.donate summary {
+  height: 100%;
+  gap: 0.6em;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+}
+.donate-links a {
   display: block;
   padding: 8px 10px;
+}
+.map-links a, .donate summary {
   text-decoration: none;
   color: inherit;
 }
 
 .map-links a:hover, .donate summary:hover, .donate[open] summary { background: var(--control-border); }
+#fit-map:focus-visible, .map-links > a:first-child:focus-visible, .donate summary:focus-visible {
+  outline-offset: -6px;
+}
 .map-links img { display: block; }
 
 .donate-heart {
