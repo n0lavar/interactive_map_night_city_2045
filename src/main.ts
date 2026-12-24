@@ -21,6 +21,7 @@ import { createFilterPanel } from './filter-panel.js';
 import { createGpsPanel } from './gps-panel.js';
 import { labelOverlapsBounds, overlaps, type Bounds } from './label-collisions.js';
 import { loadLocale, parseCustomLocale, type Localization } from './locale.js';
+import { markerLabel } from './marker-label.js';
 import { readJsonPreference, writeJsonPreference, readPreference, rememberControls, saveControlPreference, writePreference } from './preferences.js';
 import { recordNotes } from './record-notes.js';
 import { securityDetails, type SecurityFields } from './security-details.js';
@@ -307,8 +308,8 @@ function applyFilters() {
     const layout = markerLayout(visible.flatMap((reference) => locationsByReference.get(reference)?.tags ?? []));
     feature.set('marker', layout);
     visibleLocations.set(feature, visible);
-    const names = new Set(visible.map((reference) => locationText(reference).name));
-    labelCandidates.set(feature, labelLayout([...names].join('\n'), layout.halfWidth, layout.halfHeight));
+    const label = markerLabel(visible.map((reference) => locationText(reference).name));
+    labelCandidates.set(feature, labelLayout(label, layout.halfWidth, layout.halfHeight));
     for (const reference of visible) {
       searchLocations.push({ reference, select: () => {
         focusLocation(feature, reference);
