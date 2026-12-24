@@ -37,6 +37,7 @@ const tiles = new Zoomify({
   size: [width, height],
   extent,
   projection,
+  transition: 0,
 });
 
 const dot = new Style({

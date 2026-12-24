@@ -313,7 +313,8 @@ if (dimensions.width !== width || dimensions.height !== height) {
 async function writeZoomify(image, baseUrl) {
   const outputPath = `${resolve('public', baseUrl)}.dz`;
   await mkdir(dirname(outputPath), { recursive: true });
-  await image.webp({ lossless: true, effort: 2 })
+  // Preserve thin, saturated map lines while reducing tile transfer sizes.
+  await image.webp({ quality: 95, smartSubsample: true, effort: 4 })
     .tile({ layout: 'zoomify', depth: 'onetile', size: 256 })
     .toFile(outputPath);
 }
