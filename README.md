@@ -2,6 +2,7 @@
 
 [![Patreon](https://img.shields.io/badge/Patreon-F96854?logo=patreon&logoColor=white)](https://www.patreon.com/cw/n0lavar/membership)
 [![BuyMeACoffee](https://raw.githubusercontent.com/pachadotdev/buymeacoffee-badges/main/bmc-donate-yellow.svg)](https://buymeacoffee.com/n0lavar)
+[![Boosty](https://img.shields.io/badge/Boosty-F15F2C?logo=boosty&logoColor=white)](https://boosty.to/n0lavar)
 
 ## License
 
