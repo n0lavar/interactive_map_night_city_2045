@@ -2,13 +2,21 @@ type GoatCounter = {
   count(options: { path: string; title: string; event: boolean; no_session: boolean }): void;
 };
 
+let ready: Promise<GoatCounter | undefined> | undefined;
+
+export async function track(name: string) {
+  if (!ready) return;
+  const counter = await ready;
+  counter?.count({ path: name, title: name, event: true, no_session: true });
+}
+
 export function setupAnalytics(donate: HTMLDetailsElement) {
   const code = import.meta.env.VITE_GOATCOUNTER_CODE?.trim().toLowerCase();
   if (!import.meta.env.PROD || location.hostname !== 'n0lavar.github.io') return;
   if (!code || !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(code)) return;
 
   // The script counts the page view. Wait for it before sending early clicks.
-  const ready = new Promise<GoatCounter | undefined>(resolve => {
+  ready = new Promise<GoatCounter | undefined>(resolve => {
     const script = document.createElement('script');
     script.async = true;
     script.src = 'https://gc.zgo.at/count.js';
@@ -18,11 +26,6 @@ export function setupAnalytics(donate: HTMLDetailsElement) {
     script.onerror = () => resolve(undefined);
     document.head.append(script);
   });
-
-  async function track(name: string) {
-    const counter = await ready;
-    counter?.count({ path: name, title: name, event: true, no_session: true });
-  }
 
   donate.addEventListener('toggle', () => {
     if (donate.open) void track('donate_open');

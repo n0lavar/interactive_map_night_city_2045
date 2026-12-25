@@ -29,7 +29,7 @@ import { createStreetLayers } from './streets.js';
 import { resolveTagIcons } from './tag-icons.js';
 import { createTransitLayer } from './transit.js';
 import { createWaterOverlay } from './water-overlay.js';
-import { setupAnalytics } from './analytics.js';
+import { setupAnalytics, track } from './analytics.js';
 
 const extent = [0, 0, width, height];
 const projection = new Projection({ code: id, units: 'pixels', extent });
@@ -428,6 +428,12 @@ function selectLocation(feature: Feature<Point>, reference?: string) {
   detailsPanel.scrollTop = 0;
 }
 
+function trackSearchNavigation(kind: 'location' | 'street') {
+  return (completed: boolean) => {
+    if (completed) void track(`search_select/${kind}`);
+  };
+}
+
 function focusLocation(feature: Feature<Point>, reference: string) {
   selectLocation(feature, reference);
   const locationResolution = 1;
@@ -436,7 +442,7 @@ function focusLocation(feature: Feature<Point>, reference: string) {
     center: feature.getGeometry()!.getCoordinates(),
     resolution: Math.min(view.getResolution() ?? locationResolution, locationResolution),
     duration: 250,
-  });
+  }, trackSearchNavigation('location'));
 }
 
 function focusStreet(id: string) {
@@ -446,7 +452,10 @@ function focusStreet(id: string) {
 
   selectedStreet = id;
   saveSelection();
-  view.fit(streetExtent, { padding: [64, 64, 64, 64], minResolution: 1, duration: 250 });
+  view.fit(streetExtent, {
+    padding: [64, 64, 64, 64], minResolution: 1, duration: 250,
+    callback: trackSearchNavigation('street'),
+  });
 }
 
 function currentLanguage() {

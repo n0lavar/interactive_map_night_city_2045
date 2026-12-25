@@ -8,6 +8,7 @@ import { Circle, Fill, RegularShape, Stroke, Style, Text } from 'ol/style.js';
 import type { StyleFunction } from 'ol/style/Style.js';
 import { points } from '../data/locations.json';
 import { height, id as mapId, width } from '../data/map.json';
+import { track } from './analytics.js';
 import { imageToMap } from './coordinates.js';
 import type { Localization } from './locale.js';
 import { readJsonPreference, saveControlPreference, savedOption, writeJsonPreference } from './preferences.js';
@@ -325,6 +326,7 @@ export function createGpsPanel(onRoute: (layerVisible: boolean, fit: boolean) =>
       }
       state = 'ready';
       render(save);
+      if (save && trips.length) void track('route_built');
     }).catch((error) => {
       if (turn !== request) return;
       console.error('Could not plan the route', error);

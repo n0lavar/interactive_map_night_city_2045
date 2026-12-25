@@ -1,4 +1,5 @@
 import type { Localization } from './locale.js';
+import { track } from './analytics.js';
 import { readJsonPreference, writeJsonPreference, readPreference, saveControlPreference, writePreference } from './preferences.js';
 import { resolveTagIcons } from './tag-icons.js';
 
@@ -128,6 +129,7 @@ export function createFilterPanel(
         else selectedTags.delete(tagId);
       }
       applyTagSelection();
+      if (input.checked) void track(`tag_enabled/${id}`);
     });
 
     const item = document.createElement('li');
