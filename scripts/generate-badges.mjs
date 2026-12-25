@@ -31,32 +31,44 @@ async function getMapVisits() {
   const token = process.env.GOATCOUNTER_API_TOKEN?.trim();
   const site = 'https://n0lavar.goatcounter.com';
   const path = '/interactive_map_night_city_2045';
-  const options = { signal: AbortSignal.timeout(10000), redirect: 'error' };
-  try {
-    if (token) {
-      const url = new URL('/api/v0/stats/total', site);
-      // Start before the map launched. The API defaults to just the last week.
-      url.searchParams.set('start', '2026-12-01T00:00:00Z');
+  // Start before the map launched. The API defaults to just the last week.
+  const start = '2026-12-01';
+  if (token) {
+    try {
+      const url = new URL('/api/v0/stats/hits', site);
+      url.searchParams.set('start', start + 'T00:00:00Z');
       url.searchParams.set('path_by_name', 'true');
       url.searchParams.set('include_paths', path);
       const response = await fetch(url, {
-        ...options,
-        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(10000),
+        redirect: 'error',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+          'User-Agent': 'NightCity2045-README/1.0 (https://github.com/n0lavar/interactive_map_night_city_2045)',
+        },
       });
       if (!response.ok) throw new Error(`GoatCounter API HTTP ${response.status}`);
-      const { total } = await response.json();
-      if (!Number.isSafeInteger(total) || total < 0) throw new Error('Invalid visit total');
-      return total.toLocaleString('en-US');
+      const { hits } = await response.json();
+      const page = hits?.find(hit => !hit.event && hit.path.replace(/\/$/, '') === path);
+      if (!Number.isSafeInteger(page?.count) || page.count < 0) throw new Error('Missing map visit count');
+      console.log(`Map Visits from GoatCounter API: ${page.count}`);
+      return page.count.toLocaleString('en-US');
+    } catch (error) {
+      console.warn(`::warning::${error.message}. Trying the public counter.`);
     }
-
+  } else {
     console.warn('GOATCOUNTER_API_TOKEN is missing. Using the cached public counter.');
-    const url = `${site}/counter/${path}/.json`;
-    const response = await fetch(url, options);
+  }
+  try {
+    const url = `${site}/counter/${path}/.json?start=${start}`;
+    const response = await fetch(url, { signal: AbortSignal.timeout(10000) });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const { count } = await response.json();
     if (typeof count !== 'string' || !/^\d+(?:[,\s]\d{3})*$/.test(count)) {
       throw new Error('Invalid visit count');
     }
+    console.log(`Map Visits from public counter: ${count}`);
     return count;
   } catch (error) {
     // The publish job copies only generated files, preserving the last published count.
