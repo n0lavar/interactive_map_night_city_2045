@@ -28,10 +28,30 @@ await writeBadge('transit-stops', 'Transit Stops', String(stops.length));
 await writeBadge('license', 'License', 'GPLv3', 'Source code license');
 
 async function getMapVisits() {
-  // TOTAL also includes donation events. The second slash starts the map's path.
-  const url = 'https://n0lavar.goatcounter.com/counter//interactive_map_night_city_2045/.json';
+  const token = process.env.GOATCOUNTER_API_TOKEN?.trim();
+  const site = 'https://n0lavar.goatcounter.com';
+  const path = '/interactive_map_night_city_2045';
+  const options = { signal: AbortSignal.timeout(10000), redirect: 'error' };
   try {
-    const response = await fetch(url, { signal: AbortSignal.timeout(10000) });
+    if (token) {
+      const url = new URL('/api/v0/stats/total', site);
+      // Start before the map launched. The API defaults to just the last week.
+      url.searchParams.set('start', '2026-12-01T00:00:00Z');
+      url.searchParams.set('path_by_name', 'true');
+      url.searchParams.set('include_paths', path);
+      const response = await fetch(url, {
+        ...options,
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      });
+      if (!response.ok) throw new Error(`GoatCounter API HTTP ${response.status}`);
+      const { total } = await response.json();
+      if (!Number.isSafeInteger(total) || total < 0) throw new Error('Invalid visit total');
+      return total.toLocaleString('en-US');
+    }
+
+    console.warn('GOATCOUNTER_API_TOKEN is missing. Using the cached public counter.');
+    const url = `${site}/counter/${path}/.json`;
+    const response = await fetch(url, options);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const { count } = await response.json();
     if (typeof count !== 'string' || !/^\d+(?:[,\s]\d{3})*$/.test(count)) {

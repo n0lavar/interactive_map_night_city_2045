@@ -20,10 +20,13 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - name: Generate and publish badges
+      - name: Generate badges
+        env:
+          GOATCOUNTER_API_TOKEN: ${{ secrets.GOATCOUNTER_API_TOKEN }}
+        run: node scripts/generate-badges.mjs "$RUNNER_TEMP/generated-badges"
+      - name: Publish badges
         run: |
           output="$RUNNER_TEMP/generated-badges"
-          node scripts/generate-badges.mjs "$output"
 
           if [[ -n "$(git ls-remote --heads origin refs/heads/badges)" ]]; then
             git fetch --depth=1 origin refs/heads/badges
