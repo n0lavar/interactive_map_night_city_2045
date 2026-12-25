@@ -3,11 +3,13 @@ name: Publish
 on:
   push:
     branches: [master]
+  schedule:
+    - cron: '17 */4 * * *'
   workflow_dispatch:
 
 jobs:
   badges:
-    if: github.event_name == 'push'
+    if: github.ref == 'refs/heads/master'
     name: Update README badges
     runs-on: ubuntu-latest
     concurrency: badges
@@ -43,7 +45,7 @@ jobs:
 
   build:
     name: Build map
-    if: github.ref == 'refs/heads/master'
+    if: github.ref == 'refs/heads/master' && github.event_name != 'schedule'
     runs-on: ubuntu-latest
     permissions:
       contents: read

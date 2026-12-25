@@ -2,6 +2,7 @@
 
 Night City in 2045 for your Cyberpunk RED games /// **[Open Interactive Map](https://n0lavar.github.io/interactive_map_night_city_2045/)**
 
+[![Map Visits](https://github.com/n0lavar/interactive_map_night_city_2045/raw/refs/heads/badges/master/map-visits.svg)](https://n0lavar.github.io/interactive_map_night_city_2045/)
 [![Map Markers](https://github.com/n0lavar/interactive_map_night_city_2045/raw/refs/heads/badges/master/map-markers.svg)](https://n0lavar.github.io/interactive_map_night_city_2045/)
 [![Location References](https://github.com/n0lavar/interactive_map_night_city_2045/raw/refs/heads/badges/master/location-references.svg)](https://n0lavar.github.io/interactive_map_night_city_2045/)
 [![Transit Lines](https://github.com/n0lavar/interactive_map_night_city_2045/raw/refs/heads/badges/master/transit-lines.svg)](https://n0lavar.github.io/interactive_map_night_city_2045/)

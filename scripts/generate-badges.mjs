@@ -19,11 +19,30 @@ const routeCodes = new Set(transit.routes.flatMap(route => route.paths.flat()).f
 const stopTags = new Set(['transport.rail.ncart.station', 'transport.rail.monorail', 'transport.rail.freight.stop']);
 const stops = source.filter(({ code, tags }) => routeCodes.has(code) && tags.some(tag => stopTags.has(tag)));
 
+const visits = await getMapVisits();
+if (visits !== undefined) await writeBadge('map-visits', 'Map Visits', visits);
 await writeBadge('map-markers', 'Map Markers', String(catalog.points.length));
 await writeBadge('location-references', 'Location References', String(references));
 await writeBadge('transit-lines', 'Transit Lines', String(transit.routes.length));
 await writeBadge('transit-stops', 'Transit Stops', String(stops.length));
 await writeBadge('license', 'License', 'GPLv3', 'Source code license');
+
+async function getMapVisits() {
+  // TOTAL also includes donation events. The second slash starts the map's path.
+  const url = 'https://n0lavar.goatcounter.com/counter//interactive_map_night_city_2045/.json';
+  try {
+    const response = await fetch(url, { signal: AbortSignal.timeout(10000) });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const { count } = await response.json();
+    if (typeof count !== 'string' || !/^\d+(?:[,\s]\d{3})*$/.test(count)) {
+      throw new Error('Invalid visit count');
+    }
+    return count;
+  } catch (error) {
+    // The publish job copies only generated files, preserving the last published count.
+    console.warn('Skipping Map Visits badge:', error.message);
+  }
+}
 
 async function writeBadge(id, label, value, title = label) {
   const divider = 12 + Math.ceil(label.length * 7.2);
