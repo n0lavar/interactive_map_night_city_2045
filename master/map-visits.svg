@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="111" height="24" viewBox="0 0 111 24" role="img" aria-labelledby="title">
-  <title id="title">Map Visits: 69</title>
+  <title id="title">Map Visits: 80</title>
   <path fill="#101620" stroke="#375460" d="M4 .5H110.5V20L107 23.5H.5V4Z"/>
   <path fill="#66e5ec" d="M0 23H108l-1 1H0Z"/>
   <path stroke="#375460" d="M84 4V20"/>
   <g font-family="Consolas, monospace" font-size="13" font-weight="700" text-anchor="middle">
     <text x="42" y="16" fill="#66e5ec">Map Visits</text>
-    <text x="97.5" y="16" fill="#fff">69</text>
+    <text x="97.5" y="16" fill="#fff">80</text>
   </g>
 </svg>
