@@ -276,14 +276,19 @@ function showGpsRoute(active: boolean, fit: boolean) {
   if (!active || !fit) return;
   const route = gps.layer.getSource()!.getExtent();
   if (!route) return;
-  const menuBounds = gps.menu.getBoundingClientRect();
+  const menus = gps.menu.parentElement!;
+  const menuBounds = menus.getBoundingClientRect();
   const mapBounds = mapRegion.getBoundingClientRect();
-  const padding = mapBounds.width >= 760
-    ? [35, 38, 48, menuBounds.right - mapBounds.left + 24]
-    : [Math.min(mapBounds.height * 0.58, menuBounds.bottom - mapBounds.top + 18), 22, 45, 22];
+  const padding = getComputedStyle(menus).getPropertyValue('--gps-layout').trim() === 'top'
+    ? [menuBounds.bottom - mapBounds.top + 18, 22, 24, 22]
+    : [35, 38, 48, menuBounds.right - mapBounds.left + 24];
   view.cancelAnimations();
   view.fit(route, { padding, minResolution: 1, duration: 250 });
 }
+
+map.on('change:size', () => {
+  if (gpsActive) showGpsRoute(true, true);
+});
 
 function applyFilters(refreshSearch = true) {
   if (!localization) return;
