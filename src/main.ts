@@ -20,7 +20,7 @@ import { createDistrictLayer, districtDetails, type DistrictId } from './distric
 import { createFilterPanel } from './filter-panel.js';
 import { createGpsPanel } from './gps-panel.js';
 import { labelOverlapsBounds, overlaps, type Bounds } from './label-collisions.js';
-import { loadLocale, parseCustomLocale, type Localization } from './locale.js';
+import { loadLocale, parseCustomLocale, type CustomLocale, type Localization } from './locale.js';
 import { markerLabel } from './marker-label.js';
 import { readJsonPreference, writeJsonPreference, readPreference, rememberControls, saveControlPreference, writePreference } from './preferences.js';
 import { recordNotes } from './record-notes.js';
@@ -239,12 +239,23 @@ let gpsActive = false;
 
 const localeFile = document.querySelector<HTMLInputElement>('#locale-file')!;
 const uploadOption = language.querySelector<HTMLOptionElement>('[value="upload"]')!;
-const customOption = new Option('', 'custom');
 const customKey = 'night-city-custom-locale';
-let custom = parseCustomLocale(readJsonPreference(customKey));
-if (custom) {
-  customOption.textContent = custom.name;
-  language.add(customOption, uploadOption);
+const customLocales = new Map<string, CustomLocale>();
+const localeLabels = new Set<string>();
+function addCustomLocale(locale: CustomLocale) {
+  // Keep the original option value for the previously saved translation.
+  const id = customLocales.size ? `custom-${customLocales.size}` : 'custom';
+  customLocales.set(id, locale);
+  let label = locale.name;
+  for (let i = 2; localeLabels.has(label); i++) label = `${locale.name} (${i})`;
+  localeLabels.add(label);
+  language.add(new Option(label, id), uploadOption);
+  return id;
+}
+const savedLocales = readJsonPreference(customKey);
+for (const entry of Array.isArray(savedLocales) ? savedLocales : [savedLocales]) {
+  const locale = parseCustomLocale(entry);
+  if (locale) addCustomLocale(locale);
 }
 rememberControls(document.body);
 let selectedLanguage = language.value;
@@ -464,8 +475,7 @@ function focusStreet(id: string) {
 }
 
 function currentLanguage() {
-  if (selectedLanguage === 'custom' && custom) return custom;
-  return selectedLanguage === 'ru' ? 'ru' : 'en';
+  return customLocales.get(selectedLanguage) ?? (selectedLanguage === 'ru' ? 'ru' : 'en');
 }
 
 async function setLanguage() {
@@ -476,8 +486,8 @@ async function setLanguage() {
   localization = next;
   const { messages: text } = next;
   document.documentElement.lang = next.locale;
-  language.classList.toggle('custom', selectedLanguage === 'custom');
-  language.title = selectedLanguage === 'custom' ? customOption.text : text.language;
+  language.classList.toggle('custom', typeof selection !== 'string');
+  language.title = typeof selection === 'string' ? text.language : language.selectedOptions[0].text;
   uploadOption.textContent = text.uploadLocale;
   document.title = text.title;
   mapTitle.textContent = text.title;
@@ -576,7 +586,7 @@ localeFile.addEventListener('change', async () => {
   const file = localeFile.files?.[0];
   if (!file || !localization) return;
   localeFile.value = '';
-  const name = file.name.split('.')[0].trim();
+  const name = file.name.replace(/\.json$/i, '').trim();
   const uploaded = await file.text()
     .then(raw => parseCustomLocale({ name, dictionary: JSON.parse(raw) }))
     .catch(() => undefined);
@@ -584,11 +594,8 @@ localeFile.addEventListener('change', async () => {
     window.alert(localization.messages.invalidLocale);
     return;
   }
-  custom = uploaded;
-  customOption.textContent = name;
-  if (!customOption.parentElement) language.add(customOption, uploadOption);
-  language.value = selectedLanguage = 'custom';
-  if (writePreference(customKey, JSON.stringify(custom))) saveControlPreference(language);
+  language.value = selectedLanguage = addCustomLocale(uploaded);
+  if (writePreference(customKey, JSON.stringify([...customLocales.values()]))) saveControlPreference(language);
   else window.alert(localization.messages.localeStorageError);
   void updateLanguage();
 });
