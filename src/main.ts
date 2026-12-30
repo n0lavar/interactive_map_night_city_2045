@@ -488,7 +488,7 @@ async function setLanguage() {
   licenseLabel.textContent = `© ${text.licenseCredits}`;
   startup.textContent = text.startup;
   language.options[0].textContent = text.english;
-  language.options[1].textContent = text.russian;
+  language.options[1].textContent = `${text.russian} (Kr45n1y)`;
   language.setAttribute('aria-label', text.language);
   mapRegion.setAttribute('aria-label', text.map);
   controls.setAttribute('aria-label', text.controls);
